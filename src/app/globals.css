@@ -1,0 +1,17 @@
+@import "tailwindcss";
+
+@theme {
+  
+    --color-primary:#444243;
+    --color-primary-2:#124E99;
+     --color-primary-3:#124E99;
+     --color-heading:#212529;
+      --color-para:#495057;
+
+
+
+  }
+  body {
+  font-family: var(--font-plus_pakarta_sans);
+  /* background-color: #F3F3E0; */
+}
