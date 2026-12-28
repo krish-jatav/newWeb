@@ -18,7 +18,6 @@ export default function ContactPage(){
   {/* Dark Overlay */}
   <div className="absolute inset-0 bg-[#000000c0]" />
 
-  {/* Hero Content */}
   <div className="relative z-10 mx-auto flex w-full max-w-5xl flex-col items-center justify-center px-5 text-center md:px-10">
 
     <Heading headingText="Get In Touch" color="light" />
