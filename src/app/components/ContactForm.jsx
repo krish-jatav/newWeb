@@ -87,7 +87,7 @@ const ContactForm = () => {
     "w-full rounded-xl border border-[#E8E5DF] bg-white px-4 py-3.5 text-sm text-[#202020] outline-none transition-all placeholder:text-gray-400 focus:border-[#F16B50] focus:ring-2 focus:ring-[#F16B50]/10";
 
   return (
-    <section className="bg-[#F8F7F2] px-5 py-10  ">
+    <section className="bg-[#ffffff] px-5 py-10  ">
       <div className="mx-auto max-w-8xl">
 
         {/* Section Heading */}

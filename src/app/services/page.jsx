@@ -1,195 +1,353 @@
-"use client"
+"use client";
+import Button from "../components/Button";
+import { motion } from "framer-motion";
+import {
+  ArrowUpRight,
+  Check,
+  Sparkles,
+  BrainCircuit,
+  Code2,
+  Smartphone,
+  Layers3,
+  GraduationCap,
+} from "lucide-react";
 
-import { FaCheckCircle, FaArrowRight } from "react-icons/fa";
-import { servicesData } from "../data/Data";
-import { Button } from "../components/Button";
-import { GoArrowRight, GoArrowUpRight } from "react-icons/go";
 import Link from "next/link";
 import Heading from "../components/Heading";
-import CTASection from "../components/CtaSection";
-import Testimonials from "../components/Testimonials";
-import ContactForm from "../components/ContactForm";
-import { useState } from "react";
+
+const servicesData = [
+  {
+    id: "01",
+    slug: "ai-intelligent-solutions",
+    title: "AI & Intelligent Solutions",
+    subtitle: "Smarter technology. Better possibilities.",
+    description:
+      "We help businesses unlock the power of artificial intelligence through intelligent automation, AI-powered applications, and data-driven solutions. From streamlining operations to building smarter digital experiences, we turn complex challenges into practical innovations.",
+    image:
+      "https://images.unsplash.com/photo-1677442136019-21780ecad995?q=80&w=1200&auto=format&fit=crop",
+    icon: BrainCircuit,
+    points: [
+      "AI-powered applications and integrations",
+      "Intelligent workflow automation",
+      "Machine learning solutions",
+      "AI chatbots and virtual assistants",
+      "Data-driven insights and analytics",
+    ],
+    color: "#F16B50",
+  },
+  {
+    id: "02",
+    slug: "software-enterprise-saas",
+    title: "Software, Enterprise & SaaS",
+    subtitle: "Powerful software built for growth.",
+    description:
+      "We design and develop scalable software solutions that simplify business operations and support long-term growth. From custom enterprise platforms to SaaS products, we create reliable digital systems tailored to your business requirements.",
+    image:
+      "https://images.unsplash.com/photo-1551434678-e076c223a692?q=80&w=1200&auto=format&fit=crop",
+    icon: Code2,
+    points: [
+      "Custom software development",
+      "Enterprise application solutions",
+      "SaaS product development",
+      "API development and integration",
+      "Software optimization and maintenance",
+    ],
+    color: "#8873C9",
+  },
+  {
+    id: "03",
+    slug: "app-development",
+    title: "Web & Mobile App Development",
+    subtitle: "Digital experiences that make an impact.",
+    description:
+      "We build modern, responsive, and user-focused websites and mobile applications that connect businesses with their audiences. Our approach combines thoughtful design, clean development, and seamless functionality to deliver engaging digital experiences.",
+    image:
+      "https://images.unsplash.com/photo-1460925895917-afdab827c52f?q=80&w=1200&auto=format&fit=crop",
+    icon: Smartphone,
+    points: [
+      "Custom website development",
+      "Responsive web applications",
+      "Android and iOS applications",
+      "UI/UX design and development",
+      "Performance and user experience optimization",
+    ],
+    color: "#478B70",
+  },
+  {
+    id: "04",
+    slug: "ar-vr-mr",
+    title: "AR / VR / MR Solutions",
+    subtitle: "Bringing imagination into reality.",
+    description:
+      "We create immersive experiences that bring digital and physical environments together. Using augmented, virtual, and mixed reality technologies, we help businesses communicate ideas, showcase products, and engage audiences in new ways.",
+    image:
+      "https://images.unsplash.com/photo-1593508512255-86ab42a8e620?q=80&w=1200&auto=format&fit=crop",
+    icon: Layers3,
+    points: [
+      "Augmented reality experiences",
+      "Virtual reality applications",
+      "Mixed reality solutions",
+      "Interactive 3D environments",
+      "Immersive product demonstrations",
+    ],
+    color: "#5686B7",
+  },
+  {
+    id: "05",
+    slug: "digital-learning",
+    title: "Digital Learning Solutions",
+    subtitle: "Transforming the way people learn.",
+    description:
+      "We develop engaging digital learning experiences that make education and training more accessible, interactive, and effective. Our solutions help educational institutions and organizations deliver meaningful learning experiences through technology.",
+    image:
+      "https://images.unsplash.com/photo-1509062522246-3755977927d7?q=80&w=1200&auto=format&fit=crop",
+    icon: GraduationCap,
+    points: [
+      "E-learning platform development",
+      "Interactive digital learning experiences",
+      "Learning management systems",
+      "Educational web applications",
+      "Digital training and assessment solutions",
+    ],
+    color: "#BB863A",
+  },
+];
 
 export default function ServicesPage() {
-  const [activeService, setActiveService] = useState(0);
-
   return (
-    <div>
-      {/* Hero Section */}
-      <div className="relative w-full">
+    <main className="overflow-hidden bg-[#F8F7F2]">
+
+      {/* ================= HERO ================= */}
+      <section className="relative flex min-h-[65vh] items-center justify-center overflow-hidden bg-[#EEECE5] md:min-h-[75vh]">
+
         <img
-          src="https://images.unsplash.com/photo-1558513342-5e0e2786170f?q=80&w=2030&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
-          alt="Products Hero"
-          className="inset-0 w-full min-h-[50vh] max-h-[60vh] max-md:h-full object-cover"
+          src="/image_19.jpg"
+          alt="Amayara Studios creative technology services"
+          className="absolute inset-0 h-full w-full object-cover object-center"
         />
-        <div className="absolute inset-0 bg-[#000000c0] bg-opacity-10" />
-        <div className="absolute inset-0 text-[#FFF] flex flex-col items-center justify-center text-center px-4 md:px-16">
-          <Heading headingText="Explore Our Services"></Heading>
-          <p className="max-w-xl text-gray-300 pt-2">
-            Explore Yaazhtron's expert services in fabrication, GMP vessels, custom upgrades, and design support tailored for industrial excellence.
+
+        {/* Light image overlay */}
+        <div className="absolute inset-0 bg-black/65" />
+        <div className="absolute inset-0 bg-gradient-to-b from-black/20 via-black/40 to-[#070707]" />
+
+        <motion.div
+          initial={{ opacity: 0, y: 30 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.8 }}
+          className="relative z-10 mx-auto flex w-full max-w-5xl flex-col items-center px-5 py-24 text-center md:px-10"
+        >
+          <span className="mb-6 inline-flex items-center gap-3 rounded-full border border-[#F16B50]/20 bg-white/70 px-5 py-2.5 text-xs font-bold tracking-[0.2em] text-[#F16B50] backdrop-blur-md">
+            <span className="h-2 w-2 rounded-full bg-[#F16B50]" />
+            WHAT WE DO
+            <Sparkles size={15} />
+          </span>
+
+          <Heading headingText="Our Services" />
+
+          <h1 className="mt-6 text-4xl font-semibold leading-tight tracking-tight text-[#f0eded] sm:text-5xl md:text-6xl">
+            Ideas into innovation.
+            <span className="block text-[#F16B50]">
+              Technology into impact.
+            </span>
+          </h1>
+
+          <p className="mx-auto mt-6 max-w-2xl text-sm leading-8 text-[#666] md:text-base">
+            From intelligent solutions to immersive digital experiences,
+            we combine creativity, strategy, and technology to help
+            businesses build what comes next.
           </p>
-        </div>
-      </div>
 
-      {/* Services Introduction */}
-      <div className="flex w-full flex-col gap-10 justify-center items-center mt-10">
-        <p className="text-para text-center text-xl md:text-2xl">
-          We specialize in stainless steel fabrication, equipment design, installation, and maintenance.
-        </p>
-        <Link href="/contact">
-          <Button 
-            label="Start A Project" 
-            className="flex justify-center items-center gap-2 bg-primary-2 text-white" 
-            icon={<GoArrowUpRight />}
-          />
-        </Link>
-      </div>
+          <Link
+            href="#services"
+            className="mt-9 inline-flex items-center gap-3 rounded-full bg-[#F16B50] px-7 py-3.5 text-sm font-semibold text-white shadow-lg shadow-[#F16B50]/20 transition-all duration-300 hover:-translate-y-1 hover:bg-[#e65d43]"
+          >
+            Explore Our Services
+            <ArrowUpRight size={18} />
+          </Link>
+        </motion.div>
+      </section>
 
-      {/* Services Section - Redesigned */}
-      <div className="md:px-20 py-16">
-        {/* Tab Navigation for Mobile/Tablet */}
-        <div className="lg:hidden mb-8">
-          <div className="flex flex-wrap gap-2 items-center justify-center">
-            {servicesData.map((service, index) => (
-              <button
-                key={service.id}
-                onClick={() => setActiveService(index)}
-                className={`px-4 py-2 rounded-full text-sm font-medium transition-all ${
-                  activeService === index
-                    ? 'bg-primary-2 text-white shadow-lg'
-                    : 'bg-gray-100 text-gray-700 hover:bg-gray-200'
-                }`}
-              >
-                {service.title}
-              </button>
-            ))}
-          </div>
-        </div>
+   
 
-        {/* Desktop: All Services Visible */}
-        <div className="hidden lg:block space-y-20">
-          {servicesData.map((service, index) => (
-            <ServiceCard key={service.id} service={service} index={index} />
-          ))}
-        </div>
+      {/* ================= SERVICES ================= */}
+      <section
+        id="services"
+        className="px-5 py-16 md:py-24"
+      >
+        <div className="mx-auto max-w-6xl">
 
-        {/* Mobile/Tablet: Active Service Only */}
-        <div className="lg:hidden">
-          <ServiceCard 
-            service={servicesData[activeService]} 
-            index={activeService} 
-            isMobile={true}
-          />
-        </div>
-      </div>
+          {/* Section Heading */}
+          <div className=" text-center ">
 
-      <Testimonials />
-      <CTASection />
-      <ContactForm />
-    </div>
-  );
-}
+            <span className="mb-4 inline-flex items-center gap-2 rounded-full bg-[#F16B50]/10 px-5 py-2 text-xs font-bold tracking-[0.18em] text-[#F16B50]">
+              <Sparkles size={14} />
+              WHAT WE OFFER
+            </span>
 
-// Service Card Component
-function ServiceCard({ service, index, isMobile = false }) {
-  const [showAllPoints, setShowAllPoints] = useState(false);
-  const [expandedDescription, setExpandedDescription] = useState(false);
-  
-  // For lengthy content, show only first 3 points initially
-  const visiblePoints = showAllPoints ? service.points : service.points.slice(0, 3);
-  const hasMorePoints = service.points.length > 3;
-  
-  // For lengthy descriptions, truncate if needed
-  const isLongDescription = service.description.length > 200;
-  const displayDescription = expandedDescription || !isLongDescription 
-    ? service.description 
-    : service.description.substring(0, 200) + "...";
+            <h2 className="text-3xl font-semibold tracking-tight text-[#252525] md:text-5xl">
+              Solutions designed for
+              <span className="text-[#F16B50]"> tomorrow.</span>
+            </h2>
 
-  return (
-    <div className={`group ${isMobile ? '' : 'hover:bg-gray-50'} transition-all duration-300 p-6 rounded-xl`}>
-      <div className={`flex flex-col items-start ${
-        service.reverse && !isMobile ? "lg:flex-row-reverse" : "lg:flex-row"
-      } items-center gap-8`}>
-        
-        <div className="w-full lg:w-1/2">
-          <div className="relative lg:h-[400px] h-full rounded-xl overflow-hidden shadow group-hover:shadow-xl transition-shadow">
-            <img
-              src={service.image}
-              alt={service.title}
-              className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-            />
-            <div className="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent" />
-          </div>
-        </div>
-
-        <div className="w-full lg:w-1/2 space-y-6">
-          {/* Header */}
-          <div className="space-y-3">
-            <div className="flex items-center gap-3">
-              <div className="w-8 h-8 rounded-full bg-primary-2 text-white flex items-center justify-center text-sm font-bold">
-                {index + 1}
-              </div>
-              <h2 className="text-lg lg:text-3xl font-bold text-gray-800">
-                {service.title}
-              </h2>
-            </div>
-          </div>
-
-          {/* Description */}
-          <div className="space-y-3">
-            <p className="text-gray-600 text-justify leading-relaxed">
-              {displayDescription}
+            <p className="mx-auto mt-5 max-w-2xl text-sm leading-8 text-[#777] md:text-base">
+              Explore our range of digital services designed to
+              transform ideas into meaningful business outcomes.
             </p>
-            {isLongDescription && (
-              <button
-                onClick={() => setExpandedDescription(!expandedDescription)}
-                className="text-primary-2 hover:text-primary-1 font-medium text-sm flex items-center gap-1 transition-colors"
-              >
-                {expandedDescription ? "Show Less" : "Read More"}
-                <FaArrowRight className={`w-3 h-3 transform transition-transform ${
-                  expandedDescription ? "rotate-90" : ""
-                }`} />
-              </button>
-            )}
+
           </div>
 
-          {/* Features List */}
-          <div className="space-y-4">
-            <h3 className="text-lg font-semibold text-gray-800 flex items-center gap-2">
-              {/* <FaCheckCircle className="text-primary-2" /> */}
-              Key Features
-              
-            </h3>
-            
-            <div className="space-y-2">
-              {visiblePoints.map((feature, i) => (
-                <div 
-                  key={i} 
-                  className="flex items-start gap-3 p-2 rounded-lg hover:bg-white transition-colors"
+          {/* Service Cards */}
+          <div className="">
+
+            {servicesData.map((service, index) => {
+
+              const Icon = service.icon;
+              const reverse = index % 2 !== 0;
+
+              return (
+                <motion.article
+                  key={service.id}
+                  initial={{ opacity: 0, y: 40 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, amount: 0.15 }}
+                  transition={{ duration: 0.7, ease: "easeOut" }}
+                  className="group relative overflow-hidden  p-3  transition-all duration-500 hover:-translate-y-1  sm:p-5 lg:p-6"
                 >
-                  <FaCheckCircle className="h-4 w-4 text-primary-2 mt-1 flex-shrink-0" />
-                  <span className="text-gray-700 text-sm leading-relaxed">{feature}</span>
-                  <p></p>
-                </div>
-              ))}
-            </div>
 
-            {hasMorePoints && (
-              <button
-                onClick={() => setShowAllPoints(!showAllPoints)}
-                className="text-primary-2 hover:text-primary-1 font-medium text-sm flex items-center gap-2 mt-3 transition-colors"
-              >
-                {showAllPoints ? "Show Less" : `Show ${service.points.length - 3} More Features`}
-                <FaArrowRight className={`w-3 h-3 transform transition-transform ${
-                  showAllPoints ? "rotate-90" : ""
-                }`} />
-              </button>
-            )}
+                  <div
+                    className={`grid items-center gap-7 lg:grid-cols-2 lg:gap-5 ${
+                      reverse
+                        ? "lg:[&>*:first-child]:order-2"
+                        : ""
+                    }`}
+                  >
+
+                    {/* IMAGE */}
+                    <div className="relative min-h-[280px] overflow-hidden rounded-[26px] sm:min-h-[380px] lg:min-h-[460px]">
+
+                      <img
+                        src={service.image}
+                        alt={service.title}
+                        loading="lazy"
+                        className="absolute inset-0 h-full w-full rounded-[26px] object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+                      />
+
+                      {/* Image Gradient */}
+                      <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent" />
+
+                      {/* Service Icon */}
+                      <div
+                        className="absolute left-5 top-5 flex h-14 w-14 items-center justify-center rounded-2xl border border-white/50 bg-white/90 shadow-lg backdrop-blur-md"
+                        style={{ color: service.color }}
+                      >
+                        <Icon size={25} />
+                      </div>
+
+                      {/* Service Number */}
+                      <span className="absolute bottom-4 left-6 text-7xl font-bold tracking-tighter text-white/60 md:text-8xl">
+                        {service.id}
+                      </span>
+
+                      {/* Image Label */}
+                      <div className="absolute bottom-6 right-5 rounded-full border border-white/40 bg-white/20 px-4 py-2 text-xs font-medium text-white backdrop-blur-md">
+                        Our Expertise
+                      </div>
+
+                    </div>
+
+                    {/* CONTENT */}
+                    <div className="flex flex-col justify-center px-3 py-6 sm:px-5 lg:px-7 lg:py-10">
+
+                      {/* Service Label */}
+                      <div className="mb-6 flex items-center gap-3">
+                        <span
+                          className="h-[3px] w-9 rounded-full"
+                          style={{ backgroundColor: service.color }}
+                        />
+
+                        <span
+                          className="text-xs font-bold tracking-[0.18em]"
+                          style={{ color: service.color }}
+                        >
+                          SERVICE {service.id}
+                        </span>
+                      </div>
+
+                      {/* Title */}
+                      <h3 className="text-2xl font-semibold leading-tight tracking-tight text-[#252525] sm:text-3xl lg:text-[38px]">
+                        {service.title}
+                      </h3>
+
+                      {/* Subtitle */}
+                      <p
+                        className="mt-4 text-sm font-semibold md:text-base"
+                        style={{ color: service.color }}
+                      >
+                        {service.subtitle}
+                      </p>
+
+                      {/* Description */}
+                      <p className="mt-5 text-sm leading-8 text-[#777] md:text-[15px]">
+                        {service.description}
+                      </p>
+
+                      {/* Features */}
+                      <div className="mt-8">
+
+                        <h4 className="mb-5 text-xs font-bold tracking-[0.15em] text-[#333]">
+                          WHAT WE DELIVER
+                        </h4>
+
+                        <div className="grid gap-x-5 gap-y-4 sm:grid-cols-2">
+
+                          {service.points.map((point, i) => (
+                            <div
+                              key={i}
+                              className="flex items-start gap-3"
+                            >
+
+                              <span
+                                className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full"
+                                style={{
+                                  backgroundColor: `${service.color}18`,
+                                  color: service.color,
+                                }}
+                              >
+                                <Check size={12} strokeWidth={3} />
+                              </span>
+
+                              <span className="text-xs leading-6 text-[#666] md:text-sm">
+                                {point}
+                              </span>
+
+                            </div>
+                          ))}
+
+                        </div>
+                      </div>
+
+                      {/* CTA */}
+                    <Button
+  href={`/services/${service.slug}`}
+  variant="primary"
+  size="md"
+  className="mt-9"
+  style={{ backgroundColor: service.color }}
+>
+  Explore Service
+</Button>
+
+                    </div>
+                  </div>
+                </motion.article>
+              );
+            })}
+
           </div>
-
         </div>
-      </div>
-    </div>
+      </section>
+
+
+    </main>
   );
 }

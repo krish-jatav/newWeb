@@ -55,9 +55,8 @@ export default function HomePage() {
     <SeedHubSection></SeedHubSection>
      <Aboutt></Aboutt>
     {/* <OurTeamSection></OurTeamSection> */}
-    <Testimonials></Testimonials>
+    {/* <Testimonials></Testimonials> */}
     {/* <CTASection></CTASection> */}
-    <ContactForm></ContactForm>
    </div>
   );
 }

@@ -15,11 +15,11 @@ import OurMission from "../components/OurMission";
 
 export default function AboutSection() {
   return (
-    <main className="overflow-hidden bg-[#F8F7F2]">
+    <main className="overflow-hidden bg-[#f3f2ee]">
 
       {/* About Hero */}
       
-<section className="relative flex min-h-[90vh] items-center justify-center overflow-hidden bg-[#110f0f]">
+<section className="relative flex min-h-[70vh] items-center justify-center overflow-hidden bg-[#110f0f]">
 
   {/* Background Image */}
   <img
@@ -34,14 +34,11 @@ export default function AboutSection() {
   {/* Hero Content */}
   <div className="relative z-10 mx-auto flex w-full max-w-5xl flex-col items-center justify-center px-5 text-center md:px-10">
 
-    <span className="mb-6 inline-flex items-center gap-3 text-xs font-semibold tracking-[0.25em] text-[#F16B50]">
-      <span className="h-2 w-2 rounded-full bg-[#F16B50]" />
-      GET TO KNOW US
-    </span>
 
-    <Heading headingText="About Us" />
 
-    <h1 className="mt-5 text-3xl font-semibold leading-tight text-white sm:text-4xl md:text-4xl">
+   <Heading headingText="About Us" color="light" />
+
+    <h1 className="mt-5 text-3xl leading-tight text-white sm:text-4xl md:text-3xl">
       Creativity meets technology.
       <span className="block text-[#F16B50]">
         Ideas become impact.
@@ -55,7 +52,6 @@ export default function AboutSection() {
       businesses forward.
     </p>
 
-    <div className="mx-auto mt-8 h-[3px] w-16 rounded-full bg-[#F16B50]" />
 
   </div>
 </section>
@@ -65,7 +61,7 @@ export default function AboutSection() {
         <OurCompany />
 
       {/* Company Stats */}
-        <Stats />
+        {/* <Stats /> */}
 
       {/* Mission & Vision */}
         <OurMission />
@@ -82,13 +78,13 @@ export default function AboutSection() {
         <WhyChooseSection />
 
       {/* Testimonials */}
-        <Testimonials />
+        {/* <Testimonials /> */}
 
       {/* Call To Action */}
-        <CTASection />
+        {/* <CTASection /> */}
 
       {/* Contact */}
-        <ContactForm />
+        {/* <ContactForm /> */}
 
     </main>
   );

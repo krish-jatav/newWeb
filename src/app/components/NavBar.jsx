@@ -12,26 +12,11 @@ import {
 } from "lucide-react";
 
 const services = [
-  {
-    name: "AI & Intelligent Solutions",
-    href: "/services/ai-intelligent-solutions",
-  },
-  {
-    name: "Software, Enterprise & SaaS",
-    href: "/services/software-enterprise-saas",
-  },
-  {
-    name: "Web & Mobile App Development",
-    href: "/services/app-development",
-  },
-  {
-    name: "AR / VR / MR Solutions",
-    href: "/services/ar-vr-mr",
-  },
-  {
-    name: "Digital Learning Solutions",
-    href: "/services/digital-learning",
-  },
+  { name: "AI & Intelligent Solutions", href: "/services/ai-intelligent-solutions" },
+  { name: "Software, Enterprise & SaaS", href: "/services/software-enterprise-saas" },
+  { name: "Web & Mobile App Development", href: "/services/app-development" },
+  { name: "AR / VR / MR Solutions", href: "/services/ar-vr-mr" },
+  // { name: "Digital Learning Solutions", href: "/services/digital-learning" },
 ];
 
 const navigation = [
@@ -51,50 +36,43 @@ export default function Navbar() {
 
   const lastScrollY = useRef(0);
 
-  // Hide navbar on scroll down, show on scroll up
   useEffect(() => {
     const handleScroll = () => {
       const currentScrollY = window.scrollY;
 
-      // Always show navbar at the top
       if (currentScrollY <= 20) {
         setVisible(true);
         lastScrollY.current = currentScrollY;
         return;
       }
 
-      // Keep navbar visible while mobile menu is open
       if (mobileOpen) {
         lastScrollY.current = currentScrollY;
         return;
       }
 
       if (currentScrollY > lastScrollY.current) {
-        // Scrolling down
         setVisible(false);
         setServicesOpen(false);
       } else {
-        // Scrolling up
         setVisible(true);
       }
 
       lastScrollY.current = currentScrollY;
     };
 
-    window.addEventListener("scroll", handleScroll, {
-      passive: true,
-    });
+    window.addEventListener("scroll", handleScroll, { passive: true });
 
     return () => {
       window.removeEventListener("scroll", handleScroll);
     };
   }, [mobileOpen]);
 
-  // Close menus after route changes
   useEffect(() => {
     setMobileOpen(false);
     setServicesOpen(false);
     setVisible(true);
+    lastScrollY.current = window.scrollY;
   }, [pathname]);
 
   const isActive = (href) => {
@@ -109,11 +87,11 @@ export default function Navbar() {
 
   return (
     <header
-      className={`fixed left-0 right-0 top-0 z-50 px-4 pt-5 transition-transform duration-300 ease-in-out md:px-8 ${
+      className={`fixed inset-x-0 top-0 z-[9999] isolate px-4 pt-5 md:px-8 transition-transform duration-300 ease-in-out ${
         visible ? "translate-y-0" : "-translate-y-full"
       }`}
     >
-      <nav className="relative mx-auto flex max-w-7xl items-center justify-between rounded-2xl shadow-2xl bg-[#000000] px-5 py-3  backdrop-blur-2xl backdrop-saturate-150 md:px-7">
+      <nav className="relative isolate mx-auto flex max-w-7xl items-center justify-between rounded-2xl bg-black px-5 py-3 shadow-2xl backdrop-blur-2xl backdrop-saturate-150 md:px-7">
 
         {/* Logo */}
         <Link
@@ -131,101 +109,126 @@ export default function Navbar() {
         </Link>
 
         {/* Desktop Navigation */}
-        <div className="hidden items-center gap-7 lg:flex">
+       
+{/* Desktop Navigation */}
+<div className="hidden items-center gap-6 lg:flex">
+  {navigation.slice(0, 2).map((item) => (
+    <Link
+      key={item.href}
+      href={item.href}
+      className={`group relative py-3 text-sm font-medium transition-colors duration-300 ${
+        isActive(item.href)
+          ? "text-[#F16B50]"
+          : "text-white/80 hover:text-white"
+      }`}
+    >
+      {item.name}
 
-          {navigation.slice(0, 2).map((item) => (
-            <Link
-              key={item.href}
-              href={item.href}
-              className={`text-sm transition-colors duration-200 hover:text-[#F16B50] ${
-                isActive(item.href)
-                  ? "text-[#F16B50]"
-                  : "text-white/80"
-              }`}
-            >
-              {item.name}
-            </Link>
-          ))}
+      <span
+        className={`absolute bottom-1 left-0 h-[2px] rounded-full bg-[#F16B50] transition-all duration-300 ${
+          isActive(item.href)
+            ? "w-full"
+            : "w-0 group-hover:w-full"
+        }`}
+      />
+    </Link>
+  ))}
 
-          {/* Services Dropdown */}
-          <div
-            className="group relative"
-            onMouseEnter={() => setServicesOpen(true)}
-            onMouseLeave={() => setServicesOpen(false)}
+  {/* Services Dropdown */}
+  <div
+    className="group relative"
+    onMouseEnter={() => setServicesOpen(true)}
+    onMouseLeave={() => setServicesOpen(false)}
+  >
+    <Link
+      href="/services"
+      onFocus={() => setServicesOpen(true)}
+      aria-expanded={servicesOpen}
+      className={`relative flex items-center gap-1.5 py-3 text-sm font-medium transition-colors duration-300 ${
+        isActive("/services")
+          ? "text-[#F16B50]"
+          : "text-white/80 hover:text-white"
+      }`}
+    >
+      Services
+
+      <ChevronDown
+        size={15}
+        className={`transition-transform duration-300 ${
+          servicesOpen ? "rotate-180" : ""
+        }`}
+      />
+
+      <span
+        className={`absolute bottom-1 left-0 h-[2px] rounded-full bg-[#F16B50] transition-all duration-300 ${
+          isActive("/services") || servicesOpen
+            ? "w-full"
+            : "w-0 group-hover:w-full"
+        }`}
+      />
+    </Link>
+
+    {/* Keep your existing dropdown here */}
+    <div
+      className={`absolute left-1/2 top-full z-50 w-[290px] -translate-x-1/2 pt-3 transition-all duration-200 ${
+        servicesOpen
+          ? "visible translate-y-0 opacity-100"
+          : "invisible -translate-y-2 opacity-0"
+      }`}
+    >
+      <div className="overflow-hidden rounded-2xl border border-white/15 bg-[#0b0b0b] p-2 shadow-2xl">
+        <Link
+          href="/services"
+          onClick={closeMenus}
+          className="mb-1 flex items-center justify-between rounded-xl px-4 py-3 text-sm font-semibold text-white transition-colors hover:bg-white/10 hover:text-[#F16B50]"
+        >
+          Explore All Services
+          <ArrowUpRight size={16} />
+        </Link>
+
+        <div className="my-1 h-px bg-white/10" />
+
+        {services.map((service) => (
+          <Link
+            key={service.href}
+            href={service.href}
+            onClick={closeMenus}
+            className={`block rounded-lg px-4 py-3 text-sm transition-colors hover:bg-white/10 hover:text-[#F16B50] ${
+              isActive(service.href)
+                ? "text-[#F16B50]"
+                : "text-white/70"
+            }`}
           >
-            <Link
-              href="/services"
-              onFocus={() => setServicesOpen(true)}
-              aria-expanded={servicesOpen}
-              className={`flex items-center gap-1.5 py-3 text-sm transition-colors hover:text-[#F16B50] ${
-                isActive("/services")
-                  ? "text-[#F16B50]"
-                  : "text-white/80"
-              }`}
-            >
-              Services
+            {service.name}
+          </Link>
+        ))}
+      </div>
+    </div>
+  </div>
 
-              <ChevronDown
-                size={15}
-                className={`transition-transform duration-300 ${
-                  servicesOpen ? "rotate-180" : ""
-                }`}
-              />
-            </Link>
+  {navigation.slice(2).map((item) => (
+    <Link
+      key={item.href}
+      href={item.href}
+      className={`group relative py-3 text-sm font-medium transition-colors duration-300 ${
+        isActive(item.href)
+          ? "text-[#F16B50]"
+          : "text-white/80 hover:text-white"
+      }`}
+    >
+      {item.name}
 
-            {/* Dropdown Menu */}
-            <div
-              className={`absolute left-1/2 top-full w-[290px] -translate-x-1/2 pt-3 transition-all duration-200 ${
-                servicesOpen
-                  ? "visible translate-y-0 opacity-100"
-                  : "invisible -translate-y-2 opacity-0"
-              }`}
-            >
-              <div className="overflow-hidden rounded-2xl border border-white/15 bg-[#0b0b0b] p-2 shadow-2xl backdrop-blur-2xl backdrop-saturate-150">
+      <span
+        className={`absolute bottom-1 left-0 h-[2px] rounded-full bg-[#F16B50] transition-all duration-300 ${
+          isActive(item.href)
+            ? "w-full"
+            : "w-0 group-hover:w-full"
+        }`}
+      />
+    </Link>
+  ))}
+</div>
 
-                <Link
-                  href="/services"
-                  onClick={closeMenus}
-                  className="mb-1 flex items-center justify-between rounded-xl px-4 py-3 text-sm font-semibold text-white transition-colors hover:bg-white/10 hover:text-[#F16B50]"
-                >
-                  Explore All Services
-                  <ArrowUpRight size={16} />
-                </Link>
-
-                <div className="my-1 h-px bg-white/10" />
-
-                {services.map((service) => (
-                  <Link
-                    key={service.href}
-                    href={service.href}
-                    onClick={closeMenus}
-                    className={`block rounded-lg px-4 py-3 text-sm transition-colors hover:bg-white/10 hover:text-[#F16B50] ${
-                      isActive(service.href)
-                        ? "text-[#F16B50]"
-                        : "text-white/70"
-                    }`}
-                  >
-                    {service.name}
-                  </Link>
-                ))}
-              </div>
-            </div>
-          </div>
-
-          {navigation.slice(2).map((item) => (
-            <Link
-              key={item.href}
-              href={item.href}
-              className={`text-sm transition-colors duration-200 hover:text-[#F16B50] ${
-                isActive(item.href)
-                  ? "text-[#F16B50]"
-                  : "text-white/80"
-              }`}
-            >
-              {item.name}
-            </Link>
-          ))}
-        </div>
 
         {/* Desktop CTA */}
         <Link
@@ -238,8 +241,9 @@ export default function Navbar() {
 
         {/* Mobile Toggle */}
         <button
+          type="button"
           onClick={() => {
-            setMobileOpen(!mobileOpen);
+            setMobileOpen((prev) => !prev);
             setServicesOpen(false);
           }}
           aria-label={mobileOpen ? "Close menu" : "Open menu"}
@@ -251,13 +255,12 @@ export default function Navbar() {
 
         {/* Mobile Navigation */}
         <div
-        className={`absolute left-0 right-0 top-[calc(100%+10px)] max-h-[80vh] overflow-y-auto rounded-2xl border border-white/15 bg-[#202020]/75 p-5 shadow-2xl backdrop-blur-2xl backdrop-saturate-150 transition-all duration-300 lg:hidden ${
+          className={`absolute left-0 right-0 top-[calc(100%+10px)] z-50 max-h-[80vh] overflow-y-auto rounded-2xl border border-white/15 bg-[#202020]/95 p-5 shadow-2xl backdrop-blur-2xl transition-all duration-300 lg:hidden ${
             mobileOpen
               ? "visible translate-y-0 opacity-100"
               : "invisible -translate-y-3 opacity-0"
           }`}
         >
-
           {navigation.slice(0, 2).map((item) => (
             <Link
               key={item.href}
@@ -275,9 +278,9 @@ export default function Navbar() {
 
           {/* Mobile Services */}
           <div className="border-b border-white/10">
-
             <button
-              onClick={() => setServicesOpen(!servicesOpen)}
+              type="button"
+              onClick={() => setServicesOpen((prev) => !prev)}
               aria-expanded={servicesOpen}
               className={`flex w-full items-center justify-between py-3.5 text-sm transition-colors hover:text-[#F16B50] ${
                 isActive("/services")
@@ -286,7 +289,6 @@ export default function Navbar() {
               }`}
             >
               Services
-
               <ChevronDown
                 size={17}
                 className={`transition-transform duration-300 ${
@@ -304,7 +306,6 @@ export default function Navbar() {
             >
               <div className="overflow-hidden">
                 <div className="mb-3 ml-3 border-l border-white/10 pl-4">
-
                   <Link
                     href="/services"
                     onClick={closeMenus}
@@ -356,7 +357,6 @@ export default function Navbar() {
             Let's Talk
             <ArrowUpRight size={17} />
           </Link>
-
         </div>
       </nav>
     </header>

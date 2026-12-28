@@ -11,27 +11,29 @@ export default function OurClients() {
   const clients = [...ourClientsData, ...ourClientsData];
 
   return (
-    <section className="relative overflow-hidden  px-5 py-10 md:px-12  lg:px-20">
+    <section className="relative overflow-hidden   py-10">
 
-      <div className="mx-auto max-w-7xl">
+      <div className="mx-auto max-w-9xl">
 
        {/* Section Heading */}
 <div className="mb-14 flex flex-col items-center text-center">
 
   {/* Section Label */}
-  <motion.div
-    initial={{ opacity: 0, y: 20 }}
-    whileInView={{ opacity: 1, y: 0 }}
-    viewport={{ once: true }}
-    transition={{ duration: 0.6 }}
-    className="mb-5 flex items-center justify-center gap-3"
-  >
-    <span className="h-2 w-2 rounded-full bg-[#F16B50]" />
+<motion.div
+  initial={{ opacity: 0, y: 20 }}
+  whileInView={{ opacity: 1, y: 0 }}
+  viewport={{ once: true }}
+  transition={{ duration: 0.6 }}
+  className="mb-4 flex items-center justify-center"
+>
+  <div className=" inline-flex items-center gap-2 rounded-full border border-[#A78BFA]/30 px-3 py-1.5">
+    {/* <span className="h-1.5 w-1.5 rounded-full bg-[#8873C9]" /> */}
 
-    <span className="text-xs font-semibold tracking-[0.22em] text-[#77716D]">
+    <span className="text-[10px] font-semibold tracking-[0.18em] text-[#000000]">
       TRUSTED PARTNERS
     </span>
-  </motion.div>
+  </div>
+</motion.div>
 
   {/* Reusable Heading */}
   <motion.div
@@ -71,7 +73,7 @@ export default function OurClients() {
 
             <div className="pointer-events-none absolute inset-y-0 right-0 z-10 w-16 bg-gradient-to-l from-[#F8F7F2] to-transparent md:w-32" />
 
-            <div className="overflow-hidden py-8">
+            <div className="overflow-hidden py-6">
 
               <motion.div
                 className="flex w-max items-center gap-5 md:gap-8"
@@ -116,7 +118,7 @@ export default function OurClients() {
         )}
 
         {/* Bottom Text */}
-        <motion.div
+        {/* <motion.div
           initial={{ opacity: 0 }}
           whileInView={{ opacity: 1 }}
           viewport={{ once: true }}
@@ -128,7 +130,7 @@ export default function OurClients() {
           <p className="text-xs font-medium tracking-wide text-[#77716D] md:text-sm">
             Building partnerships. Creating possibilities. Delivering impact.
           </p>
-        </motion.div>
+        </motion.div> */}
 
       </div>
     </section>

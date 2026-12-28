@@ -5,7 +5,6 @@ import React from "react";
 import Link from "next/link";
 import { motion } from "framer-motion";
 import {
-  ArrowRight,
   ArrowUpRight,
   Sparkles,
   Building2,
@@ -19,7 +18,6 @@ import {
   Layers3,
   ShieldCheck,
   Rocket,
-  Globe2,
 } from "lucide-react";
 import Heading from "../components/Heading";
 
@@ -125,47 +123,31 @@ export default function IndustyPage() {
 
       {/* HERO SECTION */}
 {/* HERO SECTION */}
-<section className="relative flex min-h-[90vh] items-center justify-center overflow-hidden bg-[#110f0f]">
+
+
+<section className="relative flex min-h-[70vh] items-center justify-center overflow-hidden bg-[#110f0f]">
 
   {/* Background Image */}
   <img
-    src="/image_19.jpg"
+    src="https://images.unsplash.com/photo-1518770660439-4636190af475?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D"
     alt="Industries and digital innovation at Amayara Studios"
     className="absolute inset-0 h-full w-full object-cover object-center"
   />
 
   {/* Dark Overlay */}
-  <div className="absolute inset-0 bg-black/80" />
-
-  {/* Decorative Glow */}
-  <div className="pointer-events-none absolute left-1/2 top-1/2 h-[400px] w-[400px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#F16B50]/10 blur-[120px]" />
+  <div className="absolute inset-0 bg-[#000000d8]" />
 
   {/* Hero Content */}
-  <motion.div
-    initial={{ opacity: 0, y: 30 }}
-    animate={{ opacity: 1, y: 0 }}
-    transition={{ duration: 0.8 }}
-    className="relative z-10 mx-auto flex w-full max-w-5xl flex-col items-center justify-center px-5 text-center md:px-10"
-  >
-    <span className="mb-6 inline-flex items-center gap-3 text-xs font-semibold tracking-[0.25em] text-[#F16B50]">
-      <span className="h-2 w-2 rounded-full bg-[#F16B50]" />
-      INDUSTRIES WE SERVE
-      <Sparkles size={16} />
-    </span>
+  <div className="relative z-10 mx-auto flex w-full max-w-5xl flex-col items-center justify-center px-5 text-center md:px-10">
 
-    <Heading
-      headingText="Industries"
-      tag="h1"
-      color="light"
-      align="center"
-    />
+    <Heading headingText="Industries" color="light" />
 
-    <h2 className="mt-6 text-3xl font-semibold leading-tight text-white sm:text-4xl md:text-5xl">
+    <h1 className="mt-5 text-3xl leading-tight text-white sm:text-4xl md:text-3xl">
       Empowering industries.
       <span className="block text-[#F16B50]">
         Transforming possibilities.
       </span>
-    </h2>
+    </h1>
 
     <p className="mx-auto mt-6 max-w-2xl text-sm leading-8 text-white/75 md:text-base">
       Every industry has a unique story, challenges, and ambitions.
@@ -174,18 +156,10 @@ export default function IndustyPage() {
       innovate, adapt, and grow.
     </p>
 
-    <Link
-      href="#industries"
-      className="group mt-9 inline-flex items-center gap-3 rounded-full bg-[#F16B50] px-8 py-4 text-sm font-semibold text-white transition-all duration-300 hover:-translate-y-1 hover:bg-[#dc5b42]"
-    >
-      Explore Industries
-      <ArrowUpRight
-        size={18}
-        className="transition-transform group-hover:translate-x-1 group-hover:-translate-y-1"
-      />
-    </Link>
-  </motion.div>
+  </div>
 </section>
+
+
 
       {/* INDUSTRIES GRID */}
       <section
@@ -418,51 +392,7 @@ export default function IndustyPage() {
           </div>
         </div>
       </section>
-
-      {/* CTA */}
-      <section className="bg-white px-5 py-20 sm:px-8 md:py-28">
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.7 }}
-          className="relative mx-auto max-w-7xl overflow-hidden rounded-[2rem] bg-[#FCE8E2] px-7 py-16 text-center sm:px-12 md:py-20"
-        >
-          <div className="pointer-events-none absolute -right-20 -top-32 h-80 w-80 rounded-full bg-[#F16B50]/10 blur-2xl" />
-          <div className="pointer-events-none absolute -bottom-40 -left-20 h-80 w-80 rounded-full bg-white/60 blur-2xl" />
-
-          <div className="relative mx-auto max-w-3xl">
-            <div className="mb-6 flex items-center justify-center gap-2 text-[#F16B50]">
-              <Sparkles size={19} />
-              <span className="text-xs font-bold tracking-[0.2em]">
-                LET'S BUILD WHAT'S NEXT
-              </span>
-              <Sparkles size={19} />
-            </div>
-
-            <h2 className="text-3xl font-semibold leading-tight tracking-[-0.04em] sm:text-4xl md:text-5xl">
-              Your industry is evolving.
-              <span className="block text-[#F16B50]">
-                Let's evolve together.
-              </span>
-            </h2>
-
-            <p className="mx-auto mt-6 max-w-xl text-sm leading-8 text-[#77716D] md:text-base">
-              Have an idea, a challenge, or a vision for your business?
-              Let's explore how the right digital solution can make
-              a difference.
-            </p>
-
-            <Link
-              href="/contact"
-              className="mt-9 inline-flex items-center gap-3 rounded-full bg-[#202020] px-8 py-4 text-sm font-semibold text-white transition hover:bg-[#F16B50]"
-            >
-              Start a Conversation
-              <ArrowUpRight size={18} />
-            </Link>
-          </div>
-        </motion.div>
-      </section>
+\
     </main>
   );
 }

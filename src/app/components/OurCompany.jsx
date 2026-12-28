@@ -58,7 +58,7 @@ export default function OurCompany() {
             {/* Decorative Background */}
             <div className="absolute -left-5 -top-5 h-32 w-32 rounded-tl-[50px] border-l-[3px] border-t-[3px] border-[#F16B50]" />
 
-            <div className="group relative h-[420px] overflow-hidden rounded-[30px] sm:h-[520px]">
+            <div className="group relative h-[420px] overflow-hidden rounded-[30px] sm:h-[460px]">
               <img
                 src="https://images.unsplash.com/photo-1609689221666-e2887a15206e?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D"
                 alt="Amayara Studios creative and technology team"

@@ -13,5 +13,22 @@
   }
   body {
   font-family: var(--font-plus_pakarta_sans);
+   overflow-x: hidden;
   /* background-color: #F3F3E0; */
+}
+
+
+/* Hide scrollbar for Chrome, Safari and Edge */
+::-webkit-scrollbar {
+  display: none;
+}
+
+/* Hide scrollbar for Firefox */
+* {
+  scrollbar-width: none;
+}
+
+/* Hide scrollbar for IE and Edge */
+* {
+  -ms-overflow-style: none;
 }

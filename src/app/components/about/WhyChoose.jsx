@@ -91,7 +91,7 @@ const cardVariants = {
 
 export default function WhyChooseSection() {
   return (
-    <section className="bg-[#F8F7F2] px-5  md:px-10 ">
+    <section className=" px-5  md:px-10 py-10 ">
       <div className="mx-auto max-w-7xl">
         {/* Section Heading */}
        {/* Section Heading */}

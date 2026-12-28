@@ -114,7 +114,7 @@ export default function IndustriesSection() {
   return (
     <section
       id="industries"
-      className="relative overflow-hidden bg-[#F8F7F2] px-5 py-10 md:px-12  lg:px-20"
+      className="relative overflow-hidden  px-5 py-10 md:px-12  lg:px-20"
     >
       <div className="mx-auto max-w-7xl">
 
@@ -128,14 +128,14 @@ export default function IndustriesSection() {
   className="mx-auto mb-14 max-w-3xl text-center"
 >
   {/* Section Label */}
-  <div className="mb-6 flex items-center justify-center gap-3">
-    <span className="h-2 w-2 rounded-full bg-[#F16B50]" />
+  <div className=" flex items-center justify-center gap-3">
+   <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-[#A78BFA]/30 px-3 py-1.5">
+  {/* <Sparkles size={12} className="text-[#8873C9]" /> */}
 
-    <span className="text-xs font-semibold tracking-[0.2em] text-[#77716D]">
-      INDUSTRIES WE SERVE
-    </span>
-
-    <Sparkles size={15} className="text-[#F16B50]" />
+  <span className="text-[10px] font-semibold tracking-[0.18em] text-black">
+    INDUSTRIES WE SERVE
+  </span>
+</div>
   </div>
 
   {/* Reusable Heading */}

@@ -2,6 +2,10 @@ import { Geist, Geist_Mono, Lato, Plus_Jakarta_Sans } from "next/font/google";
 import "./globals.css";
 import Footer from "./components/Footer";
 import NavBar from "./components/NavBar";
+import ContactForm from "./components/ContactForm";
+import Testimonials from "./components/Testimonials";
+import CTASection from "./components/CtaSection";
+import SmoothScroll from "./components/SmoothScroll";
 // import Cursor from "./components/Cursor";
 
 const geistSans = Geist({
@@ -24,33 +28,7 @@ const plus_pakarta_sans = Plus_Jakarta_Sans({
   weight: ["400", "700"], // Optional: specify weights you need
 });
 
-export const metadata = {
-  title: "Yaazhtron Engineering Pvt Ltd",
-  description: "Yaazhtron Engineering's official website",
-  icons: [
-    {
-      rel: "icon",
-      type: "image/png",
-      sizes: "32x32",
-      url: "/favicon-32x32.png",
-    },
-    {
-      rel: "icon",
-      type: "image/png",
-      sizes: "16x16",
-      url: "/favicon-16x16.png",
-    },
-    {
-      rel: "apple-touch-icon",
-      sizes: "180x180",
-      url: "/apple-touch-icon.png",
-    },
-    {
-      rel: "manifest",
-      url: "/site.webmanifest",
-    },
-  ],
-};
+
 
 export default function RootLayout({ children }) {
   return (
@@ -58,11 +36,15 @@ export default function RootLayout({ children }) {
       <body
         className={`${geistSans.variable} ${geistMono.variable} ${lato.variable} ${plus_pakarta_sans.variable} antialiased`}
       >
+              <SmoothScroll></SmoothScroll>
+
         <div className="relative z-10 bg-white">
           <NavBar></NavBar>
           {children}
         </div>
-
+        <Testimonials></Testimonials>
+        <CTASection></CTASection>
+<ContactForm></ContactForm>
         <Footer></Footer>
       </body>
     </html>

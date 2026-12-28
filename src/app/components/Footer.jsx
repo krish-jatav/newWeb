@@ -28,17 +28,18 @@ const Footer = () => {
 
           {/* Brand */}
           <div>
-            <Link href="/" className="inline-block">
-              <span className="text-3xl font-bold tracking-tight">
-                Amayara
-                <span className="text-[#F16B50]">.</span>
-              </span>
-              <span className="mt-1 block text-[10px] font-medium uppercase tracking-[0.35em] text-white/50">
-                Studios
-              </span>
-            </Link>
+            <Link href="/" className="inline-flex items-center">
+  <img
+    src="fulllogo.png"
+    alt="Amayara Studios"
+    width={100}
+    height={60}
+    priority
+    className="h-auto w-[250px] object-contain"
+  />
+</Link>
 
-            <p className="mt-7 max-w-md text-sm leading-7 text-white/60">
+            <p className=" max-w-md text-sm leading-7 text-white/60">
               We bring creativity and technology together to build
               meaningful digital experiences. From intelligent
               solutions to innovative applications, we turn ideas

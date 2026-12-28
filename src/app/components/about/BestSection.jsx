@@ -1,4 +1,3 @@
-
 "use client";
 import Heading from "../Heading";
 import { motion, useInView } from "framer-motion";
@@ -7,7 +6,7 @@ import Image from "next/image";
 import Link from "next/link";
 import {
   ArrowUpRight,
-  Sparkles,
+  Quote,
   Palette,
   Lightbulb,
   Code2,
@@ -67,13 +66,17 @@ export default function WeAreTheBestSection() {
   }}
   className="mx-auto mb-16 max-w-4xl text-center"
 >
-  <motion.span
-    variants={fadeUp}
-    className="mb-5 inline-flex items-center gap-2 rounded-full border border-[#F16B50]/20 bg-[#FCE3DC]/50 px-5 py-2 text-xs font-semibold uppercase tracking-[0.18em] text-[#F16B50]"
-  >
-    <Sparkles size={14} />
-    Who We Are
-  </motion.span>
+<motion.span
+  variants={fadeUp}
+  className="mb-4 inline-flex items-center gap-2 rounded-full border border-[#A78BFA]/30  px-3 py-1.5"
+>
+ {/* <Quote size={11} className="text-[#000000]" /> */}
+
+  <span className="text-[9px] font-semibold tracking-[0.16em] text-[#000000]">
+    WHO WE ARE
+  </span>
+  
+</motion.span>
 
   <motion.div variants={fadeUp} className="mt-2 ">
     <Heading
@@ -154,7 +157,7 @@ export default function WeAreTheBestSection() {
             </motion.p>
 
             {/* Features */}
-            <motion.div
+            {/* <motion.div
               variants={fadeUp}
               className="mt-9 grid gap-5 sm:grid-cols-3"
             >
@@ -177,22 +180,37 @@ export default function WeAreTheBestSection() {
                   </div>
                 );
               })}
-            </motion.div>
+            </motion.div> */}
 
             {/* CTA */}
-            <motion.div variants={fadeUp} className="mt-10">
-              <Link
-                href="/about"
-                className="group inline-flex items-center gap-3 rounded-full bg-[#202020] px-7 py-4 text-sm font-semibold text-white transition-all duration-300 hover:-translate-y-1 hover:bg-[#F16B50]"
-              >
-                More About Us
+            
+<motion.div variants={fadeUp} className="mt-10">
+  <Link
+    href="/about"
+    className="group relative inline-flex items-center gap-5 overflow-hidden rounded-full border border-[#202020] bg-[#000000] py-2 pl-7 pr-2 text-sm font-semibold text-white transition-all duration-500 hover:border-[#F16B50] hover:bg-[#F16B50] hover:shadow-[0_12px_30px_rgba(241,107,80,0.25)]"
+  >
+    {/* Button Text */}
+    <span className="relative z-10 tracking-wide">
+      More About Us
+    </span>
 
-                <ArrowUpRight
-                  size={19}
-                  className="transition-transform group-hover:translate-x-1 group-hover:-translate-y-1"
-                />
-              </Link>
-            </motion.div>
+    {/* Animated Arrow Circle */}
+    <span className="relative flex h-11 w-11 items-center justify-center overflow-hidden rounded-full bg-[#F16B50] text-white transition-all duration-500 group-hover:bg-white group-hover:text-[#F16B50]">
+      <ArrowUpRight
+        size={20}
+        strokeWidth={2}
+        className="absolute transition-all duration-500 group-hover:translate-x-8 group-hover:-translate-y-8 group-hover:opacity-0"
+      />
+
+      <ArrowUpRight
+        size={20}
+        strokeWidth={2}
+        className="absolute -translate-x-8 translate-y-8 opacity-0 transition-all duration-500 group-hover:translate-x-0 group-hover:translate-y-0 group-hover:opacity-100"
+      />
+    </span>
+  </Link>
+</motion.div>
+
 
           </motion.div>
 

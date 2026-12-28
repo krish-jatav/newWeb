@@ -16,7 +16,7 @@ const CompanyCard = ({ company, index }) => {
   
   return (
     <div 
-      className="group relative bg-white rounded-3xl shadow hover:shadow-xl transition-all duration-500 transform hover:-translate-y-2 overflow-hidden"
+      className="group relative  rounded-3xl shadow hover:shadow-xl transition-all duration-500 transform hover:-translate-y-2 overflow-hidden"
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={() => setIsHovered(false)}
     >
@@ -24,7 +24,7 @@ const CompanyCard = ({ company, index }) => {
       <div className="relative p-6">
        <div className='flex gap-5 items-center'>
          <div className="flex items-center w-full  justify-between mb-6">
-  <div className='flex items-center gap-5 w-full bg-[#F8F8F8] p-3 rounded-3xl'>
+  <div className='flex items-center gap-5 w-full  p-3 rounded-3xl'>
          <div className="flex">
             <div className={`p- rounded-2xl h-15 w-15 md:h-20 md:w-20 bg-white shadow transform group-hover:scale-110 transition-transform duration-300`}>
   <img src={company.logo} alt="logo" className=" h-full w-full object-contain" />

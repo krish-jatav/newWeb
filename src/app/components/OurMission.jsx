@@ -208,7 +208,7 @@ const OurMission = () => {
         </motion.div>
 
         {/* Bottom Statement */}
-        <motion.div
+        {/* <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
@@ -221,7 +221,7 @@ const OurMission = () => {
               {" "}Focused on what&apos;s next.
             </span>
           </p>
-        </motion.div>
+        </motion.div> */}
 
       </div>
     </section>

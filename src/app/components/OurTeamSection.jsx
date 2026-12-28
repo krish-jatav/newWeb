@@ -2,7 +2,7 @@
 "use client"
 import { motion } from "framer-motion";
 import { GoArrowUpRight } from "react-icons/go";
-import { Button } from "./Button";
+// import { Button } from "./Button";
 import Link from "next/link";
 import Heading from "./Heading";
 import { useState } from "react";

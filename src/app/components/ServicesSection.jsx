@@ -1,20 +1,17 @@
 
 "use client";
 
-import { useState } from "react";
+import { useState, useRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import Link from "next/link";
 import {
   ArrowUpRight,
-  Plus,
-  Minus,
   BrainCircuit,
   Layers3,
   Smartphone,
   Glasses,
-  GraduationCap,
-  Sparkles,
   Palette,
+  Sparkles,
 } from "lucide-react";
 
 import Heading from "./Heading";
@@ -27,9 +24,10 @@ const services = [
       "Transform business operations with artificial intelligence, machine learning, intelligent automation and data-driven innovation.",
     icon: BrainCircuit,
     image:
-      "https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&w=600&q=85",
+      "https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&w=1000&q=85",
     tag: "SMART INNOVATION",
     href: "/services/ai-intelligent-solutions",
+    accent: "#8873C9",
   },
   {
     id: "002",
@@ -38,9 +36,10 @@ const services = [
       "Build scalable enterprise software and powerful SaaS platforms designed to simplify workflows and accelerate business growth.",
     icon: Layers3,
     image:
-      "https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=600&q=85",
+      "https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1000&q=85",
     tag: "BUSINESS TECHNOLOGY",
     href: "/services/software-enterprise-saas",
+    accent: "#478B70",
   },
   {
     id: "003",
@@ -49,9 +48,10 @@ const services = [
       "Create high-performance applications with intuitive interfaces, seamless functionality and scalable architecture.",
     icon: Smartphone,
     image:
-      "https://images.unsplash.com/photo-1559028012-481c04fa702d?auto=format&fit=crop&w=600&q=85",
+      "https://images.unsplash.com/photo-1559028012-481c04fa702d?auto=format&fit=crop&w=1000&q=85",
     tag: "APPLICATION DEVELOPMENT",
     href: "/services/app-development",
+    accent: "#F16B50",
   },
   {
     id: "004",
@@ -60,237 +60,291 @@ const services = [
       "Bring ideas to life through immersive experiences that transform how people interact, learn and connect with technology.",
     icon: Glasses,
     image:
-      "https://images.unsplash.com/photo-1617802690992-15d93263d3a9?auto=format&fit=crop&w=600&q=85",
+      "https://images.unsplash.com/photo-1617802690992-15d93263d3a9?auto=format&fit=crop&w=1000&q=85",
     tag: "IMMERSIVE TECHNOLOGY",
     href: "/services/ar-vr-mr",
+    accent: "#5686B7",
   },
   {
     id: "005",
-    title: "Digital Learning Solutions",
-    description:
-      "Empower modern learning with interactive platforms, e-learning experiences and engaging educational technologies.",
-    icon: GraduationCap,
-    image:
-      "https://images.unsplash.com/photo-1501504905252-473c47e087f8?auto=format&fit=crop&w=600&q=85",
-    tag: "FUTURE OF LEARNING",
-    href: "/services/digital-learning",
-  },
-  {
-    id: "006",
     title: "UI/UX & Product Design",
     description:
       "Design meaningful digital experiences with user-focused interfaces, creative thinking and intuitive product journeys.",
     icon: Palette,
     image:
-      "https://images.unsplash.com/photo-1558655146-d09347e92766?auto=format&fit=crop&w=600&q=85",
+      "https://images.unsplash.com/photo-1558655146-d09347e92766?auto=format&fit=crop&w=1000&q=85",
     tag: "CREATIVE EXPERIENCES",
     href: "/services/ui-ux-design",
+    accent: "#8873C9",
   },
 ];
 
-export default function ServicesSection() {
-  const [activeService, setActiveService] = useState("001");
+// Magnetic image component
+const MagneticImage = ({ service, active, mousePosition }) => {
+  const Icon = service.icon;
 
-  const toggleService = (id) => {
-    setActiveService((current) => (current === id ? null : id));
+  return (
+    <AnimatePresence>
+      {active && (
+        <motion.div
+          key={service.id}
+          initial={{
+            opacity: 0,
+            scale: 0.8,
+            rotate: -8,
+          }}
+          animate={{
+            opacity: 1,
+            scale: 1,
+            rotate: 0,
+            x: mousePosition.x * 0.12,
+            y: mousePosition.y * 0.12,
+          }}
+          exit={{
+            opacity: 0,
+            scale: 0.85,
+            rotate: 8,
+          }}
+          transition={{
+            opacity: { duration: 0.25 },
+            scale: {
+              duration: 0.45,
+              ease: [0.22, 1, 0.36, 1],
+            },
+            rotate: { duration: 0.4 },
+            x: {
+              type: "spring",
+              stiffness: 120,
+              damping: 18,
+            },
+            y: {
+              type: "spring",
+              stiffness: 120,
+              damping: 18,
+            },
+          }}
+          className="pointer-events-none  absolute right-96 top-1/2 z-30 hidden h-48 w-64 -translate-y-1/2 overflow-hidden rounded-2xl shadow-2xl md:block"
+        >
+          <img
+            src={service.image}
+            alt={service.title}
+            className="h-full w-full object-cover"
+          />
+
+          <div className="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent" />
+
+          <div className="absolute bottom-4 left-4 flex items-center gap-2 text-white">
+            <Icon size={17} />
+            <span className="text-xs font-semibold tracking-wider">
+              {service.tag}
+            </span>
+          </div>
+        </motion.div>
+      )}
+    </AnimatePresence>
+  );
+};
+
+export default function ServicesSection() {
+  const [activeService, setActiveService] = useState(null);
+  const [mousePosition, setMousePosition] = useState({
+    x: 0,
+    y: 0,
+  });
+
+  const sectionRef = useRef(null);
+
+  const handleMouseMove = (e) => {
+    const rect = e.currentTarget.getBoundingClientRect();
+
+    setMousePosition({
+      x: e.clientX - rect.left - rect.width / 2,
+      y: e.clientY - rect.top - rect.height / 2,
+    });
+  };
+
+  const fadeUp = {
+    hidden: {
+      opacity: 0,
+      y: 30,
+    },
+    visible: {
+      opacity: 1,
+      y: 0,
+      transition: {
+        duration: 0.7,
+        ease: [0.22, 1, 0.36, 1],
+      },
+    },
   };
 
   return (
     <section
-      id="services"
-      className="relative overflow-hidden bg-[#ffffff] px-10   "
+      ref={sectionRef}
+      className="relative overflow-hidden bg-[#F8F7F2] px-5 py-24 md:px-10 md:py-32"
     >
-      <div className="mx-auto max-w-7xl">
+      <div className="mx-auto max-w-8xl">
 
         {/* Section Heading */}
-        <div className="mx-auto mb-10 max-w-4xl text-center">
+        {/* Section Heading */}
+<motion.div
+  variants={fadeUp}
+  initial="hidden"
+  whileInView="visible"
+  viewport={{ once: true }}
+  className="mb-16 flex flex-col items-center text-center"
+>
+<div className="mb-4 flex items-center justify-center">
+  <div className=" inline-flex items-center gap-2 rounded-full border border-[#A78BFA]/30 px-3 py-1.5">
+    {/* <Sparkles size={11} className="text-white" /> */}
 
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
-            className="mb-6 flex items-center justify-center gap-3"
-          >
-            <span className="h-2 w-2 rounded-full bg-[#F16B50]" />
+    <span className="text-[9px] font-semibold tracking-[0.16em] ">
+      WHAT WE DO
+    </span>
+  </div>
+</div>
 
-            <span className="text-xs font-semibold tracking-[0.2em] text-[#77716D]">
-              OUR EXPERTISE
-            </span>
+  <Heading
+    headingText="Creative Solutions for a Digital World"
+    tag="h2"
+    align="center"
+  />
 
-            <Sparkles size={15} className="text-[#F16B50]" />
-          </motion.div>
+  <p className="mx-auto mt-5 max-w-2xl text-center text-sm leading-7 text-[#77736D] md:text-base">
+    We combine creativity, technology and innovation to build
+    meaningful digital experiences that help businesses move forward.
+  </p>
+</motion.div>
 
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.7 }}
-          >
-            <Heading
-              headingText="Solutions built for what's next."
-              tag="h2"
-              align="center"
-            />
-          </motion.div>
-
-          <motion.p
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.7, delay: 0.1 }}
-            className="mx-auto mt-6 max-w-2xl text-sm leading-8 text-[#77716D] md:text-base"
-          >
-            We combine innovation, technology and creative thinking
-            to build digital solutions that solve real-world
-            challenges and create lasting impact.
-          </motion.p>
-
-          <motion.div
-            initial={{ opacity: 0, y: 15 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.7, delay: 0.2 }}
-          >
-            <Link
-              href="/services"
-              className="group mt-7 inline-flex items-center gap-2 text-sm font-semibold text-[#202020] transition-colors hover:text-[#F16B50]"
-            >
-              Discover all services
-              <ArrowUpRight
-                size={18}
-                className="transition-transform group-hover:translate-x-1 group-hover:-translate-y-1"
-              />
-            </Link>
-          </motion.div>
-        </div>
-
-        {/* Expandable Services */}
-        <motion.div
-          initial={{ opacity: 0, y: 25 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.1 }}
-          transition={{ duration: 0.7 }}
-          className="border-t border-[#202020]/15"
-        >
-          {services.map((service) => {
-            const isOpen = activeService === service.id;
+        {/* Services List */}
+        <div className="relative border-t border-[#DEDCD4]">
+          {services.map((service, index) => {
             const Icon = service.icon;
+            const isActive = activeService === service.id;
 
             return (
-              <div
+              <motion.div
                 key={service.id}
-                className={`border-b border-[#202020]/15 transition-colors p-5 duration-300 ${
-                  isOpen ? "bg-[#f6f6f6]" : "bg-white"
-                }`}
+                initial={{ opacity: 0, y: 25 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.2 }}
+                transition={{
+                  duration: 0.6,
+                  delay: index * 0.08,
+                }}
+                onMouseEnter={() => {
+                  setActiveService(service.id);
+                  setMousePosition({ x: 0, y: 0 });
+                }}
+                onMouseLeave={() => {
+                  setActiveService(null);
+                  setMousePosition({ x: 0, y: 0 });
+                }}
+                onMouseMove={handleMouseMove}
+                onFocus={() => setActiveService(service.id)}
+                onBlur={() => setActiveService(null)}
+                className="group relative border-b border-[#DEDCD4]"
               >
-                {/* Accordion Header */}
-                <button
-                  type="button"
-                  onClick={() => toggleService(service.id)}
-                  aria-expanded={isOpen}
-                  aria-controls={`service-panel-${service.id}`}
-                  className="group flex w-full items-center gap-4 py-7 text-left md:gap-10 md:py-8"
+                <Link
+                  href={service.href}
+                  className="relative z-10 flex items-center justify-between gap-5 py-8 md:py-10"
                 >
-                  {/* Number */}
-                  <span
-                    className={`w-10 shrink-0 text-sm font-semibold tracking-wide transition-colors duration-300 md:w-16 md:text-base ${
-                      isOpen ? "text-[#F16B50]" : "text-[#999999]"
-                    }`}
-                  >
-                    {service.id}
-                  </span>
+                  {/* Number and Icon */}
+                  <div className="flex shrink-0 items-center gap-4 md:gap-7">
+                    <span className="text-xs font-semibold tracking-widest text-[#A6A199]">
+                      {service.id}
+                    </span>
 
-                  {/* Title */}
-                  <span
-                    className={`flex-1 text-lg font-semibold tracking-tight transition-colors duration-300 sm:text-xl md:text-2xl ${
-                      isOpen
-                        ? "text-[#F16B50]"
-                        : "text-[#202020] group-hover:text-[#F16B50]"
-                    }`}
-                  >
-                    {service.title}
-                  </span>
-
-                  {/* Plus / Minus */}
-                  <span
-                    className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-full border transition-all duration-300 md:h-12 md:w-12 ${
-                      isOpen
-                        ? "rotate-180 border-[#F16B50] bg-[#F16B50] text-white"
-                        : "border-[#202020]/20 text-[#202020] group-hover:border-[#F16B50] group-hover:text-[#F16B50]"
-                    }`}
-                  >
-                    {isOpen ? (
-                      <Minus size={20} strokeWidth={1.5} />
-                    ) : (
-                      <Plus size={20} strokeWidth={1.5} />
-                    )}
-                  </span>
-                </button>
-
-                {/* Expandable Content */}
-                <AnimatePresence initial={false}>
-                  {isOpen && (
-                    <motion.div
-                      id={`service-panel-${service.id}`}
-                      key="content"
-                      initial={{ height: 0, opacity: 0 }}
-                      animate={{ height: "auto", opacity: 1 }}
-                      exit={{ height: 0, opacity: 0 }}
-                      transition={{
-                        height: { duration: 0.4, ease: "easeInOut" },
-                        opacity: { duration: 0.3 },
+                    <div
+                      className="flex h-11 w-11 items-center justify-center rounded-full transition-all duration-300 md:h-14 md:w-14"
+                      style={{
+                        backgroundColor: isActive
+                          ? service.accent
+                          : `${service.accent}18`,
+                        color: isActive ? "#FFFFFF" : service.accent,
                       }}
-                      className="overflow-hidden"
                     >
-                      <div className="grid gap-6 pb-8 pl-0 md:grid-cols-[180px_1fr] md:gap-9 md:pb-10 md:pl-24">
+                      <Icon size={23} strokeWidth={1.7} />
+                    </div>
+                  </div>
 
-                        {/* Small Image */}
-                        <div className="relative h-40 overflow-hidden rounded-xl sm:h-48 md:h-32">
-                          <img
-                            src={service.image}
-                            alt={service.title}
-                            loading="lazy"
-                            className="h-full w-full object-cover transition-transform duration-700 hover:scale-105"
-                          />
-                        </div>
+                  {/* Service Details */}
+                  <div className="relative z-10 flex-1 pr-2 md:pr-10">
+                    <span
+                      className="mb-2 block text-[9px] font-bold tracking-[0.2em] transition-colors md:text-[10px]"
+                      style={{
+                        color: isActive ? service.accent : "#96918A",
+                      }}
+                    >
+                      {service.tag}
+                    </span>
 
-                        {/* Description */}
-                        <div className="flex flex-col items-start justify-center">
-                          <div className="mb-3 flex items-center gap-2">
-                            <Icon
-                              size={17}
-                              className="text-[#F16B50]"
-                              strokeWidth={1.8}
-                            />
-                            <span className="text-[10px] font-bold tracking-[0.18em] text-[#F16B50]">
-                              {service.tag}
-                            </span>
-                          </div>
+                    <h3
+                      className="max-w-2xl text-lg font-semibold tracking-tight text-[#242424] transition-all duration-300 md:text-3xl lg:text-4xl"
+                      style={{
+                        color: isActive ? service.accent : "#242424",
+                      }}
+                    >
+                      {service.title}
+                    </h3>
 
-                          <p className="max-w-2xl text-sm leading-7 text-[#292827] md:text-base">
-                            {service.description}
-                          </p>
+                    <p className="mt-3 hidden max-w-xl text-sm leading-7 text-[#858078] md:block">
+                      {service.description}
+                    </p>
+                  </div>
 
-                          <Link
-                            href={service.href}
-                            className="group mt-5 inline-flex items-center gap-2 text-sm font-semibold text-[#202020] transition-colors hover:text-[#F16B50]"
-                          >
-                            Explore Service
-                            <ArrowUpRight
-                              size={17}
-                              className="transition-transform group-hover:translate-x-1 group-hover:-translate-y-1"
-                            />
-                          </Link>
-                        </div>
-                      </div>
+                  {/* Arrow */}
+                  <div
+                    className="relative z-10 flex h-10 w-10 shrink-0 items-center justify-center rounded-full border transition-all duration-300 md:h-14 md:w-14"
+                    style={{
+                      borderColor: isActive ? service.accent : "#DAD7CE",
+                      backgroundColor: isActive
+                        ? service.accent
+                        : "transparent",
+                      color: isActive ? "#FFFFFF" : "#242424",
+                    }}
+                  >
+                    <ArrowUpRight
+                      size={22}
+                      className="transition-transform duration-300 group-hover:rotate-45"
+                    />
+                  </div>
+                </Link>
+
+                {/* Magnetic Hover Image */}
+                <MagneticImage
+                  service={service}
+                  active={isActive}
+                  mousePosition={mousePosition}
+                />
+
+                {/* Mobile Image */}
+                <AnimatePresence>
+                  {isActive && (
+                    <motion.div
+                      initial={{ opacity: 0, height: 0 }}
+                      animate={{ opacity: 1, height: "auto" }}
+                      exit={{ opacity: 0, height: 0 }}
+                      className="overflow-hidden md:hidden"
+                    >
+                      <img
+                        src={service.image}
+                        alt={service.title}
+                        className="mb-6 h-52 w-full rounded-2xl object-cover"
+                      />
+
+                      <p className="mb-6 text-sm leading-7 text-[#77736D]">
+                        {service.description}
+                      </p>
                     </motion.div>
                   )}
                 </AnimatePresence>
-              </div>
+              </motion.div>
             );
           })}
-        </motion.div>
+        </div>
+
+     
 
       </div>
     </section>

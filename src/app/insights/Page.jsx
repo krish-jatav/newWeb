@@ -6,7 +6,6 @@ import Link from "next/link";
 import { motion } from "framer-motion";
 import {
   ArrowUpRight,
-  ArrowRight,
   Sparkles,
   Clock3,
   CalendarDays,
@@ -17,7 +16,7 @@ import {
   TrendingUp,
 } from "lucide-react";
 
-import Heading from "../Heading";
+import Heading from "../components/Heading";
 
 const insights = [
   {
@@ -150,70 +149,53 @@ export default function InsightsPage() {
   const featuredInsight = insights[0];
 
   return (
-    <main className="overflow-hidden bg-[#F8F7F2] text-[#202020]">
+    <main className="overflow-hidden  text-[#202020]">
 
       {/* HERO SECTION */}
-      <section className="relative flex min-h-[85vh] items-center justify-center overflow-hidden bg-[#110f0f]">
-        <img
-          src="/image_19.jpg"
-          alt="Creative ideas and innovation at Amayara Studios"
-          className="absolute inset-0 h-full w-full object-cover object-center"
-        />
+   
 
-        <div className="absolute inset-0 bg-black/80" />
 
-        <div className="pointer-events-none absolute left-1/2 top-1/2 h-[450px] w-[450px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#F16B50]/10 blur-[130px]" />
+<section className="relative flex min-h-[70vh] items-center justify-center overflow-hidden bg-[#110f0f]">
 
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8 }}
-          className="relative z-10 mx-auto flex w-full max-w-5xl flex-col items-center px-5 text-center md:px-10"
-        >
-          <span className="mb-6 inline-flex items-center gap-3 text-xs font-semibold tracking-[0.25em] text-[#F16B50]">
-            <span className="h-2 w-2 rounded-full bg-[#F16B50]" />
-            IDEAS, KNOWLEDGE & PERSPECTIVES
-            <Sparkles size={16} />
-          </span>
+  {/* Background Image */}
+  <img
+    src="https://images.unsplash.com/photo-1518770660439-4636190af475?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D"
+    alt="Creative ideas and innovation at Amayara Studios"
+    className="absolute inset-0 h-full w-full object-cover object-center"
+  />
 
-          <Heading
-            headingText="Insights"
-            tag="h1"
-            color="light"
-            align="center"
-          />
+  {/* Dark Overlay */}
+  <div className="absolute inset-0 bg-[#000000d8]" />
 
-          <h2 className="mt-6 text-3xl font-semibold leading-tight text-white sm:text-4xl md:text-5xl">
-            Ideas that inspire.
-            <span className="block text-[#F16B50]">
-              Insights that move you forward.
-            </span>
-          </h2>
+  {/* Hero Content */}
+  <div className="relative z-10 mx-auto flex w-full max-w-5xl flex-col items-center justify-center px-5 text-center md:px-10">
 
-          <p className="mx-auto mt-6 max-w-2xl text-sm leading-8 text-white/75 md:text-base">
-            Explore fresh perspectives on technology, creativity,
-            digital transformation, and the ideas shaping tomorrow.
-            Stay curious. Keep discovering. Think beyond the ordinary.
-          </p>
+    <Heading headingText="Insights" color="light" />
 
-          <Link
-            href="#latest-insights"
-            className="group mt-9 inline-flex items-center gap-3 rounded-full bg-[#F16B50] px-8 py-4 text-sm font-semibold text-white transition hover:-translate-y-1 hover:bg-[#dc5b42]"
-          >
-            Explore Our Insights
-            <ArrowUpRight
-              size={18}
-              className="transition-transform group-hover:translate-x-1 group-hover:-translate-y-1"
-            />
-          </Link>
-        </motion.div>
-      </section>
+    <h1 className="mt-5 text-3xl leading-tight text-white sm:text-4xl md:text-3xl">
+      Ideas that inspire.
+      <span className="block text-[#F16B50]">
+        Insights that move you forward.
+      </span>
+    </h1>
+
+    <p className="mx-auto mt-6 max-w-2xl text-sm leading-8 text-white/75 md:text-base">
+      Explore fresh perspectives on technology, creativity,
+      digital transformation, and the ideas shaping tomorrow.
+      Stay curious. Keep discovering. Think beyond the ordinary.
+    </p>
+
+  </div>
+</section>
+
+
+
 
       {/* FEATURED INSIGHT */}
-      <section className="bg-white px-5 py-20 sm:px-8 md:py-28">
-        <div className="mx-auto max-w-7xl">
+      <section className="bg-white px-5 py-10 ">
+        <div className="mx-auto max-w-8xl">
 
-          <div className="mb-12 flex flex-wrap items-center justify-between gap-5">
+          {/* <div className="mb-12 flex flex-wrap items-center justify-between gap-5">
             <div className="flex items-center gap-3">
               <span className="h-2 w-2 rounded-full bg-[#F16B50]" />
               <span className="text-xs font-semibold tracking-[0.2em] text-[#77716D]">
@@ -224,7 +206,7 @@ export default function InsightsPage() {
             <span className="rounded-full border border-[#202020]/10 px-4 py-2 text-xs font-medium text-[#77716D]">
               Featured Article
             </span>
-          </div>
+          </div> */}
 
           <motion.div
             initial="hidden"
@@ -232,9 +214,9 @@ export default function InsightsPage() {
             viewport={{ once: true }}
             variants={fadeUp}
             transition={{ duration: 0.7 }}
-            className="grid overflow-hidden rounded-[2rem] bg-[#F8F7F2] lg:grid-cols-2"
+            className="grid overflow-hidden   lg:grid-cols-2"
           >
-            <div className="relative min-h-[300px] overflow-hidden lg:min-h-[480px]">
+            <div className="relative min-h-[300px] rounded-2xl overflow-hidden lg:min-h-[480px]">
               <img
                 src={featuredInsight.image}
                 alt={featuredInsight.title}
@@ -470,50 +452,7 @@ export default function InsightsPage() {
         </div>
       </section>
 
-      {/* NEWSLETTER CTA */}
-      <section className="bg-[#202020] px-5 py-20 text-white sm:px-8 md:py-28">
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.7 }}
-          className="relative mx-auto max-w-7xl overflow-hidden rounded-[2rem] border border-white/10 bg-[#292725] px-7 py-16 text-center sm:px-12 md:py-20"
-        >
-          <div className="pointer-events-none absolute -right-20 -top-32 h-80 w-80 rounded-full bg-[#F16B50]/10 blur-3xl" />
-          <div className="pointer-events-none absolute -bottom-40 -left-20 h-80 w-80 rounded-full bg-[#F16B50]/10 blur-3xl" />
-
-          <div className="relative mx-auto max-w-3xl">
-            <div className="mb-6 flex items-center justify-center gap-3 text-[#F16B50]">
-              <BookOpen size={19} />
-              <span className="text-xs font-bold tracking-[0.2em]">
-                STAY CURIOUS
-              </span>
-              <Sparkles size={18} />
-            </div>
-
-            <h2 className="text-3xl font-semibold leading-tight tracking-[-0.04em] sm:text-4xl md:text-5xl">
-              Keep exploring.
-              <span className="block text-[#F16B50]">
-                Keep moving forward.
-              </span>
-            </h2>
-
-            <p className="mx-auto mt-6 max-w-xl text-sm leading-8 text-white/60 md:text-base">
-              Great ideas deserve to be shared. Connect with our team
-              to discuss technology, creativity, and what's possible
-              for your business.
-            </p>
-
-            <Link
-              href="/contact"
-              className="mt-9 inline-flex items-center gap-3 rounded-full bg-[#F16B50] px-8 py-4 text-sm font-semibold text-white transition hover:-translate-y-1 hover:bg-[#dc5b42]"
-            >
-              Connect With Us
-              <ArrowUpRight size={18} />
-            </Link>
-          </div>
-        </motion.div>
-      </section>
+   
     </main>
   );
 }
