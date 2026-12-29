@@ -120,7 +120,7 @@ const ContactForm = () => {
         <div className="grid gap-10 lg:grid-cols-[0.85fr_1.15fr] lg:gap-16">
 
           {/* Contact Information */}
-          <div className="flex flex-col justify-between rounded-3xl bg-[#000000] p-7 text-white md:p-10">
+          <div className="flex flex-col justify-between rounded-3xl bg-[#080808] p-7 text-white md:p-10">
 
             <div>
               <h2 className="text-2xl font-semibold md:text-3xl">

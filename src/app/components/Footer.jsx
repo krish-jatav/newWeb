@@ -6,6 +6,7 @@ import {
   Linkedin,
   Facebook,
   Mail,
+  MoveUpRight,
 } from "lucide-react";
 
 const Footer = () => {
@@ -18,28 +19,37 @@ const Footer = () => {
     { name: "Contact Us", href: "/contact" },
   ];
 
-  return (
-    <footer className="bg-[#000000] px-5 pb-6 pt-16 text-white md:px-12 lg:px-20">
+  const socialLinks = [
+    { name: "Instagram", href: "#", icon: Instagram },
+    { name: "LinkedIn", href: "#", icon: Linkedin },
+    { name: "Facebook", href: "#", icon: Facebook },
+  ];
 
-      <div className="mx-auto max-w-8xl">
+  return (
+    <footer className="relative overflow-hidden bg-[#080808] px-5 pt-16 text-white sm:px-8 md:px-12 md:pt-20 lg:px-20">
+
+      {/* Decorative background */}
+      <div className="pointer-events-none absolute -right-40 -top-40 h-80 w-80 rounded-full bg-[#F16B50]/[0.07] blur-[100px]" />
+
+      <div className="relative mx-auto max-w-[1440px]">
 
         {/* Main Footer */}
-        <div className="grid gap-12 pb-14 md:grid-cols-2 lg:grid-cols-[1.5fr_0.7fr_0.8fr] lg:gap-20">
+        <div className="grid grid-cols-1 gap-12 border-b border-white/10 pb-14 sm:grid-cols-2 lg:grid-cols-[1.5fr_0.8fr_1fr] lg:gap-16 lg:pb-20">
 
-          {/* Brand */}
-          <div>
+          {/* Brand Section */}
+          <div className="sm:col-span-2 lg:col-span-1">
+
             <Link href="/" className="inline-flex items-center">
-  <img
-    src="fulllogo.png"
-    alt="Amayara Studios"
-    width={100}
-    height={60}
-    priority
-    className="h-auto w-[250px] object-contain"
-  />
-</Link>
+              <img
+                src="/fulllogo.png"
+                alt="Amayara Studios"
+                width={250}
+                height={100}
+                className="h-auto w-[190px] object-contain sm:w-[220px] md:w-[240px]"
+              />
+            </Link>
 
-            <p className=" max-w-md text-sm leading-7 text-white/60">
+            <p className="mt-6 max-w-md text-sm leading-7 text-white/55">
               We bring creativity and technology together to build
               meaningful digital experiences. From intelligent
               solutions to innovative applications, we turn ideas
@@ -48,108 +58,111 @@ const Footer = () => {
 
             <Link
               href="/contact"
-              className="group mt-7 inline-flex items-center gap-2 text-sm font-semibold text-[#F16B50] transition-colors hover:text-white"
+              className="group mt-7 inline-flex items-center gap-2 text-sm font-semibold text-[#F16B50] transition-colors duration-300 hover:text-white"
             >
               Let's work together
               <ArrowUpRight
                 size={17}
-                className="transition-transform group-hover:translate-x-1 group-hover:-translate-y-1"
+                className="transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1"
               />
             </Link>
           </div>
 
           {/* Quick Links */}
           <div>
-            <h3 className="mb-7 text-xs font-semibold uppercase tracking-[0.2em] text-white/40">
+            <h3 className="mb-6 text-xs font-semibold uppercase tracking-[0.2em] text-white/40">
               Explore
             </h3>
 
-            <ul className="space-y-4">
+            <ul className="grid grid-cols-2 gap-x-5 gap-y-5 sm:grid-cols-1">
               {quickLinks.map((link) => (
                 <li key={link.name}>
                   <Link
                     href={link.href}
-                    className="text-sm text-white/70 transition-colors duration-300 hover:text-[#F16B50]"
+                    className="group inline-flex items-center gap-1.5 text-sm text-white/65 transition-colors duration-300 hover:text-[#F16B50]"
                   >
                     {link.name}
+                    <MoveUpRight
+                      size={12}
+                      className="opacity-0 transition-all duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:opacity-100"
+                    />
                   </Link>
                 </li>
               ))}
             </ul>
           </div>
 
-          {/* Contact */}
+          {/* Contact Section */}
           <div>
-            <h3 className="mb-7 text-xs font-semibold uppercase tracking-[0.2em] text-white/40">
+            <h3 className="mb-6 text-xs font-semibold uppercase tracking-[0.2em] text-white/40">
               Get in touch
             </h3>
 
-            <p className="mb-5 max-w-xs text-sm leading-6 text-white/60">
-              Have a project in mind? We'd love to hear about it.
+            <p className="mb-6 max-w-xs text-sm leading-7 text-white/55">
+              Have an idea or a project in mind? Let's create
+              something meaningful together.
             </p>
 
             <a
               href="mailto:info@amayara.com"
-              className="group inline-flex items-center gap-3 text-sm text-white/80 transition-colors hover:text-[#F16B50]"
+              className="group inline-flex items-center gap-3 break-all text-sm text-white/80 transition-colors duration-300 hover:text-[#F16B50]"
             >
-              <Mail size={17} className="text-[#F16B50]" />
+              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-white/10 bg-white/[0.03] transition-all duration-300 group-hover:border-[#F16B50]/50 group-hover:bg-[#F16B50]/10">
+                <Mail size={17} className="text-[#F16B50]" />
+              </span>
               info@amayara.com
             </a>
 
             {/* Social Links */}
-            <div className="mt-8 flex items-center gap-3">
-              <a
-                href="#"
-                aria-label="Instagram"
-                className="flex h-10 w-10 items-center justify-center rounded-full border border-white/15 text-white/70 transition-all hover:border-[#F16B50] hover:bg-[#F16B50] hover:text-white"
-              >
-                <Instagram size={17} />
-              </a>
+            <div className="mt-8">
+              <p className="mb-4 text-xs font-medium uppercase tracking-[0.15em] text-white/35">
+                Follow us
+              </p>
 
-              <a
-                href="#"
-                aria-label="LinkedIn"
-                className="flex h-10 w-10 items-center justify-center rounded-full border border-white/15 text-white/70 transition-all hover:border-[#F16B50] hover:bg-[#F16B50] hover:text-white"
-              >
-                <Linkedin size={17} />
-              </a>
+              <div className="flex items-center gap-3">
+                {socialLinks.map((social) => {
+                  const Icon = social.icon;
 
-              <a
-                href="#"
-                aria-label="Facebook"
-                className="flex h-10 w-10 items-center justify-center rounded-full border border-white/15 text-white/70 transition-all hover:border-[#F16B50] hover:bg-[#F16B50] hover:text-white"
-              >
-                <Facebook size={17} />
-              </a>
+                  return (
+                    <a
+                      key={social.name}
+                      href={social.href}
+                      aria-label={social.name}
+                      className="flex h-10 w-10 items-center justify-center rounded-full border border-white/10 bg-white/[0.03] text-white/65 transition-all duration-300 hover:-translate-y-1 hover:border-[#F16B50] hover:bg-[#F16B50] hover:text-white"
+                    >
+                      <Icon size={17} />
+                    </a>
+                  );
+                })}
+              </div>
             </div>
           </div>
-
         </div>
 
         {/* Bottom Footer */}
-        <div className="flex flex-col gap-5 border-t border-white/10 py-6 md:flex-row md:items-center md:justify-between">
+        <div className="flex flex-col gap-5 py-7 md:flex-row md:items-center md:justify-between">
 
-          <p className="text-xs text-white/40">
+          <p className="text-center text-xs leading-6 text-white/40 md:text-left">
             © {new Date().getFullYear()} Amayara Studios. All rights reserved.
           </p>
 
-          <div className="flex flex-wrap items-center gap-5 text-xs text-white/40">
+          <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-3 text-xs text-white/40">
             <Link
               href="/privacy-policy"
-              className="transition-colors hover:text-white"
+              className="transition-colors duration-300 hover:text-[#F16B50]"
             >
               Privacy Policy
             </Link>
 
             <Link
               href="/terms"
-              className="transition-colors hover:text-white"
+              className="transition-colors duration-300 hover:text-[#F16B50]"
             >
               Terms & Conditions
             </Link>
           </div>
 
-          <p className="text-xs text-white/40">
+          <p className="text-center text-xs text-white/40 md:text-right">
             Designed with <span className="text-[#F16B50]">♥</span> by Amayara Studios
           </p>
 

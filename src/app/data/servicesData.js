@@ -5,7 +5,7 @@ export const servicesData = {
     subtitle: "Transform your business with AI.",
     description:
       "We build intelligent solutions that automate processes, improve efficiency, and help businesses make smarter decisions. From AI-powered applications to machine learning models, we turn complex challenges into intelligent opportunities.",
-    image: "/services/ai.jpg",
+    image: "https://cdn.pixabay.com/photo/2015/03/08/09/30/head-663997_1280.jpg",
     features: [
       "Artificial Intelligence",
       "Machine Learning",
@@ -23,7 +23,7 @@ export const servicesData = {
     subtitle: "Scalable software for modern businesses.",
     description:
       "We design and develop powerful enterprise software and SaaS platforms that simplify business operations. Our solutions are built for scalability, security, performance, and long-term business growth.",
-    image: "/services/software.jpg",
+    image: "https://cdn.pixabay.com/photo/2015/03/08/09/30/head-663997_1280.jpg",
     features: [
       "Enterprise Software Development",
       "SaaS Application Development",

@@ -12,6 +12,7 @@ import { ourServicesData } from "../data/Data";
 import Testimonials from "../components/Testimonials";
 import OurClients from "../components/OurClient";
 import OurMission from "../components/OurMission";
+import HowWeWork from "../components/HowWeWork";
 
 export default function HomePage() {
   return (
@@ -54,6 +55,7 @@ export default function HomePage() {
    
     <SeedHubSection></SeedHubSection>
      <Aboutt></Aboutt>
+     <HowWeWork></HowWeWork>
     {/* <OurTeamSection></OurTeamSection> */}
     {/* <Testimonials></Testimonials> */}
     {/* <CTASection></CTASection> */}

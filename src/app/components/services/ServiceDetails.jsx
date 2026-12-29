@@ -149,23 +149,25 @@ export default function ServiceDetails({ service }) {
 
     {/* Eyebrow */}
     <span className="mb-8 inline-flex items-center gap-2 rounded-full border border-white/20 px-4 py-2 text-[11px] font-semibold uppercase tracking-[0.18em] text-white">
-      <Sparkles size={13} />
+      {/* <Sparkles size={13} /> */}
       AMAYARA STUDIOS
     </span>
 
     {/* Main Heading */}
-  <h1 className="max-w-6xl font-semibold text-6xl  leading-[1.08] tracking-[-0.05em] text-white sm:text-7xl md:text-5xl lg:text-[30px]">
+{/* Main Heading */}
+<h1 className="mt-5 font-semibold text-3xl leading-tight text-white sm:text-4xl md:text-3xl">
   {service.heroTitle || service.title}
 
-  <span className="mt-3 block text-[#F16B50]">
+  <span className="block text-[#F16B50]">
     {service.heroAccent || "Transforming possibilities."}
   </span>
 </h1>
 
-    {/* Description */}
-    <p className="mx-auto mt-8 max-w-2xl text-base leading-8 text-white/70 md:text-lg md:leading-9">
-      {service.subtitle || service.description}
-    </p>
+{/* Description */}
+<p className="mx-auto mt-6 max-w-2xl text-sm leading-8 text-white/75 md:text-base">
+  {service.subtitle || service.description}
+</p>
+
 
     {/* Action Buttons */}
    

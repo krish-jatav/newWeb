@@ -39,7 +39,7 @@ export default function HeroSection() {
     <section className="relative flex min-h-screen items-center justify-center overflow-hidden bg-[#F8E8E2] px-5 pb-16 pt-32">
 
       {/* Background Gradient */}
-      <div className="pointer-events-none absolute inset-0 bg-gradient-to-br from-[#131312] via-[#000000] to-[#F1E6F3]" />
+      <div className="pointer-events-none absolute inset-0 bg-gradient-to-br from-[#131312] via-[#000000] to-[#000000]" />
 
       {/* Soft Background Blurs */}
       <div className="pointer-events-none absolute -left-32 top-10 h-96 w-96 rounded-full bg-[#F5B9A9]/30 blur-[100px]" />
@@ -58,7 +58,7 @@ export default function HeroSection() {
         <motion.div variants={itemVariants}>
           <Link
             href="/about"
-            className="group mb-8 inline-flex items-center gap-3 rounded-full border border-white/80 bg-white/70 p-1.5 pr-4 shadow-sm backdrop-blur-md transition hover:bg-white"
+            className="group mb-8 inline-flex items-center gap-3 rounded-full border border-white/80 bg-white p-1.5 pr-4 shadow-sm backdrop-blur-md transition hover:bg-white"
           >
             <span className="flex items-center gap-1.5 rounded-full bg-[#F16B50] px-3 py-1.5 text-xs font-semibold text-white">
               <Sparkles size={12} />
@@ -94,7 +94,7 @@ export default function HeroSection() {
         {/* Description */}
         <motion.p
           variants={itemVariants}
-          className="mx-auto mt-6 max-w-2xl text-sm leading-7 text-[#716B69] sm:text-base md:text-lg"
+          className="mx-auto mt-6 max-w-2xl text-sm leading-7 text-[#ffff] sm:text-base md:text-lg"
         >
           We combine creativity, strategy, and technology to
           transform ambitious ideas into beautiful digital
@@ -108,7 +108,7 @@ export default function HeroSection() {
         >
           <Link
             href="/contact"
-            className="group flex min-w-[185px] items-center justify-between gap-5 rounded-full bg-[#171717] px-6 py-3.5 text-sm font-semibold text-white transition-all duration-300 hover:-translate-y-1 hover:bg-[#F16B50]"
+            className="group flex min-w-[185px] border items-center justify-between gap-5 rounded-full bg-[#171717] px-6 py-3.5 text-sm font-semibold text-white transition-all duration-300 hover:-translate-y-1 hover:bg-[#F16B50]"
           >
             Start a Project
 
@@ -117,7 +117,7 @@ export default function HeroSection() {
             </span>
           </Link>
 
-          <Link
+          {/* <Link
             href="/services"
             className="group flex min-w-[185px] items-center justify-center gap-3 rounded-full border border-white bg-white/80 px-6 py-4 text-sm font-semibold text-[#171717] shadow-sm transition-all duration-300 hover:-translate-y-1 hover:bg-white"
           >
@@ -126,7 +126,7 @@ export default function HeroSection() {
             </span>
 
             Explore Our Services
-          </Link>
+          </Link> */}
         </motion.div>
 
         {/* Trust / Services Information */}
@@ -141,7 +141,7 @@ export default function HeroSection() {
           ].map((item) => (
             <div
               key={item}
-              className="flex items-center gap-2 text-xs font-medium text-[#77716D]"
+              className="flex items-center gap-2 text-xs font-medium text-[#ffff]"
             >
               <CheckCircle2
                 size={15}
