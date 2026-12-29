@@ -11,7 +11,7 @@ import {
 
 const CTASection = () => {
   return (
-    <section className="relative isolate  py-10">
+    <section className="relative isolate  ">
       <motion.div
         initial={{ opacity: 0, y: 30 }}
         whileInView={{ opacity: 1, y: 0 }}

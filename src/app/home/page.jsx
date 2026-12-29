@@ -13,6 +13,7 @@ import Testimonials from "../components/Testimonials";
 import OurClients from "../components/OurClient";
 import OurMission from "../components/OurMission";
 import HowWeWork from "../components/HowWeWork";
+import IndustriesSection from "../components/IndustriesSection";
 
 export default function HomePage() {
   return (
@@ -54,8 +55,10 @@ export default function HomePage() {
     <OurClients></OurClients>
    
     <SeedHubSection></SeedHubSection>
-     <Aboutt></Aboutt>
+     {/* <Aboutt></Aboutt> */}
+     <IndustriesSection></IndustriesSection>
      <HowWeWork></HowWeWork>
+     
     {/* <OurTeamSection></OurTeamSection> */}
     {/* <Testimonials></Testimonials> */}
     {/* <CTASection></CTASection> */}

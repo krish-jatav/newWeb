@@ -1,7 +1,7 @@
 
 "use client";
 
-import { useState, useRef } from "react";
+import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import Link from "next/link";
 import {
@@ -79,51 +79,36 @@ const services = [
   },
 ];
 
-// Magnetic image component
 const MagneticImage = ({ service, active, mousePosition }) => {
   const Icon = service.icon;
 
   return (
-    <AnimatePresence>
+    <AnimatePresence mode="wait">
       {active && (
         <motion.div
           key={service.id}
           initial={{
             opacity: 0,
-            scale: 0.8,
-            rotate: -8,
+            scale: 0.88,
+            rotate: -5,
           }}
           animate={{
             opacity: 1,
             scale: 1,
             rotate: 0,
-            x: mousePosition.x * 0.12,
-            y: mousePosition.y * 0.12,
+            x: mousePosition.x * 0.1,
+            y: mousePosition.y * 0.1,
           }}
           exit={{
             opacity: 0,
-            scale: 0.85,
-            rotate: 8,
+            scale: 0.92,
+            rotate: 4,
           }}
           transition={{
-            opacity: { duration: 0.25 },
-            scale: {
-              duration: 0.45,
-              ease: [0.22, 1, 0.36, 1],
-            },
-            rotate: { duration: 0.4 },
-            x: {
-              type: "spring",
-              stiffness: 120,
-              damping: 18,
-            },
-            y: {
-              type: "spring",
-              stiffness: 120,
-              damping: 18,
-            },
+            duration: 0.4,
+            ease: [0.22, 1, 0.36, 1],
           }}
-          className="pointer-events-none  absolute right-96 top-1/2 z-30 hidden h-48 w-64 -translate-y-1/2 overflow-hidden rounded-2xl shadow-2xl md:block"
+          className="pointer-events-none absolute right-96 top-1/2 z-30 hidden h-52 w-72 -translate-y-1/2 overflow-hidden rounded-2xl border border-white/40 shadow-2xl md:block"
         >
           <img
             src={service.image}
@@ -131,11 +116,11 @@ const MagneticImage = ({ service, active, mousePosition }) => {
             className="h-full w-full object-cover"
           />
 
-          <div className="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent" />
+          <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/5 to-transparent" />
 
           <div className="absolute bottom-4 left-4 flex items-center gap-2 text-white">
             <Icon size={17} />
-            <span className="text-xs font-semibold tracking-wider">
+            <span className="text-[10px] font-semibold tracking-[0.16em]">
               {service.tag}
             </span>
           </div>
@@ -152,8 +137,6 @@ export default function ServicesSection() {
     y: 0,
   });
 
-  const sectionRef = useRef(null);
-
   const handleMouseMove = (e) => {
     const rect = e.currentTarget.getBoundingClientRect();
 
@@ -166,7 +149,7 @@ export default function ServicesSection() {
   const fadeUp = {
     hidden: {
       opacity: 0,
-      y: 30,
+      y: 28,
     },
     visible: {
       opacity: 1,
@@ -179,42 +162,36 @@ export default function ServicesSection() {
   };
 
   return (
-    <section
-      ref={sectionRef}
-      className="relative overflow-hidden bg-[#F8F7F2] px-5 py-24 md:px-10 md:py-32"
-    >
+    <section className="relative overflow-hidden bg-[#F8F7F2] px-5 py-10 md:px-10 lg:px-16 ">
       <div className="mx-auto max-w-8xl">
 
         {/* Section Heading */}
-        {/* Section Heading */}
-<motion.div
-  variants={fadeUp}
-  initial="hidden"
-  whileInView="visible"
-  viewport={{ once: true }}
-  className="mb-16 flex flex-col items-center text-center"
->
-<div className="mb-4 flex items-center justify-center">
-  <div className=" inline-flex items-center gap-2 rounded-full border border-[#A78BFA]/30 px-3 py-1.5">
-    {/* <Sparkles size={11} className="text-white" /> */}
+        <motion.div
+          variants={fadeUp}
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true, amount: 0.3 }}
+          className="mb-16 flex flex-col items-center text-center md:mb-20"
+        >
+          <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-[#A78BFA]/30 px-3.5 py-2">
+            <Sparkles size={12} className="text-[#F16B50]" />
+            <span className="text-[10px] font-semibold uppercase tracking-[0.18em] text-[#202020]">
+              What We Do
+            </span>
+          </div>
 
-    <span className="text-[9px] font-semibold tracking-[0.16em] ">
-      WHAT WE DO
-    </span>
-  </div>
-</div>
+          <Heading
+            headingText="Creative Solutions for a Digital World"
+            tag="h2"
+            align="center"
+          />
 
-  <Heading
-    headingText="Creative Solutions for a Digital World"
-    tag="h2"
-    align="center"
-  />
-
-  <p className="mx-auto mt-5 max-w-2xl text-center text-sm leading-7 text-[#77736D] md:text-base">
-    We combine creativity, technology and innovation to build
-    meaningful digital experiences that help businesses move forward.
-  </p>
-</motion.div>
+          <p className="mx-auto mt-6 max-w-2xl text-sm leading-8 text-[#77716D] md:text-base md:leading-8">
+            We combine creativity, technology and innovation to
+            build meaningful digital experiences that help
+            businesses evolve, connect and move forward.
+          </p>
+        </motion.div>
 
         {/* Services List */}
         <div className="relative border-t border-[#DEDCD4]">
@@ -225,12 +202,13 @@ export default function ServicesSection() {
             return (
               <motion.div
                 key={service.id}
-                initial={{ opacity: 0, y: 25 }}
+                initial={{ opacity: 0, y: 24 }}
                 whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.2 }}
+                viewport={{ once: true, amount: 0.15 }}
                 transition={{
-                  duration: 0.6,
-                  delay: index * 0.08,
+                  duration: 0.65,
+                  delay: index * 0.07,
+                  ease: [0.22, 1, 0.36, 1],
                 }}
                 onMouseEnter={() => {
                   setActiveService(service.id);
@@ -242,36 +220,53 @@ export default function ServicesSection() {
                 }}
                 onMouseMove={handleMouseMove}
                 onFocus={() => setActiveService(service.id)}
-                onBlur={() => setActiveService(null)}
+                onBlur={(e) => {
+                  if (!e.currentTarget.contains(e.relatedTarget)) {
+                    setActiveService(null);
+                  }
+                }}
                 className="group relative border-b border-[#DEDCD4]"
               >
+                {/* Hover Background */}
+                <motion.div
+                  initial={false}
+                  animate={{
+                    opacity: isActive ? 1 : 0,
+                  }}
+                  transition={{ duration: 0.3 }}
+                  className="pointer-events-none absolute inset-0 bg-white/70"
+                />
+
                 <Link
                   href={service.href}
-                  className="relative z-10 flex items-center justify-between gap-5 py-8 md:py-10"
+                  className="relative z-10 flex items-center gap-4 py-7 sm:gap-6 md:gap-8 md:py-9"
                 >
-                  {/* Number and Icon */}
-                  <div className="flex shrink-0 items-center gap-4 md:gap-7">
-                    <span className="text-xs font-semibold tracking-widest text-[#A6A199]">
-                      {service.id}
-                    </span>
+                  {/* Number */}
+                  <span className="w-8 shrink-0 text-[11px] font-semibold tracking-wider text-[#A6A199] md:w-10 md:text-xs">
+                    {service.id}
+                  </span>
 
-                    <div
-                      className="flex h-11 w-11 items-center justify-center rounded-full transition-all duration-300 md:h-14 md:w-14"
-                      style={{
-                        backgroundColor: isActive
-                          ? service.accent
-                          : `${service.accent}18`,
-                        color: isActive ? "#FFFFFF" : service.accent,
-                      }}
-                    >
-                      <Icon size={23} strokeWidth={1.7} />
-                    </div>
+                  {/* Icon */}
+                  <div
+                    className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl transition-all duration-500 md:h-14 md:w-14 md:rounded-2xl"
+                    style={{
+                      backgroundColor: isActive
+                        ? service.accent
+                        : `${service.accent}15`,
+                      color: isActive ? "#FFFFFF" : service.accent,
+                    }}
+                  >
+                    <Icon
+                      size={23}
+                      strokeWidth={1.7}
+                      className="transition-transform duration-500 group-hover:scale-110"
+                    />
                   </div>
 
                   {/* Service Details */}
-                  <div className="relative z-10 flex-1 pr-2 md:pr-10">
+                  <div className="relative z-10 min-w-0 flex-1">
                     <span
-                      className="mb-2 block text-[9px] font-bold tracking-[0.2em] transition-colors md:text-[10px]"
+                      className="mb-2 block text-[9px] font-semibold tracking-[0.17em] transition-colors duration-300 md:text-[10px]"
                       style={{
                         color: isActive ? service.accent : "#96918A",
                       }}
@@ -280,7 +275,7 @@ export default function ServicesSection() {
                     </span>
 
                     <h3
-                      className="max-w-2xl text-lg font-semibold tracking-tight text-[#242424] transition-all duration-300 md:text-3xl lg:text-4xl"
+                      className="max-w-2xl text-base font-semibold leading-snug tracking-[-0.035em] text-[#242424] transition-colors duration-300 sm:text-xl md:text-2xl lg:text-[30px]"
                       style={{
                         color: isActive ? service.accent : "#242424",
                       }}
@@ -288,14 +283,14 @@ export default function ServicesSection() {
                       {service.title}
                     </h3>
 
-                    <p className="mt-3 hidden max-w-xl text-sm leading-7 text-[#858078] md:block">
+                    <p className="mt-3 hidden max-w-xl text-[13px] leading-7 text-[#858078] md:block md:text-sm">
                       {service.description}
                     </p>
                   </div>
 
                   {/* Arrow */}
                   <div
-                    className="relative z-10 flex h-10 w-10 shrink-0 items-center justify-center rounded-full border transition-all duration-300 md:h-14 md:w-14"
+                    className="relative z-10 flex h-9 w-9 shrink-0 items-center justify-center rounded-full border transition-all duration-500 sm:h-11 sm:w-11 md:h-14 md:w-14"
                     style={{
                       borderColor: isActive ? service.accent : "#DAD7CE",
                       backgroundColor: isActive
@@ -305,35 +300,51 @@ export default function ServicesSection() {
                     }}
                   >
                     <ArrowUpRight
-                      size={22}
-                      className="transition-transform duration-300 group-hover:rotate-45"
+                      size={20}
+                      className="transition-transform duration-500 group-hover:rotate-45"
                     />
                   </div>
                 </Link>
 
-                {/* Magnetic Hover Image */}
+                {/* Desktop Magnetic Image */}
                 <MagneticImage
                   service={service}
                   active={isActive}
                   mousePosition={mousePosition}
                 />
 
-                {/* Mobile Image */}
-                <AnimatePresence>
+                {/* Mobile Image and Description */}
+                <AnimatePresence initial={false}>
                   {isActive && (
                     <motion.div
-                      initial={{ opacity: 0, height: 0 }}
-                      animate={{ opacity: 1, height: "auto" }}
-                      exit={{ opacity: 0, height: 0 }}
+                      initial={{
+                        opacity: 0,
+                        height: 0,
+                        y: -8,
+                      }}
+                      animate={{
+                        opacity: 1,
+                        height: "auto",
+                        y: 0,
+                      }}
+                      exit={{
+                        opacity: 0,
+                        height: 0,
+                        y: -8,
+                      }}
+                      transition={{
+                        duration: 0.35,
+                        ease: [0.22, 1, 0.36, 1],
+                      }}
                       className="overflow-hidden md:hidden"
                     >
                       <img
                         src={service.image}
                         alt={service.title}
-                        className="mb-6 h-52 w-full rounded-2xl object-cover"
+                        className="mb-5 h-52 w-full rounded-2xl object-cover"
                       />
 
-                      <p className="mb-6 text-sm leading-7 text-[#77736D]">
+                      <p className="mb-6 max-w-xl text-sm leading-7 text-[#77716D]">
                         {service.description}
                       </p>
                     </motion.div>
@@ -344,7 +355,7 @@ export default function ServicesSection() {
           })}
         </div>
 
-     
+    
 
       </div>
     </section>

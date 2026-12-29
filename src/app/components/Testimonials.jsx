@@ -59,7 +59,7 @@ const testimonials = [
 ];
 
 const TestimonialCard = ({ item }) => (
-  <div className="group relative flex h-[190px] w-[320px] shrink-0 flex-col justify-between overflow-hidden rounded-2xl border border-[#8B5CF6]/20 bg-[#10091D] p-5 transition-all duration-300 hover:border-[#A78BFA]/60 hover:bg-[#170D29] sm:w-[370px]">
+  <div className="group relative flex h-[190px] w-[320px] shrink-0 flex-col justify-between overflow-hidden rounded-2xl border border-[#8B5CF6]/20 bg-[#000000] p-5 transition-all duration-300 hover:border-[#A78BFA]/60 hover:bg-[#170D29] sm:w-[370px]">
     
     {/* Card Glow */}
     <div

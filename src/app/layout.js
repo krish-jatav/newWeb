@@ -43,7 +43,7 @@ export default function RootLayout({ children }) {
           {children}
         </div>
         <Testimonials></Testimonials>
-        <CTASection></CTASection>
+        {/* <CTASection></CTASection> */}
 <ContactForm></ContactForm>
         <Footer></Footer>
       </body>

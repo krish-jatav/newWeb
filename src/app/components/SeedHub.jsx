@@ -63,7 +63,7 @@ function ValueCard({ item, index }) {
       viewport={{ once: true, amount: 0.2 }}
       transition={{ delay: index * 0.15 }}
       whileHover={{ y: -8 }}
-      className="group relative flex min-h-[80px] flex-col overflow-hidden rounded-[28px] border border-black/[0.05] bg-white p-5 shadow-[0_5px_30px_rgba(0,0,0,0.025)] transition-shadow duration-500 hover:shadow-[0_20px_50px_rgba(0,0,0,0.08)] "
+      className="group relative flex min-h-[80px] flex-col overflow-hidden rounded-[28px] border-2 border-black/[0.05] bg-[#ffffff] p-5  transition-shadow duration-500 hover:shadow-xl "
     >
       {/* Decorative background */}
       <div
@@ -130,7 +130,7 @@ export default function ServicesSection() {
     <section className="relative overflow-hidden  px-5 py-24 md:px-12 md:py-10">
 
       {/* Background decoration */}
-      <motion.div
+      {/* <motion.div
         className="pointer-events-none absolute -left-32 top-1/3 h-96 w-96 rounded-full bg-[#F16B50]/[0.07] blur-3xl"
         animate={{
           x: [0, 60, -30, 0],
@@ -141,7 +141,7 @@ export default function ServicesSection() {
           repeat: Infinity,
           ease: "easeInOut",
         }}
-      />
+      /> */}
 
       <div className="relative z-10 mx-auto max-w-8xl">
 
@@ -167,7 +167,7 @@ export default function ServicesSection() {
 
             <h2 className="text-4xl  font-semibold leading-[1.12] tracking-[-0.04em] text-[#202020] sm:text-5xl md:text-6xl lg:text-[50px]">
               More than technology.
-              <span className="block text-[#F16B50]">
+              <span className="block text-[#8A8A8A]">
                 A creative mindset.
               </span>
             </h2>
