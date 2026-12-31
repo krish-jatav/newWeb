@@ -38,7 +38,7 @@ export default function RootLayout({ children }) {
       >
               <SmoothScroll></SmoothScroll>
 
-        <div className="relative z-10 bg-white">
+        <div className="relative z-10 bg-[#F8F8F8]">
           <NavBar></NavBar>
           {children}
         </div>

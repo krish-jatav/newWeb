@@ -11,10 +11,10 @@
 
 
   }
-  body {
+  body{
   font-family: var(--font-plus_pakarta_sans);
    overflow-x: hidden;
-  background-color: #F8F8F8;
+  /* background-color: #F8F8F8; */
 }
 
 

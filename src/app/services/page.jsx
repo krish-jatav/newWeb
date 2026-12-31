@@ -1,10 +1,10 @@
+
 "use client";
-import Button from "../components/Button";
+
 import { motion } from "framer-motion";
 import {
   ArrowUpRight,
   Check,
-  Sparkles,
   BrainCircuit,
   Code2,
   Smartphone,
@@ -13,6 +13,7 @@ import {
 } from "lucide-react";
 
 import Link from "next/link";
+import Button from "../components/Button";
 import Heading from "../components/Heading";
 
 const servicesData = [
@@ -33,7 +34,6 @@ const servicesData = [
       "AI chatbots and virtual assistants",
       "Data-driven insights and analytics",
     ],
-    color: "#F16B50",
   },
   {
     id: "02",
@@ -52,7 +52,6 @@ const servicesData = [
       "API development and integration",
       "Software optimization and maintenance",
     ],
-    color: "#8873C9",
   },
   {
     id: "03",
@@ -71,7 +70,6 @@ const servicesData = [
       "UI/UX design and development",
       "Performance and user experience optimization",
     ],
-    color: "#478B70",
   },
   {
     id: "04",
@@ -90,7 +88,6 @@ const servicesData = [
       "Interactive 3D environments",
       "Immersive product demonstrations",
     ],
-    color: "#5686B7",
   },
   {
     id: "05",
@@ -109,244 +106,289 @@ const servicesData = [
       "Educational web applications",
       "Digital training and assessment solutions",
     ],
-    color: "#BB863A",
   },
 ];
+
+const fadeUp = {
+  hidden: {
+    opacity: 0,
+    y: 30,
+  },
+  visible: {
+    opacity: 1,
+    y: 0,
+    transition: {
+      duration: 0.7,
+      ease: [0.22, 1, 0.36, 1],
+    },
+  },
+};
 
 export default function ServicesPage() {
   return (
     <main className="overflow-hidden bg-[#F8F7F2]">
 
-      {/* ================= HERO ================= */}
-      <section className="relative flex min-h-[65vh] items-center justify-center overflow-hidden bg-[#EEECE5] md:min-h-[75vh]">
+      {/* HERO SECTION */}
+      
 
-        <img
-          src="/image_19.jpg"
-          alt="Amayara Studios creative technology services"
-          className="absolute inset-0 h-full w-full object-cover object-center"
-        />
 
-        {/* Light image overlay */}
-        <div className="absolute inset-0 bg-black/65" />
-        <div className="absolute inset-0 bg-gradient-to-b from-black/20 via-black/40 to-[#070707]" />
 
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8 }}
-          className="relative z-10 mx-auto flex w-full max-w-5xl flex-col items-center px-5 py-24 text-center md:px-10"
-        >
-          <span className="mb-6 inline-flex items-center gap-3 rounded-full border border-[#F16B50]/20 bg-white/70 px-5 py-2.5 text-xs font-bold tracking-[0.2em] text-[#F16B50] backdrop-blur-md">
-            <span className="h-2 w-2 rounded-full bg-[#F16B50]" />
-            WHAT WE DO
-            <Sparkles size={15} />
-          </span>
 
-          <Heading headingText="Our Services" />
 
-          <h1 className="mt-6 text-4xl font-semibold leading-tight tracking-tight text-[#f0eded] sm:text-5xl md:text-6xl">
-            Ideas into innovation.
-            <span className="block text-[#F16B50]">
-              Technology into impact.
-            </span>
-          </h1>
+<section className="relative flex md:h-screen items-center justify-center overflow-hidden bg-[#111]">
 
-          <p className="mx-auto mt-6 max-w-2xl text-sm leading-8 text-[#666] md:text-base">
-            From intelligent solutions to immersive digital experiences,
-            we combine creativity, strategy, and technology to help
-            businesses build what comes next.
-          </p>
+  {/* Background Image */}
+  <img
+    src="/services-bg.jpg"
+    alt="Amayra Studios creative digital experiences"
+    className="absolute inset-0 h-full w-full scale-105 object-cover object-center"
+  />
 
-          <Link
-            href="#services"
-            className="mt-9 inline-flex items-center gap-3 rounded-full bg-[#F16B50] px-7 py-3.5 text-sm font-semibold text-white shadow-lg shadow-[#F16B50]/20 transition-all duration-300 hover:-translate-y-1 hover:bg-[#e65d43]"
-          >
-            Explore Our Services
-            <ArrowUpRight size={18} />
-          </Link>
-        </motion.div>
-      </section>
+  {/* Cinematic Overlays */}
+  <div className="absolute inset-0 bg-black/45" />
+  <div className="absolute inset-0 bg-gradient-to-r from-black/70 via-black/35 to-black/70" />
+  <div className="absolute inset-0 bg-gradient-to-b from-black/40 via-transparent to-black/80" />
 
-   
+  {/* Decorative Glow */}
+  <div className="absolute left-1/2 top-1/2 h-[350px] w-[350px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#F16B50]/10 blur-[120px]" />
 
-      {/* ================= SERVICES ================= */}
+  {/* Decorative Lines */}
+  <div className="absolute inset-x-8 top-10 hidden border-t border-white/15 sm:block lg:inset-x-16" />
+  <div className="absolute inset-x-8 bottom-10 hidden border-t border-white/15 sm:block lg:inset-x-16" />
+
+  {/* Main Content */}
+  <motion.div
+    initial={{ opacity: 0, y: 35 }}
+    animate={{ opacity: 1, y: 0 }}
+    transition={{
+      duration: 1,
+      ease: [0.22, 1, 0.36, 1],
+    }}
+    className="relative z-10 mx-auto flex w-full max-w-5xl flex-col items-center px-5 py-24 text-center sm:px-8"
+  >
+
+    {/* Eyebrow */}
+    <motion.div
+      initial={{ opacity: 0, y: 12 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ delay: 0.2, duration: 0.6 }}
+      className="mb-8 flex items-center gap-3"
+    >
+      <span className="h-px w-8 bg-[#F16B50]" />
+      <span className="text-[10px] font-semibold uppercase tracking-[0.3em] text-white/70 sm:text-xs">
+        Amayra Studios — Our Expertise
+      </span>
+      <span className="h-px w-8 bg-[#F16B50]" />
+    </motion.div>
+
+    {/* Heading */}
+    <h1 className="max-w-4xl text-2xl font-semibold leading-[1.15] tracking-[-0.05em] text-white sm:text-5xl md:text-5xl">
+      We create
+      <span className="block text-white/55">
+        digital experiences
+      </span>
+      that make an <span className="text-[#a0d305]">impact.</span>
+    </h1>
+
+    {/* Description */}
+    <p className="mx-auto mt-7 max-w-xl text-sm leading-7 text-white/65 sm:text-base sm:leading-8">
+      Combining creative thinking, intelligent technology and
+      purposeful design to transform ambitious ideas into
+      meaningful digital experiences.
+    </p>
+
+  
+
+    {/* Bottom Caption */}
+    <div className="mt-14 flex items-center gap-3 text-[9px] font-medium uppercase tracking-[0.25em] text-white/40 sm:text-[10px]">
+      <span>Creativity</span>
+      <span className="h-1 w-1 rounded-full bg-[#F16B50]" />
+      <span>Technology</span>
+      <span className="h-1 w-1 rounded-full bg-[#F16B50]" />
+      <span>Innovation</span>
+    </div>
+
+  </motion.div>
+</section>
+
+
+
+
+
+
+
+      {/* SERVICES SECTION */}
       <section
         id="services"
-        className="px-5 py-16 md:py-24"
+        className="relative px-10 py-10 "
       >
-        <div className="mx-auto max-w-6xl">
+        <div className="mx-auto w-full">
 
-          {/* Section Heading */}
-          <div className=" text-center ">
+          {/* SECTION HEADING */}
+          {/* <motion.div
+            variants={fadeUp}
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true, amount: 0.3 }}
+            className="mx-auto mb-10 max-w-3xl text-center"
+          >
+            <div className="mb-5 flex items-center justify-center gap-2">
+              <Sparkles size={14} className="text-[#202020]" />
 
-            <span className="mb-4 inline-flex items-center gap-2 rounded-full bg-[#F16B50]/10 px-5 py-2 text-xs font-bold tracking-[0.18em] text-[#F16B50]">
-              <Sparkles size={14} />
-              WHAT WE OFFER
-            </span>
+              <span className="text-[10px] font-semibold uppercase tracking-[0.2em] text-[#77716D] sm:text-xs">
+                What We Offer
+              </span>
+            </div>
 
-            <h2 className="text-3xl font-semibold tracking-tight text-[#252525] md:text-5xl">
-              Solutions designed for
-              <span className="text-[#F16B50]"> tomorrow.</span>
-            </h2>
+            <Heading
+              headingText="Solutions designed for tomorrow."
+              tag="h2"
+              align="center"
+            />
 
-            <p className="mx-auto mt-5 max-w-2xl text-sm leading-8 text-[#777] md:text-base">
+            <p className="mx-auto mt-5 max-w-2xl text-sm leading-8 text-[#77716D] sm:text-base">
               Explore our range of digital services designed to
               transform ideas into meaningful business outcomes.
             </p>
+          </motion.div> */}
 
-          </div>
-
-          {/* Service Cards */}
-          <div className="">
+          {/* SERVICES LIST */}
+          <div className="space-y-5">
 
             {servicesData.map((service, index) => {
-
               const Icon = service.icon;
               const reverse = index % 2 !== 0;
 
               return (
                 <motion.article
                   key={service.id}
-                  initial={{ opacity: 0, y: 40 }}
+                  initial={{ opacity: 0, y: 45 }}
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true, amount: 0.15 }}
-                  transition={{ duration: 0.7, ease: "easeOut" }}
-                  className="group relative overflow-hidden  p-3  transition-all duration-500 hover:-translate-y-1  sm:p-5 lg:p-6"
+                  transition={{
+                    duration: 0.75,
+                    ease: [0.22, 1, 0.36, 1],
+                  }}
+                  className="group"
                 >
-
                   <div
-                    className={`grid items-center gap-7 lg:grid-cols-2 lg:gap-5 ${
-                      reverse
-                        ? "lg:[&>*:first-child]:order-2"
-                        : ""
+                    className={`grid items-center gap-8 lg:grid-cols-2 lg:gap-10 ${
+                      reverse ? "lg:[&>*:first-child]:order-2" : ""
                     }`}
                   >
 
                     {/* IMAGE */}
-                    <div className="relative min-h-[280px] overflow-hidden rounded-[26px] sm:min-h-[380px] lg:min-h-[460px]">
+                    <div className="relative">
+                      <div className="group/image relative h-[380px] overflow-hidden rounded-2xl bg-[#EAE8E2] sm:h-[380px] lg:h-[580px] lg:rounded-[28px]">
+                        <img
+                          src={service.image}
+                          alt={service.title}
+                          loading="lazy"
+                          className="h-full w-full object-cover transition-transform duration-1000 ease-out group-hover/image:scale-105"
+                        />
 
-                      <img
-                        src={service.image}
-                        alt={service.title}
-                        loading="lazy"
-                        className="absolute inset-0 h-full w-full rounded-[26px] object-cover transition-transform duration-700 ease-out group-hover:scale-105"
-                      />
+                        <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-black/5 to-transparent" />
 
-                      {/* Image Gradient */}
-                      <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent" />
+                        {/* Icon */}
+                        <div className="absolute left-5 top-5 flex h-12 w-12 items-center justify-center rounded-xl border border-white/20 bg-white/15 text-white backdrop-blur-xl sm:left-7 sm:top-7 sm:h-14 sm:w-14 sm:rounded-2xl">
+                          <Icon size={25} strokeWidth={1.6} />
+                        </div>
 
-                      {/* Service Icon */}
-                      <div
-                        className="absolute left-5 top-5 flex h-14 w-14 items-center justify-center rounded-2xl border border-white/50 bg-white/90 shadow-lg backdrop-blur-md"
-                        style={{ color: service.color }}
-                      >
-                        <Icon size={25} />
+                        {/* Number */}
+                        <span className="absolute bottom-4 left-5 text-7xl font-semibold tracking-[-0.08em] text-white/75 sm:bottom-6 sm:left-7 sm:text-8xl">
+                          {service.id}
+                        </span>
+
+                        {/* Image Label */}
+                        <span className="absolute bottom-6 right-5 rounded-full border border-white/25 bg-black/20 px-4 py-2 text-[10px] font-medium uppercase tracking-[0.15em] text-white backdrop-blur-md sm:right-7">
+                          Our Expertise
+                        </span>
                       </div>
-
-                      {/* Service Number */}
-                      <span className="absolute bottom-4 left-6 text-7xl font-bold tracking-tighter text-white/60 md:text-8xl">
-                        {service.id}
-                      </span>
-
-                      {/* Image Label */}
-                      <div className="absolute bottom-6 right-5 rounded-full border border-white/40 bg-white/20 px-4 py-2 text-xs font-medium text-white backdrop-blur-md">
-                        Our Expertise
-                      </div>
-
                     </div>
 
                     {/* CONTENT */}
-                    <div className="flex flex-col justify-center px-3 py-6 sm:px-5 lg:px-7 lg:py-10">
+                    <div className="flex flex-col justify-center px-1 py-2 sm:px-4 lg:px-2 lg:py-8">
 
-                      {/* Service Label */}
-                      <div className="mb-6 flex items-center gap-3">
-                        <span
-                          className="h-[3px] w-9 rounded-full"
-                          style={{ backgroundColor: service.color }}
-                        />
+                      {/* Label */}
+                      <div className="mb-5 flex items-center gap-3">
+                        <span className="h-px w-9 bg-[#202020]" />
 
-                        <span
-                          className="text-xs font-bold tracking-[0.18em]"
-                          style={{ color: service.color }}
-                        >
-                          SERVICE {service.id}
+                        <span className="text-[10px] font-semibold uppercase tracking-[0.2em] text-[#77716D]">
+                          Service {service.id}
                         </span>
                       </div>
 
                       {/* Title */}
-                      <h3 className="text-2xl font-semibold leading-tight tracking-tight text-[#252525] sm:text-3xl lg:text-[38px]">
+                      <h3 className="max-w-xl text-[clamp(1.9rem,3.5vw,3rem)] font-semibold leading-[1.12] tracking-[-0.055em] text-[#202020]">
                         {service.title}
                       </h3>
 
                       {/* Subtitle */}
-                      <p
-                        className="mt-4 text-sm font-semibold md:text-base"
-                        style={{ color: service.color }}
-                      >
+                      <p className="mt-4 text-sm font-semibold text-[#202020] sm:text-base">
                         {service.subtitle}
                       </p>
 
                       {/* Description */}
-                      <p className="mt-5 text-sm leading-8 text-[#777] md:text-[15px]">
+                      <p className="mt-5 max-w-xl text-sm leading-8 text-[#77716D] sm:text-[15px]">
                         {service.description}
                       </p>
 
-                      {/* Features */}
-                      <div className="mt-8">
-
-                        <h4 className="mb-5 text-xs font-bold tracking-[0.15em] text-[#333]">
-                          WHAT WE DELIVER
+                      {/* FEATURES */}
+                      <div className="mt-8 border-t border-black/[0.08] pt-6">
+                        <h4 className="mb-5 text-[10px] font-semibold uppercase tracking-[0.18em] text-[#202020]">
+                          What We Deliver
                         </h4>
 
                         <div className="grid gap-x-5 gap-y-4 sm:grid-cols-2">
-
                           {service.points.map((point, i) => (
                             <div
                               key={i}
                               className="flex items-start gap-3"
                             >
-
-                              <span
-                                className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full"
-                                style={{
-                                  backgroundColor: `${service.color}18`,
-                                  color: service.color,
-                                }}
-                              >
-                                <Check size={12} strokeWidth={3} />
+                              <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full border border-black/10 text-[#202020]">
+                                <Check size={11} strokeWidth={2.5} />
                               </span>
 
-                              <span className="text-xs leading-6 text-[#666] md:text-sm">
+                              <span className="text-xs leading-6 text-[#77716D] sm:text-sm">
                                 {point}
                               </span>
-
                             </div>
                           ))}
-
                         </div>
                       </div>
 
                       {/* CTA */}
-                    <Button
-  href={`/services/${service.slug}`}
-  variant="primary"
-  size="md"
-  className="mt-9"
-  style={{ backgroundColor: service.color }}
->
-  Explore Service
-</Button>
+                      <div className="mt-8 flex flex-wrap items-center gap-5">
+                        <Button
+                          href={`/services/${service.slug}`}
+                          variant="primary"
+                          size="md"
+                          className="!rounded-full !bg-[#202020] !text-white transition-all duration-300 hover:!bg-[#444444]"
+                        >
+                          Explore Service
+                        </Button>
 
+                        <Link
+                          href={`/services/${service.slug}`}
+                          aria-label={`Learn more about ${service.title}`}
+                          className="flex h-11 w-11 items-center justify-center rounded-full border border-black/10 text-[#202020] transition-all duration-300 hover:-translate-y-1 hover:bg-[#202020] hover:text-white"
+                        >
+                          <ArrowUpRight size={19} />
+                        </Link>
+                      </div>
                     </div>
                   </div>
+
+                  {/* Separator */}
+                  {index !== servicesData.length - 1 && (
+                    <div className="mt-10 h-px bg-black/[0.07]" />
+                  )}
                 </motion.article>
               );
             })}
-
           </div>
         </div>
       </section>
-
 
     </main>
   );

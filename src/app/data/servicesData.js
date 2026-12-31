@@ -5,7 +5,7 @@ export const servicesData = {
     subtitle: "Transform your business with AI.",
     description:
       "We build intelligent solutions that automate processes, improve efficiency, and help businesses make smarter decisions. From AI-powered applications to machine learning models, we turn complex challenges into intelligent opportunities.",
-    image: "https://cdn.pixabay.com/photo/2015/03/08/09/30/head-663997_1280.jpg",
+    image: "https://images.unsplash.com/photo-1547658719-da2b51169166?q=80&w=764&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D",
     features: [
       "Artificial Intelligence",
       "Machine Learning",
@@ -23,7 +23,7 @@ export const servicesData = {
     subtitle: "Scalable software for modern businesses.",
     description:
       "We design and develop powerful enterprise software and SaaS platforms that simplify business operations. Our solutions are built for scalability, security, performance, and long-term business growth.",
-    image: "https://cdn.pixabay.com/photo/2015/03/08/09/30/head-663997_1280.jpg",
+    image: "https://images.unsplash.com/photo-1553877520-880ae73a5f6d?q=80&w=764&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D",
     features: [
       "Enterprise Software Development",
       "SaaS Application Development",
@@ -41,7 +41,7 @@ export const servicesData = {
     subtitle: "Build digital experiences that make an impact.",
     description:
       "We create modern, responsive, and high-performance web and mobile applications. From initial concept to deployment, we develop user-focused digital products that help businesses connect with customers and grow.",
-    image: "/services/app-development.jpg",
+    image: "https://images.unsplash.com/photo-1558655146-364adaf1fcc9?q=80&w=764&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D",
     features: [
       "Website Development",
       "Web Application Development",
@@ -59,7 +59,7 @@ export const servicesData = {
     subtitle: "Experience innovation beyond reality.",
     description:
       "We create immersive Augmented Reality, Virtual Reality, and Mixed Reality experiences that transform how people interact with digital environments. Our solutions help businesses deliver engaging experiences, interactive training, and innovative products.",
-    image: "/services/ar-vr-mr.jpg",
+    image: "https://images.unsplash.com/photo-1639762680580-09e7c7e8f0d4?q=80&w=764&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D",
     features: [
       "Augmented Reality Applications",
       "Virtual Reality Experiences",
@@ -77,7 +77,7 @@ export const servicesData = {
     subtitle: "Empowering learning through technology.",
     description:
       "We develop engaging digital learning platforms that make education and training more accessible, interactive, and effective. From e-learning applications to customized learning management systems, we help organizations transform the learning experience.",
-    image: "/services/digital-learning.jpg",
+    image: "https://images.unsplash.com/photo-1581091870620-3e9f1d8f5c6b?q=80&w=764&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D",
     features: [
       "Learning Management Systems",
       "E-learning Platforms",

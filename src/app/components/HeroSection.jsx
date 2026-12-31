@@ -1,341 +1,216 @@
+
 "use client";
 
-import { useState } from "react";
+import { motion } from "framer-motion";
 import Link from "next/link";
-import { motion, AnimatePresence } from "framer-motion";
 import {
   ArrowRight,
   ArrowUpRight,
-  ChevronDown,
+  CheckCircle2,
+  Play,
   Sparkles,
-  Star,
 } from "lucide-react";
 
-const services = [
-  {
-    id: "01",
-    title: "AI & Intelligent Solutions",
-    subtitle: "Intelligent technology for smarter businesses",
-    description:
-      "Build smarter workflows with AI-powered applications, intelligent automation, and custom solutions designed around your business.",
-    href: "/services/ai-intelligent-solutions",
-    color: "#F16B50",
-  },
-  {
-    id: "02",
-    title: "Software & SaaS Development",
-    subtitle: "Custom software, ERP, CRM and SaaS platforms",
-    description:
-      "We develop scalable software, enterprise applications, and SaaS platforms that simplify operations and support business growth.",
-    href: "/services/software-enterprise-saas",
-    color: "#5686B7",
-  },
-  {
-    id: "03",
-    title: "Web & Mobile Development",
-    subtitle: "Websites, applications and digital products",
-    description:
-      "Create engaging digital experiences with modern websites, responsive web applications, and high-performance mobile apps.",
-    href: "/services/app-development",
-    color: "#478B70",
-  },
-  {
-    id: "04",
-    title: "AR / VR / MR Solutions",
-    subtitle: "Immersive experiences and interactive technology",
-    description:
-      "Bring ideas to life through immersive experiences, interactive environments, and next-generation digital solutions.",
-    href: "/services/ar-vr-mr",
-    color: "#8873C9",
-  },
+const features = [
+  "Creative Strategy",
+  "Unique Branding",
+  "Digital Experiences",
+];
+
+const brands = [
+  "Amayra STUDIOS",
+  "CREATIVE THINKING",
+  "DIGITAL INNOVATION",
+  "BRAND EXPERIENCES",
+  "DESIGN CULTURE",
+  "TECHNOLOGY & CREATIVITY",
 ];
 
 export default function HeroSection() {
-  const [activeService, setActiveService] = useState(null);
-
-  const containerVariants = {
-    hidden: { opacity: 0 },
-    visible: {
-      opacity: 1,
-      transition: {
-        staggerChildren: 0.12,
-        delayChildren: 0.15,
-      },
-    },
-  };
-
-  const itemVariants = {
-    hidden: { opacity: 0, y: 25 },
-    visible: {
-      opacity: 1,
-      y: 0,
-      transition: {
-        duration: 0.7,
-        ease: [0.22, 1, 0.36, 1],
-      },
-    },
-  };
-
   return (
-    <section className="relative min-h-screen overflow-hidden bg-[#000000] px-5 pb-16 pt-32 text-white sm:px-8 lg:px-12 lg:pt-36">
+    <main className="relative isolate overflow-hidden bg-[#050505] text-white">
 
-      {/* Background Graphics */}
+      {/* Background atmosphere */}
       <div className="pointer-events-none absolute inset-0 overflow-hidden">
+        <div className="absolute -left-48 -top-28 h-[520px] w-[520px] rounded-full bg-[#9A6954]/25 blur-[150px]" />
 
-        {/* Subtle Grid */}
-        <div
-          className="absolute inset-0 opacity-[0.025]"
-          style={{
-            backgroundImage:
-              "linear-gradient(rgba(255,255,255,0.4) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.4) 1px, transparent 1px)",
-            backgroundSize: "75px 75px",
-          }}
-        />
+        <div className="absolute -right-48 top-40 h-[620px] w-[620px] rounded-full bg-[#A995B9]/30 blur-[160px]" />
 
-        {/* Soft Glows */}
-        <div className="absolute -left-40 top-20 h-[450px] w-[450px] rounded-full bg-[#F16B50]/10 blur-[150px]" />
+        <div className="absolute bottom-0 left-1/2 h-[350px] w-[700px] -translate-x-1/2 rounded-full bg-[#F16B50]/[0.07] blur-[150px]" />
 
-        <div className="absolute right-0 top-40 h-[450px] w-[450px] rounded-full bg-[#5686B7]/10 blur-[150px]" />
-
-        {/* Circular Lines */}
-        <div className="absolute -right-[250px] top-[180px] h-[700px] w-[700px] rounded-full border border-white/[0.045]" />
-        <div className="absolute -right-[190px] top-[240px] h-[580px] w-[580px] rounded-full border border-white/[0.055]" />
-        <div className="absolute -right-[130px] top-[300px] h-[460px] w-[460px] rounded-full border border-white/[0.065]" />
-        <div className="absolute -right-[70px] top-[360px] h-[340px] w-[340px] rounded-full border border-white/[0.07]" />
-
-        {/* Accent Circular Lines */}
-        <div className="absolute right-[12%] top-[210px] h-[500px] w-[500px] rounded-full border border-dashed border-[#F16B50]/25" />
-
-        <div className="absolute right-[32%] top-[250px] h-[400px] w-[400px] rounded-full border border-dashed border-[#5686B7]/30" />
-
-        {/* Vertical Accent */}
-        <div className="absolute right-[48%] top-[30%] hidden h-[480px] border-l border-dashed border-[#478B70]/40 lg:block" />
+        <div className="absolute inset-0 bg-gradient-to-b from-black/10 via-transparent to-black/50" />
       </div>
 
-      {/* Main Content */}
-      <motion.div
-        variants={containerVariants}
-        initial="hidden"
-        animate="visible"
-        className="relative z-10 mx-auto grid w-full max-w-[1500px] items-center gap-14 lg:grid-cols-[1.15fr_0.85fr] lg:gap-12 xl:gap-16"
-      >
+      {/* Hero content */}
+      <section className="relative z-10 flex min-h-[760px] items-center px-5 pb-24 pt-28 sm:min-h-[790px] sm:pt-32 lg:min-h-[820px]">
 
-        {/* LEFT CONTENT */}
-        <div className="relative z-10">
+        <div className="mx-auto flex w-full max-w-7xl flex-col items-center">
 
-          {/* Eyebrow */}
+          {/* Announcement pill */}
           <motion.div
-            variants={itemVariants}
-            className="mb-7 flex items-center gap-3"
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.7 }}
+            className="mb-12"
           >
-            <span className="h-2 w-2 rounded-full bg-[#F16B50] shadow-[0_0_12px_#F16B50]" />
+            <Link
+              href="/about"
+              className="group flex items-center gap-3 rounded-full border border-white/60 bg-white/85 p-1.5 pr-4 text-[#171717] shadow-[0_8px_40px_rgba(0,0,0,0.15)] backdrop-blur-xl transition-all duration-300 hover:bg-white"
+            >
+              <span className="flex items-center gap-2 rounded-full bg-[#F16B50] px-4 py-2 text-xs font-semibold text-white">
+                <Sparkles size={14} />
+                Creative
+              </span>
 
-            <span className="text-[11px] font-semibold uppercase tracking-[0.25em] text-white/50">
-              Amayara Studios · Creative Technology
-            </span>
+              <span className="text-xs font-medium sm:text-sm">
+                Discover the world of Amayra Studios
+              </span>
+
+              <ArrowRight
+                size={17}
+                className="transition-transform duration-300 group-hover:translate-x-1"
+              />
+            </Link>
           </motion.div>
 
-          {/* Main Heading */}
+          {/* Main heading */}
           <motion.h1
-            variants={itemVariants}
-            className="max-w-[850px] text-[42px] font-semibold leading-[1.08] tracking-[-0.065em] text-white sm:text-5xl md:text-6xl lg:text-[clamp(3.5rem,5.3vw,5.5rem)]"
+            initial={{ opacity: 0, y: 35 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.9, delay: 0.1 }}
+            className="max-w-[1250px] text-center text-[clamp(2.8rem,7vw,6rem)] font-normal leading-[1.08] tracking-[-0.065em]"
           >
-            We create
-            <br />
-            meaningful digital
-            <br />
-            <span className="text-[#333333]">
-              experiences.
+            We create meaningful
+            <br className="hidden sm:block" /> brands and{" "}
+            <span className="bg-gradient-to-r from-[#ffffff] via-[#F47C68] to-[#E58C78] bg-clip-text text-transparent">
+              digital experiences.
             </span>
           </motion.h1>
 
-          {/* Description and CTA */}
-          <motion.div
-            variants={itemVariants}
-            className="mt-12 max-w-[650px] lg:mt-28"
+          {/* Description */}
+          <motion.p
+            initial={{ opacity: 0, y: 22 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8, delay: 0.25 }}
+            className="mt-8 max-w-3xl text-center text-sm leading-7 text-white/45 sm:text-base sm:leading-8"
           >
-            <p className="max-w-[610px] text-base leading-8 text-white/60 sm:text-lg">
-              We combine creativity, strategy, and technology to
-              transform ambitious ideas into meaningful digital
-              experiences that inspire, connect, and grow businesses.
-            </p>
+            We combine creativity, strategy, and technology to transform
+            ambitious ideas into beautiful digital experiences that inspire,
+            connect, and help businesses grow.
+          </motion.p>
 
-            {/* Buttons */}
-            <div className="mt-8 flex flex-col gap-5 sm:flex-row sm:items-center">
+          {/* CTA buttons */}
+          <motion.div
+            initial={{ opacity: 0, y: 22 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8, delay: 0.4 }}
+            className="mt-10 flex flex-col items-center gap-4 sm:flex-row"
+          >
+            <Link
+              href="/contact"
+              className="group flex h-[58px] items-center gap-6 rounded-full bg-[#171717] py-1 pl-7 pr-2 text-sm font-semibold text-white transition-all duration-300 hover:-translate-y-1 hover:bg-[#242424]"
+            >
+              Start a Project
 
-              <Link
-                href="/contact"
-                className="group inline-flex min-h-[56px] items-center justify-between gap-8 rounded-lg bg-white px-6 py-3 text-sm font-semibold text-[#171717] transition-all duration-300 hover:-translate-y-1 hover:bg-[#F16B50] hover:text-white"
-              >
-                Start a Project
-
-                <span className="transition-transform duration-300 group-hover:translate-x-1">
-                  <ArrowUpRight size={19} />
-                </span>
-              </Link>
-
-              <Link
-                href="/services"
-                className="group inline-flex items-center gap-3 text-sm font-semibold text-white/65 transition-colors hover:text-[#F16B50]"
-              >
-                Explore Our Services
-
-                <ArrowRight
-                  size={18}
-                  className="transition-transform duration-300 group-hover:translate-x-2"
-                />
-              </Link>
-            </div>
-
-            {/* Rating / Trust */}
-            <div className="mt-11 flex flex-wrap items-center gap-4 border-t border-white/10 pt-7">
-
-              <div className="flex items-center gap-1 text-[#F16B50]">
-                {[1, 2, 3, 4, 5].map((star) => (
-                  <Star
-                    key={star}
-                    size={17}
-                    fill="currentColor"
-                    strokeWidth={1}
-                  />
-                ))}
-              </div>
-
-              <p className="text-xs font-medium text-white/55 sm:text-sm">
-                Creativity meets technology. Ideas become impact.
-              </p>
-            </div>
-          </motion.div>
-        </div>
-
-        {/* RIGHT SERVICES */}
-        <motion.div
-          variants={itemVariants}
-          className="relative z-10 lg:mt-40"
-        >
-
-          {/* Section Label */}
-          <div className="mb-5 flex items-center justify-between">
-            <span className="text-xs font-medium text-white/60">
-              What we do
-            </span>
-
-            <span className="text-[10px] font-semibold uppercase tracking-[0.2em] text-white/30">
-              01 — 04
-            </span>
-          </div>
-
-          {/* Service Cards */}
-          <div className="space-y-2.5">
-            {services.map((service, index) => {
-              const isOpen = activeService === service.id;
-
-              return (
-                <motion.div
-                  key={service.id}
-                  initial={{ opacity: 0, x: 25 }}
-                  animate={{ opacity: 1, x: 0 }}
-                  transition={{
-                    duration: 0.6,
-                    delay: 0.35 + index * 0.12,
-                  }}
-                  className={`group overflow-hidden rounded-xl border transition-all duration-300 ${
-                    isOpen
-                      ? "border-white/20 bg-[#191919]"
-                      : "border-white/[0.12] bg-[#111111]/80 hover:border-white/25 hover:bg-[#191919]"
-                  }`}
-                >
-                  {/* Card Header */}
-                  <button
-                    type="button"
-                    onClick={() =>
-                      setActiveService(isOpen ? null : service.id)
-                    }
-                    aria-expanded={isOpen}
-                    className="flex w-full items-center gap-4 px-5 py-5 text-left sm:px-6"
-                  >
-                    {/* Color Indicator */}
-                    <span
-                      className="h-2.5 w-2.5 shrink-0 rounded-full"
-                      style={{
-                        backgroundColor: service.color,
-                        boxShadow: `0 0 14px ${service.color}65`,
-                      }}
-                    />
-
-                    {/* Text */}
-                    <span className="min-w-0 flex-1">
-                      <span className="block text-sm font-semibold tracking-tight text-white sm:text-base">
-                        {service.title}
-                      </span>
-
-                      <span className="mt-1 block text-xs leading-5 text-white/45 sm:text-sm">
-                        {service.subtitle}
-                      </span>
-                    </span>
-
-                    {/* Arrow */}
-                    <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-white/10 text-white/70 transition-all duration-300 group-hover:border-[#F16B50]/40 group-hover:text-[#F16B50]">
-                      <ChevronDown
-                        size={17}
-                        className={`transition-transform duration-300 ${
-                          isOpen ? "rotate-180" : ""
-                        }`}
-                      />
-                    </span>
-                  </button>
-
-                  {/* Expandable Content */}
-                  <AnimatePresence initial={false}>
-                    {isOpen && (
-                      <motion.div
-                        initial={{ height: 0, opacity: 0 }}
-                        animate={{ height: "auto", opacity: 1 }}
-                        exit={{ height: 0, opacity: 0 }}
-                        transition={{
-                          duration: 0.35,
-                          ease: [0.22, 1, 0.36, 1],
-                        }}
-                      >
-                        <div className="px-5 pb-5 pl-10 sm:px-6 sm:pl-12">
-                          <p className="text-sm leading-7 text-white/50">
-                            {service.description}
-                          </p>
-
-                          <Link
-                            href={service.href}
-                            className="mt-4 inline-flex items-center gap-2 text-xs font-semibold text-[#F16B50] transition-all hover:gap-3"
-                          >
-                            Explore Service
-                            <ArrowUpRight size={15} />
-                          </Link>
-                        </div>
-                      </motion.div>
-                    )}
-                  </AnimatePresence>
-                </motion.div>
-              );
-            })}
-          </div>
-
-          {/* Bottom Note */}
-          <div className="mt-6 flex items-center justify-between border-t border-white/10 pt-5">
-            <div className="flex items-center gap-2">
-              <Sparkles size={14} className="text-[#F16B50]" />
-              <span className="text-xs text-white/45">
-                Built around your vision
+              <span className="flex h-[42px] w-[42px] items-center justify-center rounded-full bg-white text-[#111] transition-transform duration-300 group-hover:rotate-45">
+                <ArrowUpRight size={20} />
               </span>
-            </div>
+            </Link>
 
             <Link
               href="/services"
-              className="text-xs font-semibold text-white/60 transition-colors hover:text-[#F16B50]"
+              className="group flex h-[58px] items-center gap-4 rounded-full border border-white/80 bg-white/90 px-7 text-sm font-semibold text-[#171717] transition-all duration-300 hover:-translate-y-1 hover:bg-white"
             >
-              View all services
+              <span className="flex h-9 w-9 items-center justify-center rounded-full bg-[#171717] text-white">
+                <Play size={14} fill="currentColor" />
+              </span>
+
+              Explore Our Services
             </Link>
-          </div>
-        </motion.div>
-      </motion.div>
-    </section>
+          </motion.div>
+
+          {/* Capabilities */}
+          <motion.div
+            initial={{ opacity: 0, y: 18 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8, delay: 0.55 }}
+            className="mt-12 flex flex-wrap items-center justify-center gap-x-8 gap-y-4"
+          >
+            {features.map((feature) => (
+              <div
+                key={feature}
+                className="flex items-center gap-2.5 text-xs font-medium text-white/40 sm:text-sm"
+              >
+                <CheckCircle2
+                  size={18}
+                  strokeWidth={1.7}
+                  className="text-[#65B99A]"
+                />
+                {feature}
+              </div>
+            ))}
+          </motion.div>
+
+        </div>
+      </section>
+
+      {/* Bottom marquee */}
+      <section className="relative z-10 overflow-hidden   py-7">
+
+        <div className="mb-6 text-center">
+          <p className="text-[10px] font-medium uppercase tracking-[0.25em] text-white/35 sm:text-xs">
+            Creativity that moves ideas forward
+          </p>
+        </div>
+
+        <div className="group flex overflow-hidden">
+          {[0, 1].map((copy) => (
+            <div
+              key={copy}
+              aria-hidden={copy === 1}
+              className="flex shrink-0 animate-marquee items-center"
+            >
+              {brands.map((brand) => (
+                <div
+                  key={`${copy}-${brand}`}
+                  className="mx-8 flex shrink-0 items-center gap-8 sm:mx-12"
+                >
+                  <span className="whitespace-nowrap text-sm font-semibold tracking-[0.17em] text-white/30 transition-colors duration-300 hover:text-[#F16B50] sm:text-base">
+                    {brand}
+                  </span>
+
+                  <span className="h-2 w-2 rounded-full bg-[#F16B50]/70" />
+                </div>
+              ))}
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <style jsx>{`
+        @keyframes marquee {
+          from {
+            transform: translateX(0);
+          }
+          to {
+            transform: translateX(-50%);
+          }
+        }
+
+        .animate-marquee {
+          animation: marquee 32s linear infinite;
+        }
+
+        .group:hover .animate-marquee {
+          animation-play-state: paused;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+          .animate-marquee {
+            animation: none;
+          }
+        }
+      `}</style>
+    </main>
   );
 }

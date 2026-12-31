@@ -1,3 +1,4 @@
+
 import { notFound } from "next/navigation";
 import { servicesData } from "../../../../data/servicesData";
 import ServiceDetails from "@/app/components/services/ServiceDetails";
@@ -10,8 +11,10 @@ export function generateStaticParams() {
   }));
 }
 
-export default function ServicePage({ params }) {
-  const service = servicesData[params.slug];
+export default async function ServicePage({ params }) {
+  const { slug } = await params;
+
+  const service = servicesData[slug];
 
   if (!service) {
     notFound();

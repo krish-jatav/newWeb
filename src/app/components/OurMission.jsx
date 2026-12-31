@@ -2,7 +2,6 @@
 "use client";
 
 import { motion } from "framer-motion";
-import Link from "next/link";
 import {
   ArrowUpRight,
   Target,
@@ -12,15 +11,6 @@ import {
 } from "lucide-react";
 
 import Heading from "./Heading";
-
-const fadeUp = {
-  hidden: { opacity: 0, y: 30 },
-  visible: {
-    opacity: 1,
-    y: 0,
-    transition: { duration: 0.7, ease: "easeOut" },
-  },
-};
 
 const missionPoints = [
   "Create meaningful digital experiences",
@@ -34,195 +24,224 @@ const visionPoints = [
   "Build a smarter and more connected future",
 ];
 
+const easing = [0.22, 1, 0.36, 1];
+
+const fadeUp = {
+  hidden: { opacity: 0, y: 28 },
+  visible: {
+    opacity: 1,
+    y: 0,
+    transition: { duration: 0.7, ease: easing },
+  },
+};
+
+const points = (items, color) =>
+  items.map((point) => (
+    <motion.li
+      key={point}
+      variants={fadeUp}
+      className="flex items-start gap-3"
+    >
+      <CheckCircle2
+        size={19}
+        className={`mt-0.5 shrink-0 ${color}`}
+      />
+      <span className="text-sm font-medium leading-6 text-[#494541] sm:text-[15px]">
+        {point}
+      </span>
+    </motion.li>
+  ));
+
+function ImagePanel({ src, alt, label, icon: Icon }) {
+  return (
+    <div className="group relative min-h-[300px] overflow-hidden rounded-[24px] bg-[#E8E5DF] sm:min-h-[390px] lg:min-h-[520px]">
+      <img
+        src={src}
+        alt={alt}
+        loading="lazy"
+        className="absolute inset-0 h-full w-full object-cover transition-transform duration-[1200ms] ease-out group-hover:scale-[1.045]"
+      />
+
+      <div className="absolute inset-0 bg-gradient-to-t from-black/65 via-black/10 to-transparent" />
+
+      <div className="absolute bottom-5 left-5 right-5 flex items-center justify-between gap-3 sm:bottom-7 sm:left-7 sm:right-7">
+        <div className="flex items-center gap-3 rounded-full border border-white/20 bg-white/90 px-4 py-3 shadow-lg backdrop-blur-xl sm:px-5">
+          <Icon size={19} className="shrink-0 text-[#202020]" />
+          <span className="text-xs font-semibold tracking-wide text-[#202020] sm:text-sm">
+            {label}
+          </span>
+        </div>
+
+        <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-white/30 bg-white/10 text-white backdrop-blur-md">
+          <ArrowUpRight size={19} />
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function ContentPanel({
+  label,
+  title,
+  accent,
+  description,
+  items,
+  icon: Icon,
+  color,
+}) {
+  return (
+    <motion.div
+      initial="hidden"
+      whileInView="visible"
+      viewport={{ once: true, amount: 0.15 }}
+      variants={{
+        hidden: {},
+        visible: { transition: { staggerChildren: 0.11 } },
+      }}
+      className="flex flex-col justify-center py-8 sm:px-5 sm:py-10 lg:px-12 lg:py-12 xl:px-16"
+    >
+      <motion.div
+        variants={fadeUp}
+        className="mb-6 flex items-center gap-3"
+      >
+        <div className={`flex h-11 w-11 items-center justify-center rounded-xl ${color.iconBg} ${color.iconText}`}>
+          <Icon size={21} strokeWidth={1.7} />
+        </div>
+
+        <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-[#77716D] sm:text-xs">
+          {label}
+        </span>
+      </motion.div>
+
+      <motion.h3
+        variants={fadeUp}
+        className="max-w-xl text-[clamp(2rem,4vw,3.25rem)] font-semibold leading-[1.08] tracking-[-0.055em] text-[#202020]"
+      >
+        {title}
+        <span className="block text-[#88847F]">{accent}</span>
+      </motion.h3>
+
+      <motion.p
+        variants={fadeUp}
+        className="mt-5 max-w-xl text-sm leading-7 text-[#77716D] sm:mt-6 sm:text-[15px] sm:leading-8"
+      >
+        {description}
+      </motion.p>
+
+      <motion.div
+        variants={fadeUp}
+        className="my-6 h-px w-full bg-black/10 sm:my-8"
+      />
+
+      <ul className="space-y-4">
+        {points(items, color.check)}
+      </ul>
+    </motion.div>
+  );
+}
+
 const OurMission = () => {
   return (
-    <section className="relative overflow-hidden bg-[#F8F7F2] px-5 ">
+    <section className="relative isolate overflow-hidden  px-10 py-10">
+      {/* Subtle background detail */}
+      <div className="pointer-events-none absolute -right-40 top-20 -z-10 h-96 w-96 rounded-full bg-[#F16B50]/[0.06] blur-[110px]" />
+      <div className="pointer-events-none absolute -bottom-40 -left-32 -z-10 h-96 w-96 rounded-full bg-black/[0.035] blur-[110px]" />
 
-      <div className="mx-auto max-w-8xl">
-
-        {/* Section Heading */}
-       {/* Section Heading */}
-<motion.div
-  initial="hidden"
-  whileInView="visible"
-  viewport={{ once: true }}
-  variants={fadeUp}
-  className="mx-auto mb-10 max-w-3xl text-center"
->
-  {/* Eyebrow */}
-  <div className="mb-5 flex items-center justify-center gap-3">
-    <span className="h-2 w-2 rounded-full bg-[#F16B50]" />
-
-    <span className="text-xs font-bold tracking-[0.22em] text-[#77716D]">
-      WHAT DRIVES US
-    </span>
-
-    <Sparkles size={16} className="text-[#F16B50]" />
-  </div>
-
-  {/* Reusable Heading */}
-  <Heading
-    headingText="Purpose behind every possibility."
-    tag="h2"
-    align="center"
-  />
-
-  {/* Description */}
-  <p className="mx-auto mt-6 max-w-2xl text-sm leading-8 text-[#77716D] md:text-base">
-    Our mission and vision shape the way we think, create and
-    innovate. They guide us towards building meaningful
-    experiences and lasting digital impact.
-  </p>
-</motion.div>
-
-        {/* Mission Card */}
+      <div className="mx-auto w-full ">
+        {/* Section Header */}
         <motion.div
           initial="hidden"
           whileInView="visible"
-          viewport={{ once: true, amount: 0.15 }}
-          variants={fadeUp}
-          className="mb-8 grid overflow-hidden    lg:grid-cols-2"
-        >
-          {/* Mission Image */}
-          <div className="group rounded-2xl relative min-h-[300px] overflow-hidden lg:min-h-[490px]">
-            <img
-              src="https://cdn.pixabay.com/photo/2021/02/09/12/35/woman-5998400_1280.jpg"
-              alt="Amayara Studios mission"
-              loading="lazy"
-              className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
-            />
-            <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent" />
-
-            <div className="absolute bottom-7 left-7 flex items-center gap-3 rounded-2xl bg-white/90 px-5 py-3 backdrop-blur-md">
-              <Target size={22} className="text-[#F16B50]" />
-              <span className="text-sm font-semibold text-[#202020]">
-                Our Purpose
-              </span>
-            </div>
-          </div>
-
-          {/* Mission Content */}
-          <div className="flex flex-col justify-center p-7 sm:p-10 lg:p-14">
-            <div className="mb-6 flex items-center gap-3">
-              <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[#F9E5DF] text-[#F16B50]">
-                <Target size={24} />
-              </div>
-              <span className="text-xs font-bold tracking-[0.2em] text-[#F16B50]">
-                OUR MISSION
-              </span>
-            </div>
-
-            <h3 className="text-3xl font-semibold leading-tight text-[#202020] md:text-4xl">
-              Turning bold ideas into
-              <span className="text-[#F16B50]"> meaningful experiences.</span>
-            </h3>
-
-            <p className="mt-6 text-sm leading-8 text-[#77716D] md:text-base">
-              Our mission is to empower businesses through creative
-              thinking, innovative technology and purposeful digital
-              solutions. We bring ideas to life by combining design,
-              strategy and development to create experiences that
-              solve real challenges and make a lasting difference.
-            </p>
-
-            <div className="mt-7 space-y-4">
-              {missionPoints.map((point) => (
-                <div key={point} className="flex items-start gap-3">
-                  <CheckCircle2
-                    size={19}
-                    className="mt-0.5 shrink-0 text-[#F16B50]"
-                  />
-                  <span className="text-sm font-medium text-[#494541]">
-                    {point}
-                  </span>
-                </div>
-              ))}
-            </div>
-          </div>
-        </motion.div>
-
-        {/* Vision Card */}
-        <motion.div
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, amount: 0.15 }}
-          variants={fadeUp}
-          className="grid overflow-hidden  lg:grid-cols-2"
-        >
-          {/* Vision Content */}
-          <div className="order-2 flex flex-col justify-center p-7 sm:p-10 lg:order-1 lg:p-14">
-            <div className="mb-6 flex items-center gap-3">
-              <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[#EAE5F7] text-[#8873C9]">
-                <Eye size={24} />
-              </div>
-              <span className="text-xs font-bold tracking-[0.2em] text-[#8873C9]">
-                OUR VISION
-              </span>
-            </div>
-
-            <h3 className="text-3xl font-semibold leading-tight text-[#202020] md:text-4xl">
-              Shaping a future
-              <span className="text-[#8873C9]"> without limits.</span>
-            </h3>
-
-            <p className="mt-6 text-sm leading-8 text-[#77716D] md:text-base">
-              Our vision is to become a trusted creative and technology
-              partner for businesses worldwide. We aspire to shape a
-              future where innovation makes technology more accessible,
-              digital experiences more meaningful and businesses more
-              successful.
-            </p>
-
-            <div className="mt-7 space-y-4">
-              {visionPoints.map((point) => (
-                <div key={point} className="flex items-start gap-3">
-                  <CheckCircle2
-                    size={19}
-                    className="mt-0.5 shrink-0 text-[#8873C9]"
-                  />
-                  <span className="text-sm font-medium text-[#494541]">
-                    {point}
-                  </span>
-                </div>
-              ))}
-            </div>
-          </div>
-
-          {/* Vision Image */}
-          <div className="group relative rounded-2xl order-1 min-h-[300px] overflow-hidden lg:order-2 lg:min-h-[490px]">
-            <img
-              src="https://cdn.pixabay.com/photo/2016/11/29/12/16/fun-1869422_1280.jpg"
-              alt="Amayara Studios vision"
-              loading="lazy"
-              className="absolute inset-0 rou h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
-            />
-            <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent" />
-
-            <div className="absolute bottom-7 left-7 flex items-center gap-3 rounded-2xl bg-white/90 px-5 py-3 backdrop-blur-md">
-              <Sparkles size={22} className="text-[#8873C9]" />
-              <span className="text-sm font-semibold text-[#202020]">
-                Our Future
-              </span>
-            </div>
-          </div>
-        </motion.div>
-
-        {/* Bottom Statement */}
-        {/* <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
-          className="mt-14 text-center"
+          variants={fadeUp}
+          className="mx-auto mb-12 max-w-3xl text-center sm:mb-16"
         >
-          <p className="text-sm font-medium text-[#77716D] md:text-base">
-            Driven by purpose. Powered by innovation.
-            <span className="text-[#F16B50]">
-              {" "}Focused on what&apos;s next.
+          <div className="mb-5 flex items-center justify-center gap-2.5">
+            <span className="h-1.5 w-1.5 rounded-full bg-[#000000]" />
+            <span className="text-[10px] font-bold uppercase tracking-[0.22em] text-[#77716D] sm:text-xs">
+              What Drives Us
             </span>
-          </p>
-        </motion.div> */}
+            <Sparkles size={15} className="text-[#000000]" />
+          </div>
 
+          <Heading
+            headingText="Purpose behind every possibility."
+            tag="h2"
+            align="center"
+          />
+
+          <p className="mx-auto mt-5 max-w-2xl text-sm leading-7 text-[#77716D] sm:text-base sm:leading-8">
+            Our mission and vision shape the way we think, create and
+            innovate. They guide us towards building meaningful
+            experiences and lasting digital impact.
+          </p>
+        </motion.div>
+
+        {/* Mission */}
+        <motion.div
+          initial={{ opacity: 0, y: 35 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.12 }}
+          transition={{ duration: 0.8, ease: easing }}
+          className="mb-8 grid overflow-hidden rounded-[26px]   lg:grid-cols-2"
+        >
+          <ImagePanel
+            src="https://cdn.pixabay.com/photo/2021/02/09/12/35/woman-5998400_1280.jpg"
+            alt="Amayra Studios mission"
+            label="Our Purpose"
+            icon={Target}
+          />
+
+          <ContentPanel
+            label="Our Mission"
+            title="Turning bold ideas into"
+            accent="meaningful experiences."
+            icon={Target}
+            description="Our mission is to empower businesses through creative thinking, innovative technology and purposeful digital solutions. We bring ideas to life by combining design, strategy and development to create experiences that solve real challenges and make a lasting difference."
+            items={missionPoints}
+            color={{
+              iconBg: "bg-[#000]/0",
+              iconText: "text-[#000]",
+              check: "text-[#000]",
+            }}
+          />
+        </motion.div>
+
+        {/* Vision */}
+        <motion.div
+          initial={{ opacity: 0, y: 35 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.12 }}
+          transition={{ duration: 0.8, ease: easing }}
+          className="grid overflow-hidden rounded-[26px]  lg:grid-cols-2"
+        >
+          <div className="order-2 lg:order-1">
+            <ContentPanel
+              label="Our Vision"
+              title="Shaping a future"
+              accent="without limits."
+              icon={Eye}
+              description="Our vision is to become a trusted creative and technology partner for businesses worldwide. We aspire to shape a future where innovation makes technology more accessible, digital experiences more meaningful and businesses more successful."
+              items={visionPoints}
+              color={{
+                iconBg: "bg-[#202020]/[0.06]",
+                iconText: "text-[#202020]",
+                check: "text-[#202020]",
+              }}
+            />
+          </div>
+
+          <div className="order-1 lg:order-2">
+            <ImagePanel
+              src="https://cdn.pixabay.com/photo/2016/11/29/12/16/fun-1869422_1280.jpg"
+              alt="Amayra Studios vision"
+              label="Our Future"
+              icon={Sparkles}
+            />
+          </div>
+        </motion.div>
+
+     
       </div>
     </section>
   );

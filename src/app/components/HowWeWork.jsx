@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useState } from "react";
@@ -9,7 +10,8 @@ import {
   Code2,
   Rocket,
   Headset,
-  ArrowUpRight,
+  Plus,
+  Minus,
 } from "lucide-react";
 
 const steps = [
@@ -17,14 +19,16 @@ const steps = [
     id: "01",
     title: "Talk",
     icon: MessageCircle,
+    heading: "We reply within 12 hours",
     description:
-      "We start by understanding your business, your goals and what you want to achieve.",
-    benefit: "A clear understanding of your requirements",
+      "Tell us what you need. On a 30 minute call, you speak with the people who would do the work.",
+    benefit: "Our advice on what you need",
   },
   {
     id: "02",
     title: "Quote",
     icon: FileText,
+    heading: "Clear pricing. No surprises.",
     description:
       "We provide a transparent quotation with clear pricing, scope and timelines.",
     benefit: "Transparent pricing with no surprises",
@@ -33,6 +37,7 @@ const steps = [
     id: "03",
     title: "Plan",
     icon: Map,
+    heading: "A roadmap for success.",
     description:
       "We create a project roadmap, define milestones and plan every stage of development.",
     benefit: "A structured plan for your project",
@@ -41,6 +46,7 @@ const steps = [
     id: "04",
     title: "Build",
     icon: Code2,
+    heading: "Ideas become reality.",
     description:
       "Our team brings your ideas to life with thoughtful design and quality development.",
     benefit: "A solution built around your needs",
@@ -49,14 +55,16 @@ const steps = [
     id: "05",
     title: "Launch",
     icon: Rocket,
+    heading: "Ready for the real world.",
     description:
       "We test, refine and launch your project, making sure everything works smoothly.",
     benefit: "Your project goes live with confidence",
   },
   {
     id: "06",
-    title: "After launch",
+    title: "Support",
     icon: Headset,
+    heading: "We're here for the long run.",
     description:
       "We can look after it and keep improving it. We agree on the work and the cost with you first.",
     benefit: "People to call who already know your project",
@@ -69,42 +77,36 @@ export default function HowWeWork() {
   const [activeIndex, setActiveIndex] = useState(0);
 
   return (
-    <section className="overflow-hidden bg-[#F8F7F2] px-5 py-10 md:px-12  lg:px-20">
-      <div className="mx-auto max-w-8xl">
+    <section className="overflow-hidden bg-white px-4 py-10 sm:px-6  lg:px-10 xl:px-16">
+      <div className="mx-auto max-w-[1600px]">
 
-        {/* Section Header */}
+        {/* Header */}
         <motion.div
-          initial={{ opacity: 0, y: 25 }}
+          initial={{ opacity: 0, y: 24 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.7, ease: easing }}
-          className="mb-12 flex flex-col justify-between gap-6 lg:mb-14 lg:flex-row lg:items-end"
+          className="mb-10 flex flex-col gap-4 sm:mb-12 lg:flex-row lg:items-end lg:justify-between"
         >
-          <div className="max-w-xl">
-            <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-[#A78BFA]/30 px-3 py-1.5">
-              <span className="h-1.5 w-1.5 rounded-full bg-[#F16B50]" />
-              <span className="text-[10px] font-semibold uppercase tracking-[0.18em] text-[#202020]">
-                OUR PROCESS
-              </span>
-            </div>
+          <div>
+            <p className="mb-4 text-[10px] font-semibold uppercase tracking-[0.22em] text-[#F16B50]">
+              Our Process
+            </p>
 
-            <h2 className="text-4xl font-semibold leading-[1.08] tracking-[-0.045em] text-[#202020] sm:text-5xl md:text-6xl">
+            <h2 className="text-[clamp(2.6rem,6vw,5rem)] font-semibold leading-[0.98] tracking-[-0.065em] text-[#171717]">
               How we work
-              <span className="block text-[#5b5b5b]">
-                with you.
-              </span>
+              <span className="block text-[#A09B95]">with you.</span>
             </h2>
           </div>
 
-          <p className="max-w-md text-sm leading-7 text-[#77716D] md:text-base md:leading-8">
-            From the first conversation to the final launch,
-            we keep the process clear, collaborative and focused
-            on bringing your ideas to life.
+          <p className="max-w-md text-sm leading-7 text-[#77716D] sm:text-base sm:leading-8 lg:pb-2">
+            From the first conversation to the final launch, we make every
+            step simple, transparent and focused on bringing your ideas to life.
           </p>
         </motion.div>
 
-        {/* Process Cards */}
-        <div className="flex w-full flex-col gap-3 lg:h-[290px] lg:flex-row">
+        {/* Accordion */}
+        <div className="flex flex-col gap-2.5 lg:h-[448px] lg:flex-row lg:gap-3">
 
           {steps.map((step, index) => {
             const Icon = step.icon;
@@ -116,14 +118,24 @@ export default function HowWeWork() {
                 layout
                 initial={false}
                 animate={{
-                  flex: isActive ? 4.5 : 1,
-                  backgroundColor: isActive ? "#171717" : "#FFFFFF",
-                  color: isActive ? "#FFFFFF" : "#202020",
+                  flexGrow: isActive ? 5 : 1,
+                  flexShrink: 1,
+                  flexBasis: 0,
+                  backgroundColor: isActive ? "#111111" : "#F7F7F7",
                 }}
                 transition={{
-                  flex: { duration: 0.7, ease: easing },
-                  backgroundColor: { duration: 0.35 },
-                  layout: { duration: 0.7, ease: easing },
+                  flexGrow: {
+                    duration: 0.75,
+                    ease: easing,
+                  },
+                  backgroundColor: {
+                    duration: 0.35,
+                    ease: easing,
+                  },
+                  layout: {
+                    duration: 0.65,
+                    ease: easing,
+                  },
                 }}
                 onMouseEnter={() => {
                   if (window.innerWidth >= 1024) {
@@ -131,135 +143,180 @@ export default function HowWeWork() {
                   }
                 }}
                 onClick={() => setActiveIndex(index)}
-                onKeyDown={(e) => {
-                  if (e.key === "Enter" || e.key === " ") {
-                    e.preventDefault();
+                onKeyDown={(event) => {
+                  if (event.key === "Enter" || event.key === " ") {
+                    event.preventDefault();
                     setActiveIndex(index);
                   }
                 }}
                 role="button"
                 tabIndex={0}
                 aria-expanded={isActive}
-                className={`group relative min-w-0 shrink-0 cursor-pointer overflow-hidden rounded-2xl border border-black/[0.05] p-5 outline-none transition-shadow duration-300 hover:shadow-lg focus-visible:ring-2 focus-visible:ring-[#F16B50] md:p-6 ${
+                className={`group relative min-w-0 cursor-pointer overflow-hidden rounded-xl border border-transparent outline-none focus-visible:ring-2 focus-visible:ring-[#F16B50] ${
                   isActive
-                    ? "h-[340px] lg:h-auto"
-                    : "h-[85px] lg:h-auto"
+                    ? "min-h-[356px] sm:min-h-[360px] lg:min-h-0"
+                    : "min-h-[82px] sm:min-h-[86px] lg:min-h-0"
                 }`}
               >
 
-                {/* Top Number */}
+                {/* Number */}
                 <div
-                  className={`absolute left-5 top-5 z-10 flex h-10 w-10 items-center justify-center rounded-full text-xs font-semibold transition-all duration-500 md:left-6 md:top-6 ${
+                  className={`absolute left-5 top-5 z-20 flex h-10 w-10 items-center justify-center rounded-full text-sm font-medium transition-colors duration-300 sm:left-6 sm:top-6 sm:h-11 sm:w-11 ${
                     isActive
-                      ? "bg-[#343333] text-white"
-                      : "border border-black/10  bg-[#F8F7F2] text-[#202020]"
+                      ? "bg-[#F16B50] text-[#111111]"
+                      : "border border-black/15 text-black"
                   }`}
                 >
-                  {step.id}
+                  {Number(step.id)}
                 </div>
 
-                {/* Collapsed Content */}
-                <motion.div
-                  animate={{
-                    opacity: isActive ? 0 : 1,
-                    x: isActive ? -12 : 0,
-                  }}
-                  transition={{ duration: 0.25 }}
-                  className={`absolute bottom-5 left-5 flex items-center gap-3 md:bottom-6 md:left-6 lg:flex-col lg:items-start lg:gap-5 ${
-                    isActive ? "pointer-events-none" : ""
-                  }`}
-                >
-                  <Icon size={23} strokeWidth={1.7} />
+                {/* MOBILE HEADER */}
+                <div className="relative z-10 flex min-h-[82px] items-center gap-3 px-5 pl-[68px] sm:min-h-[86px] sm:pl-[76px] lg:hidden">
+                  <Icon
+                    size={22}
+                    strokeWidth={1.8}
+                    className={isActive ? "text-[#F16B50]" : "text-black"}
+                  />
 
-                  <h3 className="whitespace-nowrap text-base font-semibold tracking-tight md:text-lg">
+                  <span
+                    className={`text-lg font-semibold tracking-tight ${
+                      isActive ? "text-white" : "text-black"
+                    }`}
+                  >
                     {step.title}
-                  </h3>
-                </motion.div>
+                  </span>
 
-                {/* Expanded Content */}
-                <AnimatePresence mode="wait">
+                  <span
+                    className={`ml-auto ${
+                      isActive ? "text-white" : "text-black"
+                    }`}
+                  >
+                    {isActive ? <Minus size={21} /> : <Plus size={21} />}
+                  </span>
+                </div>
+
+                {/* MOBILE EXPANDED CONTENT */}
+                <AnimatePresence initial={false}>
                   {isActive && (
                     <motion.div
-                      key={step.id}
-                      initial={{
-                        opacity: 0,
-                        x: 20,
-                        filter: "blur(5px)",
-                      }}
-                      animate={{
-                        opacity: 1,
-                        x: 0,
-                        filter: "blur(0px)",
-                      }}
-                      exit={{
-                        opacity: 0,
-                        x: -10,
-                        filter: "blur(3px)",
-                      }}
-                      transition={{
-                        duration: 0.4,
-                        ease: easing,
-                        delay: 0.12,
-                      }}
-                      className="absolute inset-5 flex flex-col justify-between md:inset-6"
+                      initial={{ opacity: 0, y: 12 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      exit={{ opacity: 0, y: 8 }}
+                      transition={{ duration: 0.35, ease: easing }}
+                      className="relative z-10 px-5 pb-6 pt-2 sm:px-6 lg:hidden"
                     >
+                      <h3 className="mb-3 text-[23px] font-semibold leading-tight tracking-[-0.04em] text-white sm:text-2xl">
+                        {step.heading}
+                      </h3>
 
-                      {/* Main Content */}
-                      <div className="pl-12 pt-1 md:pl-14">
-                        <span className="mb-3 block text-[10px] font-semibold uppercase tracking-[0.2em] text-[#7a7676]">
-                          STEP {step.id}
-                        </span>
+                      <p className="text-[15px] leading-[1.65] text-white/60">
+                        {step.description}
+                      </p>
 
-                        <h3 className="mb-3 text-2xl font-semibold tracking-[-0.035em] text-white md:text-3xl">
-                          {step.title}
-                        </h3>
-
-                        <p className="max-w-md text-sm leading-7 text-white/55 md:text-base">
-                          {step.description}
+                      <div className="mt-6 border-t border-white/15 pt-5">
+                        <p className="mb-1 text-sm text-white/50">
+                          You get
                         </p>
-                      </div>
 
-                      {/* Bottom Content */}
-                      <div className="flex flex-col gap-5 border-t border-white/10 pt-5 sm:flex-row sm:items-end sm:justify-between">
-
-                        <div className="flex items-center gap-3">
-                          <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#F16B50]/15 text-[#ffffff]">
-                            <Icon size={23} strokeWidth={1.7} />
-                          </div>
-
-                          <div>
-                            <span className="mb-1 block text-[10px] uppercase tracking-[0.16em] text-white/40">
-                              Our focus
-                            </span>
-                            <p className="text-sm font-semibold text-white">
-                              {step.title}
-                            </p>
-                          </div>
-                        </div>
-
-                        <div className="max-w-[220px]">
-                        
-
-                          <p className="text-sm font-medium leading-6 text-white/90">
-                            {step.benefit}
-                          </p>
-                        </div>
-
+                        <p className="text-lg font-semibold leading-snug text-white">
+                          {step.benefit}
+                        </p>
                       </div>
                     </motion.div>
                   )}
                 </AnimatePresence>
 
-                {/* Bottom Right Arrow */}
-                <motion.div
-                  animate={{
-                    opacity: isActive ? 1 : 0,
-                    scale: isActive ? 1 : 0.7,
-                  }}
-                  className="absolute right-6 top-6 text-white/40"
+                {/* DESKTOP ACTIVE CONTENT */}
+                <div
+                  className={`absolute inset-0 hidden lg:block ${
+                    isActive ? "" : "pointer-events-none"
+                  }`}
                 >
-                  <ArrowUpRight size={20} />
-                </motion.div>
+                  {isActive && (
+                    <>
+                      {/* Heading and description */}
+                      <motion.div
+                        initial={{ opacity: 0, x: 18 }}
+                        animate={{ opacity: 1, x: 0 }}
+                        transition={{
+                          duration: 0.45,
+                          delay: 0.12,
+                          ease: easing,
+                        }}
+                        className="absolute left-[34%] right-6 top-9 max-w-[490px] xl:left-[34%] xl:right-8"
+                      >
+                        <h3 className="mb-4 text-[clamp(1.5rem,2.2vw,2rem)] font-semibold leading-tight tracking-[-0.04em] text-white">
+                          {step.heading}
+                        </h3>
+
+                        <p className="max-w-lg text-base leading-[1.65] text-white/65">
+                          {step.description}
+                        </p>
+                      </motion.div>
+
+                      {/* Bottom left title */}
+                      <motion.div
+                        initial={{ opacity: 0, y: 12 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        transition={{
+                          duration: 0.4,
+                          delay: 0.15,
+                          ease: easing,
+                        }}
+                        className="absolute bottom-9 left-7"
+                      >
+                        <Icon
+                          size={39}
+                          strokeWidth={1.8}
+                          className="mb-7 text-[#F16B50]"
+                        />
+
+                        <h3 className="text-[38px] font-semibold leading-none tracking-[-0.05em] text-white">
+                          {step.title}
+                        </h3>
+                      </motion.div>
+
+                      {/* Bottom right benefit */}
+                      <motion.div
+                        initial={{ opacity: 0, y: 12 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        transition={{
+                          duration: 0.4,
+                          delay: 0.2,
+                          ease: easing,
+                        }}
+                        className="absolute bottom-8 left-[34%] right-8 border-t border-white/20 pt-5"
+                      >
+                        <p className="mb-2 text-sm text-white/55">
+                          You get
+                        </p>
+
+                        <p className="text-lg font-semibold tracking-tight text-white">
+                          {step.benefit}
+                        </p>
+                      </motion.div>
+                    </>
+                  )}
+                </div>
+
+                {/* DESKTOP INACTIVE CONTENT */}
+                {!isActive && (
+                  <motion.div
+                    initial={false}
+                    animate={{ opacity: 1 }}
+                    className="absolute bottom-8 left-6 right-4 hidden flex-col items-start lg:flex"
+                  >
+                    <Icon
+                      size={29}
+                      strokeWidth={1.8}
+                      className="mb-5 text-[#171717] transition-transform duration-300 group-hover:-translate-y-1"
+                    />
+
+                    <h3 className="whitespace-nowrap text-xl font-medium tracking-tight text-[#171717]">
+                      {step.title}
+                    </h3>
+                  </motion.div>
+                )}
 
               </motion.article>
             );
@@ -267,22 +324,15 @@ export default function HowWeWork() {
         </div>
 
         {/* Bottom Note */}
-        <motion.div
-          initial={{ opacity: 0, y: 15 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6, delay: 0.2 }}
-          className="mt-7 flex flex-col gap-2 border-t border-black/10 pt-6 sm:flex-row sm:items-center sm:justify-between"
-        >
-          <p className="text-xs font-medium tracking-wide text-[#77716D] md:text-sm">
+        <div className="mt-7 flex flex-col gap-2 border-t border-black/10 pt-5 sm:flex-row sm:items-center sm:justify-between">
+          <p className="text-xs leading-6 text-[#77716D] sm:text-sm">
             Clear communication. Thoughtful execution. Real results.
           </p>
 
-          <span className="text-xs font-semibold tracking-wide text-[#F16B50] md:text-sm">
+          <p className="text-xs font-semibold tracking-wide text-[#F16B50] sm:text-sm">
             Your vision, our process.
-          </span>
-        </motion.div>
-
+          </p>
+        </div>
       </div>
     </section>
   );

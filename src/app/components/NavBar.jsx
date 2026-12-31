@@ -29,6 +29,10 @@ const services = [
     name: "AR / VR / MR Solutions",
     href: "/services/ar-vr-mr",
   },
+  {
+    name: "Digital Learning Solutions",
+    href: "/services/digital-learning",
+  },
 ];
 
 const navigation = [
@@ -54,6 +58,8 @@ export default function Navbar() {
     if (href === "/") return pathname === "/";
     return pathname === href || pathname.startsWith(`${href}/`);
   };
+
+  const servicesActive = isActive("/services");
 
   const closeMenus = () => {
     setMobileOpen(false);
@@ -89,35 +95,28 @@ export default function Navbar() {
       passive: true,
     });
 
-    return () => {
-      window.removeEventListener("scroll", handleScroll);
-    };
+    return () => window.removeEventListener("scroll", handleScroll);
   }, [mobileOpen]);
 
-  // Close menu after route change
+  // Close menus after route change
   useEffect(() => {
     closeMenus();
     setVisible(true);
     lastScrollY.current = window.scrollY;
   }, [pathname]);
 
-  // Close mobile menu on outside click and Escape
+  // Outside click and Escape
   useEffect(() => {
-    if (!mobileOpen) return;
+    if (!mobileOpen && !servicesOpen) return;
 
     const handleOutsideClick = (event) => {
-      if (
-        menuRef.current &&
-        !menuRef.current.contains(event.target)
-      ) {
+      if (menuRef.current && !menuRef.current.contains(event.target)) {
         closeMenus();
       }
     };
 
     const handleEscape = (event) => {
-      if (event.key === "Escape") {
-        closeMenus();
-      }
+      if (event.key === "Escape") closeMenus();
     };
 
     document.addEventListener("mousedown", handleOutsideClick);
@@ -129,9 +128,9 @@ export default function Navbar() {
       document.removeEventListener("touchstart", handleOutsideClick);
       document.removeEventListener("keydown", handleEscape);
     };
-  }, [mobileOpen]);
+  }, [mobileOpen, servicesOpen]);
 
-  // Prevent background scrolling on mobile menu
+  // Lock background scrolling on mobile
   useEffect(() => {
     if (!mobileOpen) return;
 
@@ -144,10 +143,10 @@ export default function Navbar() {
   }, [mobileOpen]);
 
   const navClass = (href) =>
-    `group relative flex items-center py-3 text-sm font-medium transition-colors duration-300 ${
+    `group relative flex items-center py-3 text-[13px] font-medium tracking-wide transition-colors duration-300 ${
       isActive(href)
-        ? "text-[#F16B50]"
-        : "text-white/75 hover:text-white"
+        ? "text-white"
+        : "text-white/60 hover:text-white"
     }`;
 
   return (
@@ -160,10 +159,10 @@ export default function Navbar() {
       }`}
     >
       <nav
-        className={`relative mx-auto flex  items-center justify-between px-5 transition-all duration-300 py-4 sm:px-8 lg:px-12 ${
+        className={`relative mx-auto flex items-center justify-between px-5 sm:px-8 lg:px-12 transition-all duration-300 ${
           scrolled
-            ? "border-b border-white/[0.08] bg-[#000000] py-3 shadow-xl shadow-black/20 backdrop-blur-2xl"
-            : "bg-[#000000]  py-4 sm:py-5"
+            ? "border-b border-white/[0.08] bg-[#090909]/90 py-3 shadow-xl shadow-black/20 backdrop-blur-2xl"
+            : "border-b border-white/[0.04] bg-[#090909]/70 py-4 backdrop-blur-xl sm:py-5"
         }`}
       >
         {/* Logo */}
@@ -178,13 +177,12 @@ export default function Navbar() {
             alt="Amayara Studios"
             width={180}
             height={55}
-            className="h-9 w-auto object-contain sm:h-11"
+            className="h-9 w-auto object-contain sm:h-10 lg:h-11"
           />
         </Link>
 
         {/* Desktop Navigation */}
-        <div className="hidden items-center gap-5 xl:flex 2xl:gap-8">
-
+        <div className="hidden items-center gap-6 xl:flex 2xl:gap-9">
           {navigation.slice(0, 2).map((item) => (
             <Link
               key={item.href}
@@ -215,8 +213,8 @@ export default function Navbar() {
               >
                 Services
                 <span
-                  className={`absolute bottom-1 left-0 h-[2px] rounded-full bg-[#F16B50] ${
-                    isActive("/services") || servicesOpen
+                  className={`absolute bottom-1 left-0 h-[2px] rounded-full bg-[#F16B50] transition-all duration-300 ${
+                    servicesActive || servicesOpen
                       ? "w-full"
                       : "w-0"
                   }`}
@@ -228,7 +226,7 @@ export default function Navbar() {
                 onClick={() => setServicesOpen((prev) => !prev)}
                 aria-label="Toggle services dropdown"
                 aria-expanded={servicesOpen}
-                className="flex h-8 w-7 items-center justify-center text-white/60 transition-colors hover:text-[#F16B50]"
+                className="flex h-8 w-7 items-center justify-center rounded-full text-white/50 transition-colors hover:text-[#F16B50]"
               >
                 <ChevronDown
                   size={15}
@@ -241,44 +239,65 @@ export default function Navbar() {
 
             {/* Dropdown */}
             <div
-              className={`absolute left-1/2 top-full w-[330px] -translate-x-1/2 pt-4 transition-all duration-300 ${
+              className={`absolute left-1/2 top-full w-[350px] -translate-x-1/2 pt-4 transition-all duration-300 ${
                 servicesOpen
                   ? "visible translate-y-0 opacity-100"
                   : "invisible -translate-y-2 opacity-0"
               }`}
             >
-              <div className="overflow-hidden rounded-2xl border border-white/10 bg-[#151515] p-3 shadow-2xl shadow-black/40">
-
+              <div className="overflow-hidden rounded-2xl border border-white/10 bg-[#111111] p-3 shadow-2xl shadow-black/50">
                 <Link
                   href="/services"
                   onClick={closeMenus}
-                  className="mb-2 flex items-center justify-between rounded-xl bg-[#F16B50]/10 px-4 py-4 text-sm font-semibold text-[#F16B50] transition-colors hover:bg-[#F16B50]/20"
+                  className="group mb-3 flex items-center justify-between rounded-xl border border-[#F16B50]/20 bg-[#F16B50]/[0.08] px-4 py-4 transition-all duration-300 hover:bg-[#F16B50]/15"
                 >
-                  <span className="flex items-center gap-2">
-                    <Sparkles size={16} />
-                    Explore All Services
-                  </span>
-                  <ArrowUpRight size={17} />
+                  <div className="flex items-center gap-3">
+                    <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-[#F16B50]/15 text-[#F16B50]">
+                      <Sparkles size={17} />
+                    </span>
+
+                    <div>
+                      <p className="text-sm font-semibold text-white">
+                        Explore All Services
+                      </p>
+                      <p className="mt-1 text-[11px] text-white/40">
+                        Discover what we create
+                      </p>
+                    </div>
+                  </div>
+
+                  <ArrowUpRight
+                    size={17}
+                    className="text-[#F16B50] transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1"
+                  />
                 </Link>
 
-                <div className="h-px bg-white/10" />
+                <div className="mb-2 px-3 pt-2 text-[9px] font-semibold uppercase tracking-[0.22em] text-white/30">
+                  Our Expertise
+                </div>
 
-                <div className="mt-2 space-y-1">
-                  {services.map((service) => (
+                <div className="space-y-1">
+                  {services.map((service, index) => (
                     <Link
                       key={service.href}
                       href={service.href}
                       onClick={closeMenus}
-                      className={`flex items-center justify-between rounded-lg px-4 py-3 text-sm transition-all duration-200 hover:bg-white/[0.06] hover:pl-5 hover:text-[#F16B50] ${
+                      className={`group flex items-center justify-between rounded-lg px-3 py-3 text-[12px] transition-all duration-200 hover:bg-white/[0.05] ${
                         isActive(service.href)
                           ? "bg-white/[0.05] text-[#F16B50]"
-                          : "text-white/65"
+                          : "text-white/65 hover:pl-4 hover:text-white"
                       }`}
                     >
-                      {service.name}
+                      <span className="flex items-center gap-3">
+                        <span className="text-[10px] text-white/25">
+                          0{index + 1}
+                        </span>
+                        {service.name}
+                      </span>
+
                       <ArrowUpRight
                         size={14}
-                        className="opacity-0 transition-opacity group-hover:opacity-100"
+                        className="opacity-0 text-[#F16B50] transition-all duration-200 group-hover:translate-x-0.5 group-hover:opacity-100"
                       />
                     </Link>
                   ))}
@@ -308,10 +327,11 @@ export default function Navbar() {
         {/* Desktop CTA */}
         <Link
           href="/contact"
-          className="group hidden shrink-0 items-center gap-3 rounded-full bg-[#F16B50] px-5 py-3 text-sm font-semibold text-white transition-all duration-300 hover:-translate-y-0.5 hover:bg-white hover:text-[#151515] xl:flex"
+          className="group hidden shrink-0 items-center gap-3 rounded-full border border-[#F16B50] bg-[#F16B50] py-2 pl-5 pr-2 text-[12px] font-semibold text-white transition-all duration-300 hover:-translate-y-0.5 hover:border-white hover:bg-white hover:text-black xl:flex"
         >
           Let's Talk
-          <span className="flex h-7 w-7 items-center justify-center rounded-full bg-white/20 transition-colors group-hover:bg-black/10">
+
+          <span className="flex h-8 w-8 items-center justify-center rounded-full bg-white/20 transition-all duration-300 group-hover:bg-black/10">
             <ArrowUpRight
               size={16}
               className="transition-transform duration-300 group-hover:rotate-45"
@@ -328,36 +348,47 @@ export default function Navbar() {
           }}
           aria-label={mobileOpen ? "Close menu" : "Open menu"}
           aria-expanded={mobileOpen}
-          className="relative z-20 flex h-11 w-11 items-center justify-center rounded-full border border-white/15 bg-white/[0.04] text-white transition-all duration-300 hover:border-[#F16B50] hover:bg-[#F16B50]/10 hover:text-[#F16B50] xl:hidden"
+          className="relative z-20 flex h-11 w-11 items-center justify-center rounded-full border border-white/15 bg-white/[0.04] text-white transition-all duration-300 hover:border-[#F16B50] hover:text-[#F16B50] xl:hidden"
         >
           {mobileOpen ? <X size={21} /> : <Menu size={21} />}
         </button>
 
         {/* Mobile Menu */}
         <div
-          className={`absolute left-0 right-0 top-full z-10 overflow-hidden border-b border-white/10 bg-[#111111]/[0.98] shadow-2xl backdrop-blur-2xl transition-all duration-300 xl:hidden ${
+          className={`absolute left-0 right-0 top-full z-10 overflow-hidden border-b border-white/10 bg-[#0c0c0c] shadow-2xl backdrop-blur-2xl transition-all duration-300 xl:hidden ${
             mobileOpen
               ? "visible max-h-[calc(100dvh-65px)] translate-y-0 opacity-100"
               : "invisible max-h-0 -translate-y-2 opacity-0"
           }`}
         >
-          <div className="max-h-[calc(100dvh-65px)] overflow-y-auto overscroll-contain px-5 pb-8 pt-4 sm:px-8">
+          <div className="max-h-[calc(100dvh-65px)] overflow-y-auto overscroll-contain px-5 pb-8 pt-5 sm:px-8">
+            <div className="mb-5 flex items-center justify-between">
+              <span className="text-[10px] font-semibold uppercase tracking-[0.25em] text-white/35">
+                Navigation
+              </span>
 
-            {/* Mobile Navigation */}
+             
+            </div>
+
             <div className="space-y-1">
-
-              {navigation.slice(0, 2).map((item) => (
+              {navigation.slice(0, 2).map((item, index) => (
                 <Link
                   key={item.href}
                   href={item.href}
                   onClick={closeMenus}
-                  className={`flex items-center justify-between rounded-xl px-4 py-4 text-sm font-medium transition-colors ${
+                  className={`flex items-center justify-between rounded-xl px-4 py-4 text-sm font-medium transition-all ${
                     isActive(item.href)
                       ? "bg-[#F16B50]/10 text-[#F16B50]"
-                      : "text-white/75 hover:bg-white/5 hover:text-white"
+                      : "text-white/70 hover:bg-white/[0.04] hover:text-white"
                   }`}
                 >
-                  {item.name}
+                  <span className="flex items-center gap-3">
+                    <span className="text-[10px] text-white/25">
+                      0{index + 1}
+                    </span>
+                    {item.name}
+                  </span>
+
                   {isActive(item.href) && (
                     <span className="h-1.5 w-1.5 rounded-full bg-[#F16B50]" />
                   )}
@@ -370,17 +401,21 @@ export default function Navbar() {
                   type="button"
                   onClick={() => setServicesOpen((prev) => !prev)}
                   aria-expanded={servicesOpen}
-                  className={`flex w-full items-center justify-between rounded-xl px-4 py-4 text-sm font-medium transition-colors ${
-                    isActive("/services")
-                      ? "bg-[#000000] text-[#F16B50]"
-                      : "text-white/75 hover:bg-white/5"
+                  className={`flex w-full items-center justify-between rounded-xl px-4 py-4 text-sm font-medium transition-all ${
+                    servicesActive
+                      ? "bg-[#F16B50] text-[#F16B50]"
+                      : "text-white/70 hover:bg-white/[0.04]"
                   }`}
                 >
-                  Services
+                  <span className="flex items-center gap-3">
+                    <span className="text-[10px] text-white/25">03</span>
+                    Services
+                  </span>
+
                   <ChevronDown
-                    size={18}
+                    size={17}
                     className={`transition-transform duration-300 ${
-                      servicesOpen ? "rotate-180" : ""
+                      servicesOpen ? "rotate-180 text-[#F16B50]" : ""
                     }`}
                   />
                 </button>
@@ -393,11 +428,11 @@ export default function Navbar() {
                   }`}
                 >
                   <div className="overflow-hidden">
-                    <div className="mb-2 ml-4 space-y-1 border-l border-[#F16B50]/30 pl-4">
+                    <div className="mb-2 ml-5 space-y-1 border-l border-[#F16B50]/30 pl-4">
                       <Link
                         href="/services"
                         onClick={closeMenus}
-                        className="block py-3 text-sm font-semibold text-[#F16B50]"
+                        className="block py-3 text-xs font-semibold text-[#F16B50]"
                       >
                         Explore All Services
                       </Link>
@@ -407,10 +442,10 @@ export default function Navbar() {
                           key={service.href}
                           href={service.href}
                           onClick={closeMenus}
-                          className={`block py-3 text-sm transition-colors hover:text-[#F16B50] ${
+                          className={`block py-3 text-xs transition-colors hover:text-[#F16B50] ${
                             isActive(service.href)
                               ? "text-[#F16B50]"
-                              : "text-white/55"
+                              : "text-white/50"
                           }`}
                         >
                           {service.name}
@@ -421,18 +456,24 @@ export default function Navbar() {
                 </div>
               </div>
 
-              {navigation.slice(2).map((item) => (
+              {navigation.slice(2).map((item, index) => (
                 <Link
                   key={item.href}
                   href={item.href}
                   onClick={closeMenus}
-                  className={`flex items-center justify-between rounded-xl px-4 py-4 text-sm font-medium transition-colors ${
+                  className={`flex items-center justify-between rounded-xl px-4 py-4 text-sm font-medium transition-all ${
                     isActive(item.href)
                       ? "bg-[#F16B50]/10 text-[#F16B50]"
-                      : "text-white/75 hover:bg-white/5 hover:text-white"
+                      : "text-white/70 hover:bg-white/[0.04] hover:text-white"
                   }`}
                 >
-                  {item.name}
+                  <span className="flex items-center gap-3">
+                    <span className="text-[10px] text-white/25">
+                      0{index + 4}
+                    </span>
+                    {item.name}
+                  </span>
+
                   {isActive(item.href) && (
                     <span className="h-1.5 w-1.5 rounded-full bg-[#F16B50]" />
                   )}
@@ -444,15 +485,19 @@ export default function Navbar() {
             <Link
               href="/contact"
               onClick={closeMenus}
-              className="group mt-6 flex items-center justify-between rounded-full bg-[#F16B50] px-6 py-4 text-sm font-semibold text-white transition-all duration-300 hover:bg-[#dc5b43]"
+              className="group mt-6 flex items-center justify-between rounded-full bg-[#F16B50] px-6 py-3.5 text-sm font-semibold text-white transition-all duration-300 hover:bg-white hover:text-black"
             >
               Let's Talk
-              <span className="flex h-8 w-8 items-center justify-center rounded-full bg-white/20">
-                <ArrowUpRight size={18} />
+
+              <span className="flex h-9 w-9 items-center justify-center rounded-full bg-white/20 transition-colors group-hover:bg-black/10">
+                <ArrowUpRight
+                  size={18}
+                  className="transition-transform group-hover:rotate-45"
+                />
               </span>
             </Link>
 
-            <p className="mt-7 text-center text-[10px] uppercase tracking-[0.25em] text-white/25">
+            <p className="mt-7 text-center text-[9px] uppercase tracking-[0.3em] text-white/25">
               Creativity meets technology
             </p>
           </div>

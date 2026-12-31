@@ -166,7 +166,7 @@ export default function ContactForm() {
 
               {/* Booking CTA */}
               <a
-                href="mailto:info@amayara.com?subject=Book%20a%2030-minute%20project%20call"
+                href="mailto:info@Amayra.com?subject=Book%20a%2030-minute%20project%20call"
                 className="group mt-8 inline-flex items-center gap-3 text-sm font-medium text-white/70 transition-colors hover:text-white"
               >
                 Rather talk it through?
@@ -192,7 +192,7 @@ export default function ContactForm() {
             >
               <img
                 src="https://images.unsplash.com/photo-1497366811353-6870744d04b2?q=80&w=1169&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D"
-                alt="Amayara Studios creative team"
+                alt="Amayra Studios creative team"
                 className="absolute inset-0 h-full w-full object-cover object-center opacity-80 transition-transform duration-700 group-hover:scale-105"
               />
 
@@ -200,7 +200,7 @@ export default function ContactForm() {
 
               <div className="absolute inset-x-0 bottom-0 p-6 md:p-8">
                 <span className="mb-3 block text-[10px] font-semibold tracking-[0.2em] text-[#F16B50]">
-                  AMAYARA STUDIOS
+                  Amayra STUDIOS
                 </span>
 
                 <h3 className="max-w-md text-2xl font-semibold leading-tight tracking-tight text-white md:text-3xl">

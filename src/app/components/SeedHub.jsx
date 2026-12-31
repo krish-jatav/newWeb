@@ -127,7 +127,7 @@ function ValueCard({ item, index }) {
 
 export default function ServicesSection() {
   return (
-    <section className="relative overflow-hidden  px-5 py-24 md:px-12 md:py-10">
+    <section className="relative overflow-hidden  px-5 py-10 md:px-12">
 
       {/* Background decoration */}
       {/* <motion.div
@@ -159,7 +159,7 @@ export default function ServicesSection() {
               <span className="h-2 w-2 rounded-full bg-[#F16B50]" />
 
               <span className="text-xs font-semibold tracking-[0.2em] text-[#77716D]">
-                WHY AMAYARA STUDIOS
+                WHY Amayra STUDIOS
               </span>
 
               <Sparkles size={16} className="text-[#F16B50]" />
