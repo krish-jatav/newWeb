@@ -86,7 +86,7 @@ export default function CompanyTimeline() {
   };
 
   return (
-    <section className="relative overflow-hidden bg-[#F8F7F2] px-10 py-10">
+    <section className="relative overflow-hidden bg-[#F8F7F2] px-5 py-10">
       <div className="relative z-10 mx-auto max-w-8xl">
 
         {/* Heading */}

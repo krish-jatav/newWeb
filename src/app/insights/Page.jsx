@@ -1,4 +1,3 @@
-
 "use client";
 
 import React, { useState } from "react";
@@ -9,7 +8,6 @@ import {
   Sparkles,
   Clock3,
   CalendarDays,
-  BookOpen,
   BrainCircuit,
   Palette,
   Code2,
@@ -244,265 +242,405 @@ export default function InsightsPage() {
 
 
       {/* FEATURED INSIGHT */}
-      <section className="bg-white px-5 py-10 ">
-        <div className="mx-auto max-w-8xl">
+{/* FEATURED INSIGHT */}
+<section className="relative overflow-hidden bg-white px-5 py-10">
 
-          {/* <div className="mb-12 flex flex-wrap items-center justify-between gap-5">
-            <div className="flex items-center gap-3">
-              <span className="h-2 w-2 rounded-full bg-[#F16B50]" />
-              <span className="text-xs font-semibold tracking-[0.2em] text-[#77716D]">
-                EDITOR'S PICK
-              </span>
-            </div>
+  <div className="mx-auto max-w-8xl">
 
-            <span className="rounded-full border border-[#202020]/10 px-4 py-2 text-xs font-medium text-[#77716D]">
-              Featured Article
-            </span>
-          </div> */}
+  
 
-          <motion.div
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true }}
-            variants={fadeUp}
-            transition={{ duration: 0.7 }}
-            className="grid overflow-hidden   lg:grid-cols-2"
-          >
-            <div className="relative min-h-[300px] rounded-2xl overflow-hidden lg:min-h-[480px]">
-              <img
-                src={featuredInsight.image}
-                alt={featuredInsight.title}
-                className="absolute inset-0 h-full w-full object-cover transition duration-700 hover:scale-105"
-              />
-              <div className="absolute left-6 top-6 rounded-full bg-white px-4 py-2 text-xs font-semibold text-[#202020]">
-                Featured Insight
-              </div>
-            </div>
+    {/* Featured Card */}
+    <motion.div
+      initial={{ opacity: 0, y: 35 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true }}
+      transition={{
+        duration: 0.8,
+        ease: [0.22, 1, 0.36, 1],
+      }}
+      className="group grid overflow-hidden rounded-[1rem]  lg:grid-cols-2"
+    >
 
-            <div className="flex flex-col justify-center p-7 sm:p-10 md:p-14">
-              <span className="mb-5 w-fit rounded-full bg-[#FCE8E2] px-4 py-2 text-xs font-semibold text-[#E76B50]">
-                {featuredInsight.category}
-              </span>
+      {/* Image */}
+      <div className="relative min-h-[320px] rounded-2xl overflow-hidden sm:min-h-[420px] lg:min-h-[540px]">
 
-              <h2 className="text-3xl font-semibold leading-tight tracking-[-0.035em] sm:text-4xl">
-                {featuredInsight.title}
-              </h2>
+        <img
+          src={featuredInsight.image}
+          alt={featuredInsight.title}
+          className="absolute  inset-0 h-full w-full object-cover transition-transform duration-1000 group-hover:scale-105"
+        />
 
-              <p className="mt-6 text-sm leading-8 text-[#77716D] md:text-base">
-                {featuredInsight.description}
-              </p>
+        <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-black/10" />
 
-              <div className="mt-7 flex flex-wrap items-center gap-5 text-xs text-[#77716D]">
-                <span className="flex items-center gap-2">
-                  <CalendarDays size={15} />
-                  {featuredInsight.date}
-                </span>
-                <span className="flex items-center gap-2">
-                  <Clock3 size={15} />
-                  {featuredInsight.readTime}
-                </span>
-              </div>
-
-              <Link
-                href="/contact"
-                className="group mt-9 inline-flex w-fit items-center gap-3 text-sm font-semibold transition hover:text-[#F16B50]"
-              >
-                Explore This Topic
-                <ArrowUpRight
-                  size={18}
-                  className="transition-transform group-hover:translate-x-1 group-hover:-translate-y-1"
-                />
-              </Link>
-            </div>
-          </motion.div>
+        {/* Image Label */}
+        <div className="absolute left-6 top-6 flex items-center gap-2 rounded-full border border-white/20 bg-black/25 px-4 py-2.5 backdrop-blur-lg">
+          <Sparkles size={13} className="text-white" />
+          <span className="text-[9px] font-semibold uppercase tracking-[0.18em] text-white">
+            Featured Insight
+          </span>
         </div>
-      </section>
+
+        {/* Image Bottom */}
+        <div className="absolute bottom-7 left-7 right-7 flex items-end justify-between">
+          <div>
+            <p className="text-[9px] font-medium uppercase tracking-[0.25em] text-white/60">
+              AMAYARA STUDIOS
+            </p>
+            <p className="mt-2 text-sm font-medium text-white">
+              Ideas. Perspective. Progress.
+            </p>
+          </div>
+
+          <div className="flex h-12 w-12 items-center justify-center rounded-full border border-white/30 bg-white/10 text-white backdrop-blur-md transition duration-300 group-hover:-translate-y-1 group-hover:bg-white group-hover:text-black">
+            <ArrowUpRight size={21} />
+          </div>
+        </div>
+      </div>
+
+      {/* Content */}
+      <div className="relative flex flex-col justify-center px-7 py-10 sm:px-10 sm:py-14 lg:px-14 lg:py-16">
+
+        <div className="mb-8 flex flex-wrap items-center gap-3">
+          <span className="rounded-full border border-black/10 bg-white px-4 py-2 text-[9px] font-semibold uppercase tracking-[0.16em] text-[#333]">
+            {featuredInsight.category}
+          </span>
+
+          <span className="text-[10px] font-medium uppercase tracking-wider text-[#999]">
+            Featured Article
+          </span>
+        </div>
+
+        <h2 className="max-w-xl text-3xl font-semibold leading-[1.13] tracking-[-0.045em] text-[#171717] sm:text-4xl lg:text-[46px]">
+          {featuredInsight.title}
+        </h2>
+
+        <p className="mt-6 max-w-lg text-sm leading-8 text-[#777] sm:text-base">
+          {featuredInsight.description}
+        </p>
+
+        {/* Metadata */}
+        <div className="mt-9 flex flex-wrap items-center gap-x-7 gap-y-4 border-t border-black/10 pt-7">
+
+          <div className="flex items-center gap-3">
+            <CalendarDays size={16} className="text-[#888]" />
+            <div>
+              <p className="text-[9px] font-semibold uppercase tracking-wider text-[#aaa]">
+                Published
+              </p>
+              <p className="mt-1 text-xs font-medium text-[#444]">
+                {featuredInsight.date}
+              </p>
+            </div>
+          </div>
+
+          <div className="flex items-center gap-3">
+            <Clock3 size={16} className="text-[#888]" />
+            <div>
+              <p className="text-[9px] font-semibold uppercase tracking-wider text-[#aaa]">
+                Reading Time
+              </p>
+              <p className="mt-1 text-xs font-medium text-[#444]">
+                {featuredInsight.readTime}
+              </p>
+            </div>
+          </div>
+
+        </div>
+
+        {/* CTA */}
+        <Link
+          href="/contact"
+          className="group/link mt-10 inline-flex w-fit items-center gap-4 border-b border-black pb-3 text-[10px] font-semibold uppercase tracking-[0.18em] text-[#171717] transition-colors hover:border-[#777] hover:text-[#777]"
+        >
+          Explore This Topic
+
+          <ArrowUpRight
+            size={17}
+            className="transition-transform duration-300 group-hover/link:translate-x-1 group-hover/link:-translate-y-1"
+          />
+        </Link>
+
+        {/* Decorative Number */}
+        <span className="pointer-events-none absolute bottom-5 right-8 text-7xl font-semibold tracking-[-0.08em] text-black/[0.035] sm:text-8xl">
+          01
+        </span>
+
+      </div>
+    </motion.div>
+  </div>
+</section>
 
       {/* LATEST INSIGHTS */}
-      <section
-        id="latest-insights"
-        className="bg-[#F8F7F2] px-5 py-20 sm:px-8 md:py-28"
-      >
-        <div className="mx-auto max-w-7xl">
+  <section
+  id="latest-insights"
+  className="relative overflow-hidden bg-[#F8F7F2] px-5 py-10"
+>
+  <div className="mx-auto max-w-7xl">
 
-          <motion.div
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true }}
-            variants={fadeUp}
-            transition={{ duration: 0.7 }}
-            className="mx-auto mb-14 max-w-3xl text-center"
+    {/* SECTION HEADER */}
+    <motion.div
+      initial="hidden"
+      whileInView="visible"
+      viewport={{ once: true, amount: 0.2 }}
+      variants={fadeUp}
+      transition={{ duration: 0.7 }}
+      className="mx-auto mb-14 max-w-3xl text-center"
+    >
+      <div className="mb-5 flex items-center justify-center gap-3">
+        <span className="h-1.5 w-1.5 rounded-full bg-black" />
+        <span className="text-[10px] font-semibold uppercase tracking-[0.25em] text-[#77716D] sm:text-xs">
+          Explore & Discover
+        </span>
+        <Sparkles size={15} className="text-black" />
+      </div>
+
+      <Heading
+        headingText="Ideas worth exploring."
+        secondLine=""
+        tag="h2"
+        align="center"
+      />
+
+      <p className="mx-auto mt-5 max-w-2xl text-sm leading-7 text-[#77716D] sm:text-base sm:leading-8">
+        Discover fresh perspectives, thoughtful insights, and ideas
+        shaping the future of design, technology, and business.
+      </p>
+
+    
+    </motion.div>
+
+    {/* CATEGORY FILTER */}
+    <motion.div
+      initial={{ opacity: 0, y: 15 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true }}
+      transition={{ duration: 0.6 }}
+      className="mb-12"
+    >
+      <div className="flex flex-wrap items-center justify-center gap-2.5 border-b border-black/10 pb-6">
+        {categories.map((category) => (
+          <button
+            key={category}
+            onClick={() => setActiveCategory(category)}
+            className={`rounded-full border px-5 py-2.5 text-xs font-medium transition-all duration-300 ${
+              activeCategory === category
+                ? "border-black bg-black text-white"
+                : "border-black/10 bg-white text-[#77716D] hover:border-black hover:bg-black hover:text-white"
+            }`}
           >
-            <div className="mb-5 flex items-center justify-center gap-3">
-              <span className="h-2 w-2 rounded-full bg-[#F16B50]" />
-              <span className="text-xs font-semibold tracking-[0.2em] text-[#77716D]">
-                EXPLORE & DISCOVER
-              </span>
-              <Sparkles size={16} className="text-[#F16B50]" />
-            </div>
+            {category}
+          </button>
+        ))}
+      </div>
+    </motion.div>
 
-            <Heading
-              headingText="Ideas worth exploring."
-              tag="h2"
-              align="center"
-            />
-
-            <p className="mx-auto mt-6 max-w-2xl text-sm leading-8 text-[#77716D] md:text-base">
-              Discover articles, perspectives, and fresh thinking
-              across the digital world.
-            </p>
-          </motion.div>
-
-          {/* CATEGORY FILTER */}
-          <div className="mb-12 flex flex-wrap justify-center gap-3">
-            {categories.map((category) => (
-              <button
-                key={category}
-                onClick={() => setActiveCategory(category)}
-                className={`rounded-full px-5 py-3 text-xs font-semibold transition-all duration-300 ${
-                  activeCategory === category
-                    ? "bg-[#F16B50] text-white shadow-lg shadow-[#F16B50]/20"
-                    : "border border-[#202020]/10 bg-white text-[#77716D] hover:border-[#F16B50] hover:text-[#F16B50]"
-                }`}
-              >
-                {category}
-              </button>
-            ))}
-          </div>
-
-          {/* INSIGHT CARDS */}
-          <motion.div
+    {/* INSIGHT CARDS */}
+    <motion.div
+      layout
+      className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3"
+    >
+      {filteredInsights
+        .filter((insight) => !insight.featured)
+        .map((insight, index) => (
+          <motion.article
             layout
-            className="grid gap-7 sm:grid-cols-2 lg:grid-cols-3"
+            key={insight.id}
+            initial={{ opacity: 0, y: 25 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{
+              duration: 0.45,
+              delay: index * 0.07,
+            }}
+            className="group flex h-full flex-col overflow-hidden rounded-2xl border border-black/[0.07] bg-white transition-all duration-500 hover:-translate-y-2 hover:border-black/20 hover:shadow-[0_24px_60px_rgba(0,0,0,0.08)]"
           >
-            {filteredInsights
-              .filter((insight) => !insight.featured)
-              .map((insight, index) => (
-                <motion.article
-                  layout
-                  key={insight.id}
-                  initial={{ opacity: 0, y: 25 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.4, delay: index * 0.06 }}
-                  className="group overflow-hidden rounded-[1.6rem] border border-[#202020]/[0.06] bg-white transition-all duration-300 hover:-translate-y-2 hover:shadow-[0_20px_50px_rgba(32,32,32,0.08)]"
-                >
-                  <div className="relative h-[230px] overflow-hidden">
-                    <img
-                      src={insight.image}
-                      alt={insight.title}
-                      className="h-full w-full object-cover transition duration-700 group-hover:scale-105"
-                    />
+            {/* IMAGE */}
+            <div className="relative h-[230px] overflow-hidden sm:h-[250px]">
+              <img
+                src={insight.image}
+                alt={insight.title}
+                loading="lazy"
+                className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+              />
 
-                    <span className={`absolute left-5 top-5 rounded-full px-4 py-2 text-[10px] font-semibold ${insight.color}`}>
-                      {insight.category}
-                    </span>
-                  </div>
+              <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent" />
 
-                  <div className="p-7">
-                    <div className="mb-5 flex flex-wrap items-center gap-4 text-[11px] text-[#99938E]">
-                      <span className="flex items-center gap-2">
-                        <CalendarDays size={14} />
-                        {insight.date}
-                      </span>
-                      <span className="flex items-center gap-2">
-                        <Clock3 size={14} />
-                        {insight.readTime}
-                      </span>
-                    </div>
+              <div className="absolute left-5 top-5">
+                <span className="inline-flex items-center rounded-full border border-white/30 bg-black/40 px-4 py-2 text-[10px] font-semibold uppercase tracking-wider text-white backdrop-blur-md">
+                  {insight.category}
+                </span>
+              </div>
 
-                    <h3 className="text-xl font-semibold leading-snug tracking-tight transition group-hover:text-[#F16B50]">
-                      {insight.title}
-                    </h3>
-
-                    <p className="mt-4 text-sm leading-7 text-[#77716D]">
-                      {insight.description}
-                    </p>
-
-                    <div className="mt-7 border-t border-[#202020]/10 pt-5">
-                      <Link
-                        href="/contact"
-                        className="inline-flex items-center gap-2 text-sm font-semibold transition hover:text-[#F16B50]"
-                      >
-                        Read More
-                        <ArrowUpRight size={17} />
-                      </Link>
-                    </div>
-                  </div>
-                </motion.article>
-              ))}
-          </motion.div>
-
-          {filteredInsights.filter((insight) => !insight.featured).length === 0 && (
-            <p className="py-12 text-center text-sm text-[#77716D]">
-              No additional articles in this category yet.
-            </p>
-          )}
-        </div>
-      </section>
-
-      {/* TOPICS SECTION */}
-      <section className="bg-white px-5 py-20 sm:px-8 md:py-28">
-        <div className="mx-auto max-w-7xl">
-
-          <div className="mx-auto mb-14 max-w-3xl text-center">
-            <div className="mb-5 flex items-center justify-center gap-3">
-              <span className="h-2 w-2 rounded-full bg-[#F16B50]" />
-              <span className="text-xs font-semibold tracking-[0.2em] text-[#77716D]">
-                KNOWLEDGE AREAS
-              </span>
-              <Sparkles size={16} className="text-[#F16B50]" />
+              <div className="absolute bottom-5 right-5 flex h-10 w-10 items-center justify-center rounded-full border border-white/40 bg-white/10 text-white backdrop-blur-md transition-all duration-300 group-hover:bg-white group-hover:text-black">
+                <ArrowUpRight size={19} />
+              </div>
             </div>
 
-            <Heading
-              headingText="Explore what inspires us."
-              tag="h2"
-              align="center"
-            />
+            {/* CONTENT */}
+            <div className="flex flex-1 flex-col p-6 sm:p-7">
 
-            <p className="mx-auto mt-6 max-w-2xl text-sm leading-8 text-[#77716D] md:text-base">
-              From emerging technologies to creative ideas,
-              explore the subjects that shape our thinking.
-            </p>
-          </div>
+              {/* META */}
+              <div className="mb-5 flex flex-wrap items-center gap-x-5 gap-y-2 text-[10px] font-medium uppercase tracking-wider text-[#99938E]">
+                <span className="flex items-center gap-2">
+                  <CalendarDays size={13} />
+                  {insight.date}
+                </span>
 
-          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-            {topics.map((topic, index) => {
-              const Icon = topic.icon;
+                <span className="flex items-center gap-2">
+                  <Clock3 size={13} />
+                  {insight.readTime}
+                </span>
+              </div>
 
-              return (
-                <motion.div
-                  key={topic.title}
-                  initial={{ opacity: 0, y: 25 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ duration: 0.5, delay: index * 0.1 }}
-                  className="group rounded-2xl border border-[#202020]/10 bg-[#F8F7F2] p-7 transition duration-300 hover:-translate-y-2 hover:border-[#F16B50]/40 hover:shadow-xl"
+              {/* TITLE */}
+              <h3 className="text-xl font-semibold leading-snug tracking-[-0.035em] text-[#202020] transition-colors duration-300 group-hover:text-[#77716D] sm:text-[22px]">
+                {insight.title}
+              </h3>
+
+              {/* DESCRIPTION */}
+              <p className="mt-4 line-clamp-3 text-sm leading-7 text-[#77716D]">
+                {insight.description}
+              </p>
+
+              {/* FOOTER */}
+              <div className="mt-auto pt-7">
+                <div className="mb-5 h-px w-full bg-black/10" />
+
+                <Link
+                  href="/contact"
+                  className="group/link inline-flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.12em] text-black"
                 >
-                  <div className={`mb-7 inline-flex rounded-2xl p-4 ${topic.color}`}>
-                    <Icon size={26} />
-                  </div>
+                  <span>Read Article</span>
 
-                  <h3 className="text-lg font-semibold">
-                    {topic.title}
-                  </h3>
-
-                  <p className="mt-3 text-sm leading-7 text-[#77716D]">
-                    {topic.description}
-                  </p>
-
-                  <div className="mt-6 flex items-center gap-2 text-sm font-semibold text-[#F16B50]">
-                    Discover More
+                  <span className="flex h-8 w-8 items-center justify-center rounded-full border border-black/15 transition-all duration-300 group-hover/link:bg-black group-hover/link:text-white">
                     <ArrowUpRight
-                      size={17}
-                      className="transition-transform group-hover:translate-x-1 group-hover:-translate-y-1"
+                      size={15}
+                      className="transition-transform duration-300 group-hover/link:translate-x-0.5 group-hover/link:-translate-y-0.5"
                     />
-                  </div>
-                </motion.div>
-              );
-            })}
-          </div>
-        </div>
-      </section>
+                  </span>
+                </Link>
+              </div>
+            </div>
+          </motion.article>
+        ))}
+    </motion.div>
+
+    {/* EMPTY STATE */}
+    {filteredInsights.filter((insight) => !insight.featured).length === 0 && (
+      <motion.div
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        className="rounded-2xl border border-dashed border-black/20 bg-white px-6 py-16 text-center"
+      >
+        <Sparkles size={24} className="mx-auto mb-4 text-black" />
+
+        <h3 className="text-lg font-semibold text-black">
+          More insights coming soon.
+        </h3>
+
+        <p className="mt-2 text-sm text-[#77716D]">
+          We are working on fresh ideas for this category.
+        </p>
+      </motion.div>
+    )}
+
+
+
+  </div>
+</section>
+
+     {/* <section className="relative overflow-hidden bg-[#F8F7F2] px-5 py-10">
+  <div className="relative z-10 mx-auto max-w-7xl">
+
+    <motion.div
+      initial={{ opacity: 0, y: 25 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true }}
+      transition={{ duration: 0.7 }}
+      className="mx-auto mb-16 max-w-3xl text-center"
+    >
+      <div className="mb-6 flex items-center justify-center gap-3">
+        <span className="h-px w-9 bg-black/40" />
+        <span className="text-[10px] font-semibold uppercase tracking-[0.3em] text-[#77716D]">
+          Knowledge Areas
+        </span>
+        <span className="h-px w-9 bg-black/40" />
+      </div>
+
+      <Heading
+        headingText="Explore what inspires us."
+        secondLine=""
+        tag="h2"
+        align="center"
+        color="dark"
+      />
+
+      <p className="mx-auto mt-6 max-w-2xl text-sm leading-8 text-[#77716D] sm:text-base">
+        From emerging technologies to creative thinking, explore
+        the ideas, disciplines, and innovations shaping our
+        perspective on the digital world.
+      </p>
+
+    </motion.div>
+
+    <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+      {topics.map((topic, index) => {
+        const Icon = topic.icon;
+
+        return (
+          <motion.div
+            key={topic.title}
+            initial={{ opacity: 0, y: 30 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.2 }}
+            transition={{
+              duration: 0.6,
+              delay: index * 0.1,
+              ease: [0.22, 1, 0.36, 1],
+            }}
+            className="group relative flex min-h-[310px] flex-col overflow-hidden rounded-2xl border border-black/[0.07] bg-white p-7 transition-all duration-500 hover:-translate-y-2 hover:border-black/20 hover:shadow-[0_25px_60px_rgba(0,0,0,0.08)] sm:p-8"
+          >
+            <div className="mb-9 flex items-center justify-between">
+              <span className="text-[10px] font-semibold tracking-[0.2em] text-[#99938E]">
+                AREA / {String(index + 1).padStart(2, "0")}
+              </span>
+
+              <ArrowUpRight
+                size={18}
+                className="text-[#99938E] transition-all duration-300 group-hover:-translate-y-1 group-hover:translate-x-1 group-hover:text-black"
+              />
+            </div>
+
+            <div className="mb-7 flex h-14 w-14 items-center justify-center rounded-xl border border-black/10 bg-[#F8F7F2] text-black transition-all duration-500 group-hover:border-black group-hover:bg-black group-hover:text-white">
+              <Icon size={25} strokeWidth={1.6} />
+            </div>
+
+            <h3 className="text-lg font-semibold tracking-tight text-[#202020] transition-colors duration-300 group-hover:text-black">
+              {topic.title}
+            </h3>
+
+            <p className="mt-3 flex-1 text-sm leading-7 text-[#77716D]">
+              {topic.description}
+            </p>
+
+            <div className="mt-7 flex items-center justify-between border-t border-black/10 pt-5">
+              <span className="text-[10px] font-semibold uppercase tracking-[0.16em] text-black">
+                Discover More
+              </span>
+
+              <span className="flex h-8 w-8 items-center justify-center rounded-full border border-black/15 transition-all duration-300 group-hover:border-black group-hover:bg-black group-hover:text-white">
+                <ArrowUpRight size={15} />
+              </span>
+            </div>
+
+            <div className="absolute bottom-0 left-0 h-[2px] w-0 bg-black transition-all duration-500 group-hover:w-full" />
+          </motion.div>
+        );
+      })}
+    </div>
+
+ 
+  </div>
+</section> */}
 
    
     </main>

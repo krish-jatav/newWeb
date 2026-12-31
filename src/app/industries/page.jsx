@@ -155,7 +155,7 @@ export default function IndustyPage() {
       duration: 1,
       ease: [0.22, 1, 0.36, 1],
     }}
-    className="relative z-10 mx-auto flex w-full max-w-5xl flex-col items-center justify-center px-5 py-24 text-center sm:px-8"
+    className="relative z-10 mx-auto flex w-full max-w-5xl flex-col items-center justify-center px-5 py-10 text-center"
   >
 
     {/* Eyebrow */}

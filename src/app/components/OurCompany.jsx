@@ -25,7 +25,7 @@ const fadeUp = {
 
 export default function OurCompany() {
   return (
-    <section className="relative isolate overflow-hidden bg-[#F8F7F2] px-10 py-10  ">
+    <section className="relative isolate overflow-hidden bg-[#F8F7F2] px-5 py-10  ">
       {/* Background Details */}
       <div className="pointer-events-none absolute -right-32 top-0 -z-10 h-80 w-80 rounded-full bg-[#F16B50]/[0.07] blur-[100px]" />
       <div className="pointer-events-none absolute -bottom-32 left-0 -z-10 h-80 w-80 rounded-full bg-[#8873C9]/[0.05] blur-[100px]" />

@@ -88,7 +88,7 @@ export default function IndustriesSection() {
   const ActiveIcon = activeIndustry.icon;
 
   return (
-    <section className="overflow-hidden bg-[#F8F7F2] px-5 py-10 md:px-10 lg:px-14 ">
+    <section className="overflow-hidden bg-[#F8F7F2] px-5 py-10 ">
       <div className="mx-auto grid  grid-cols-1 gap-12 lg:grid-cols-[0.95fr_1.05fr] lg:gap-16">
 
         {/* LEFT SIDE */}

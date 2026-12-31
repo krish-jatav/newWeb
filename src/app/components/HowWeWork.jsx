@@ -77,7 +77,7 @@ export default function HowWeWork() {
   const [activeIndex, setActiveIndex] = useState(0);
 
   return (
-    <section className="overflow-hidden bg-white px-4 py-10 sm:px-6  lg:px-10 xl:px-16">
+    <section className="overflow-hidden bg-white px-5 py-10">
       <div className="mx-auto max-w-[1600px]">
 
         {/* Header */}

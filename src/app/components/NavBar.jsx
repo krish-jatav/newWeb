@@ -239,11 +239,11 @@ export default function Navbar() {
 
             {/* Dropdown */}
             <div
-              className={`absolute left-1/2 top-full w-[350px] -translate-x-1/2 pt-4 transition-all duration-300 ${
-                servicesOpen
-                  ? "visible translate-y-0 opacity-100"
-                  : "invisible -translate-y-2 opacity-0"
-              }`}
+              className={`absolute left-1/2 top-full w-[350px] -translate-x-1/2 transition-all duration-300 ${
+    servicesOpen
+      ? "visible translate-y-0 opacity-100"
+      : "invisible -translate-y-2 opacity-0 pointer-events-none"
+  }`}
             >
               <div className="overflow-hidden rounded-2xl border border-white/10 bg-[#111111] p-3 shadow-2xl shadow-black/50">
                 <Link
@@ -403,8 +403,8 @@ export default function Navbar() {
                   aria-expanded={servicesOpen}
                   className={`flex w-full items-center justify-between rounded-xl px-4 py-4 text-sm font-medium transition-all ${
                     servicesActive
-                      ? "bg-[#F16B50] text-[#F16B50]"
-                      : "text-white/70 hover:bg-white/[0.04]"
+  ? "bg-[#F16B50]/10 text-[#F16B50]"
+  : "text-white/70 hover:bg-white/[0.04] hover:text-white"
                   }`}
                 >
                   <span className="flex items-center gap-3">

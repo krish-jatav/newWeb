@@ -95,12 +95,12 @@ export default function WeAreTheBestSection() {
   return (
     <section
       ref={sectionRef}
-      className="relative overflow-hidden px-5 py-10 md:px-10 lg:px-16"
+      className="relative overflow-hidden px-5 py-10 "
     >
       <div className="mx-auto max-w-8xl">
 
         {/* INTRODUCTION */}
-        <div className="grid items-center gap-12 lg:grid-cols-[1fr_0.95fr] lg:gap-0">
+        <div className=" flex justify-around flex-col gap-10 lg:flex-row">
 
           {/* LEFT CONTENT */}
           <motion.div

@@ -142,7 +142,7 @@ function ContentPanel({
 
 const OurMission = () => {
   return (
-    <section className="relative isolate overflow-hidden  px-10 py-10">
+    <section className="relative isolate overflow-hidden  px-5 py-10">
       {/* Subtle background detail */}
       <div className="pointer-events-none absolute -right-40 top-20 -z-10 h-96 w-96 rounded-full bg-[#F16B50]/[0.06] blur-[110px]" />
       <div className="pointer-events-none absolute -bottom-40 -left-32 -z-10 h-96 w-96 rounded-full bg-black/[0.035] blur-[110px]" />

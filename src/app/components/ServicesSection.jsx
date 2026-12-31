@@ -156,7 +156,7 @@ export default function ServicesSection() {
   };
 
   return (
-    <section className="relative isolate overflow-hidden bg-black px-5 py-20 md:px-10 md:py-10 lg:px-16">
+    <section className="relative isolate overflow-hidden bg-black px-5 py-10">
 
       {/* Subtle Background Texture */}
       <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_50%_0%,rgba(255,255,255,0.07),transparent_45%)]" />

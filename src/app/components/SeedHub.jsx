@@ -127,7 +127,7 @@ function ValueCard({ item, index }) {
 
 export default function ServicesSection() {
   return (
-    <section className="relative overflow-hidden  px-5 py-10 md:px-12">
+    <section className="relative overflow-hidden  px-5 py-10">
 
       {/* Background decoration */}
       {/* <motion.div
