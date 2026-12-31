@@ -57,7 +57,7 @@ export default function HomePage() {
     <SeedHubSection></SeedHubSection>
      {/* <Aboutt></Aboutt> */}
      <IndustriesSection></IndustriesSection>
-     <HowWeWork></HowWeWork>
+     {/* <HowWeWork></HowWeWork> */}
      
     {/* <OurTeamSection></OurTeamSection> */}
     {/* <Testimonials></Testimonials> */}
