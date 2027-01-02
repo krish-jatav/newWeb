@@ -63,7 +63,7 @@ function ValueCard({ item, index }) {
       viewport={{ once: true, amount: 0.2 }}
       transition={{ delay: index * 0.15 }}
       whileHover={{ y: -8 }}
-      className="group relative flex min-h-[80px] flex-col overflow-hidden rounded-[28px] border-2 border-black/[0.05] bg-[#ffffff] p-5  transition-shadow duration-500 hover:shadow-xl "
+      className="group relative flex min-h-[80px] flex-col overflow-hidden rounded-[28px] border-2 border-black/[0.05] bg-[#ffffff] p-5  transition-shadow duration-500 hover:shadow-sm "
     >
       {/* Decorative background */}
       <div
@@ -105,29 +105,14 @@ function ValueCard({ item, index }) {
         </p>
       </div>
 
-      {/* Bottom accent */}
-      <div className="relative z-10 mt-3 flex items-center justify-between border-t border-black/[0.08] pt-5">
-        <span className="text-xs font-semibold text-[#202020]">
-          Our Approach
-        </span>
-
-        <div
-          className="flex h-10 w-10 items-center justify-center rounded-full transition-all duration-300 group-hover:rotate-45 group-hover:bg-[#202020] group-hover:text-white"
-          style={{
-            backgroundColor: item.bg,
-            color: item.color,
-          }}
-        >
-          <ArrowUpRight size={19} />
-        </div>
-      </div>
+   
     </motion.div>
   );
 }
 
 export default function ServicesSection() {
   return (
-    <section className="relative overflow-hidden  px-5 py-10">
+    <section className="relative overflow-hidden  px-5 md:px-10 py-10">
 
       {/* Background decoration */}
       {/* <motion.div
@@ -165,7 +150,7 @@ export default function ServicesSection() {
               <Sparkles size={16} className="text-[#F16B50]" />
             </div>
 
-            <h2 className="text-4xl  font-semibold leading-[1.12] tracking-[-0.04em] text-[#202020] sm:text-5xl md:text-6xl lg:text-[50px]">
+            <h2 className="text-3xl  font-semibold leading-[1.12] tracking-[-0.04em] text-[#202020] sm:text-5xl md:text-6xl ">
               More than technology.
               <span className="block text-[#8A8A8A]">
                 A creative mindset.

@@ -88,7 +88,7 @@ export default function IndustriesSection() {
   const ActiveIcon = activeIndustry.icon;
 
   return (
-    <section className="overflow-hidden bg-[#F8F7F2] px-5 py-10 ">
+    <section className="overflow-hidden bg-[#F8F7F2] px-5 md:px-10 py-10 ">
       <div className="mx-auto grid  grid-cols-1 gap-12 lg:grid-cols-[0.95fr_1.05fr] lg:gap-16">
 
         {/* LEFT SIDE */}
@@ -104,7 +104,7 @@ export default function IndustriesSection() {
               OUR EXPERTISE
             </span>
 
-            <h2 className="text-4xl font-semibold leading-[1.05] tracking-[-0.055em] text-[#171717]  lg:text-5xl">
+            <h2 className="text-4xl font-semibold leading-[1.05] tracking-[-0.055em] text-[#171717]  md:text-6xl">
               Industries
               <span className=" px-3 text-[#8A8A8A]">
                 we work in.

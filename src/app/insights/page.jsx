@@ -279,9 +279,7 @@ export default function InsightsPage() {
             {featuredInsight.category}
           </span>
 
-          <span className="text-[10px] font-medium uppercase tracking-wider text-[#999]">
-            Featured Article
-          </span>
+         
         </div>
 
         <h2 className="max-w-xl text-3xl font-semibold leading-[1.13] tracking-[-0.045em] text-[#171717] sm:text-4xl lg:text-[46px]">

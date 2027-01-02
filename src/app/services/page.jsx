@@ -9,14 +9,14 @@ import {
   Code2,
   Smartphone,
   Layers3,
-  GraduationCap,
+   Palette,
 } from "lucide-react";
 
 import Link from "next/link";
 import Button from "../components/Button";
-import Heading from "../components/Heading";
 
-const servicesData = [
+
+const servicesList = [
   {
     id: "01",
     slug: "ai-intelligent-solutions",
@@ -59,7 +59,7 @@ const servicesData = [
     title: "Web & Mobile App Development",
     subtitle: "Digital experiences that make an impact.",
     description:
-      "We build modern, responsive, and user-focused websites and mobile applications that connect businesses with their audiences. Our approach combines thoughtful design, clean development, and seamless functionality to deliver engaging digital experiences.",
+      "We build modern, responsive websites and mobile applications that connect businesses with their audiences through thoughtful design, clean development, and seamless functionality.",
     image:
       "https://images.unsplash.com/photo-1460925895917-afdab827c52f?q=80&w=1200&auto=format&fit=crop",
     icon: Smartphone,
@@ -67,62 +67,55 @@ const servicesData = [
       "Custom website development",
       "Responsive web applications",
       "Android and iOS applications",
-      "UI/UX design and development",
-      "Performance and user experience optimization",
+      "Frontend and backend development",
+      "Performance optimization",
     ],
   },
   {
     id: "04",
-    slug: "ar-vr-mr",
-    title: "AR / VR / MR Solutions",
-    subtitle: "Bringing imagination into reality.",
+    slug: "immersive-digital-learning",
+    title: "Immersive Technology & Digital Learning",
+    subtitle: "Learning and experiences beyond boundaries.",
     description:
-      "We create immersive experiences that bring digital and physical environments together. Using augmented, virtual, and mixed reality technologies, we help businesses communicate ideas, showcase products, and engage audiences in new ways.",
+      "We combine immersive technologies and digital education to create interactive experiences that transform how people learn, train, explore, and interact with digital environments. From AR, VR and MR applications to modern e-learning platforms, we bring innovative learning experiences to life.",
     image:
       "https://images.unsplash.com/photo-1593508512255-86ab42a8e620?q=80&w=1200&auto=format&fit=crop",
     icon: Layers3,
     points: [
-      "Augmented reality experiences",
-      "Virtual reality applications",
-      "Mixed reality solutions",
+      "Augmented Reality experiences",
+      "Virtual and Mixed Reality solutions",
       "Interactive 3D environments",
-      "Immersive product demonstrations",
+      "Learning Management Systems",
+      "E-learning platforms and digital courses",
+      "Virtual training simulations",
+      "Gamified learning experiences",
+      "Interactive educational applications",
     ],
   },
   {
     id: "05",
-    slug: "digital-learning",
-    title: "Digital Learning Solutions",
-    subtitle: "Transforming the way people learn.",
+    slug: "ui-ux-design",
+    title: "UI/UX Design",
+    subtitle: "Thoughtful design. Meaningful experiences.",
     description:
-      "We develop engaging digital learning experiences that make education and training more accessible, interactive, and effective. Our solutions help educational institutions and organizations deliver meaningful learning experiences through technology.",
+      "We design intuitive, engaging, and visually refined digital experiences that put users first. By combining research, creativity, and usability, we transform complex ideas into seamless interfaces that connect people with technology.",
     image:
-      "https://images.unsplash.com/photo-1509062522246-3755977927d7?q=80&w=1200&auto=format&fit=crop",
-    icon: GraduationCap,
+      "https://images.unsplash.com/photo-1586717791821-3f44a563fa4c?q=80&w=1200&auto=format&fit=crop",
+    icon: Palette,
     points: [
-      "E-learning platform development",
-      "Interactive digital learning experiences",
-      "Learning management systems",
-      "Educational web applications",
-      "Digital training and assessment solutions",
+      "User research and experience strategy",
+      "Website and application UI design",
+      "Wireframing and interactive prototyping",
+      "User journey and information architecture",
+      "Design systems and component libraries",
+      "Responsive interface design",
+      "Usability testing",
+      "Visual and interaction design",
     ],
   },
 ];
 
-const fadeUp = {
-  hidden: {
-    opacity: 0,
-    y: 30,
-  },
-  visible: {
-    opacity: 1,
-    y: 0,
-    transition: {
-      duration: 0.7,
-      ease: [0.22, 1, 0.36, 1],
-    },
-  },
-};
+
 
 export default function ServicesPage() {
   return (
@@ -150,7 +143,7 @@ export default function ServicesPage() {
   <div className="absolute inset-0 bg-gradient-to-b from-black/40 via-transparent to-black/80" />
 
   {/* Decorative Glow */}
-  <div className="absolute left-1/2 top-1/2 h-[350px] w-[350px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#F16B50]/10 blur-[120px]" />
+  <div className="absolute left-1/2 top-1/2 h-[350px] w-[350px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#a3dd1c]/10 blur-[120px]" />
 
   {/* Decorative Lines */}
   <div className="absolute inset-x-8 top-10 hidden border-t border-white/15 sm:block lg:inset-x-16" />
@@ -174,11 +167,11 @@ export default function ServicesPage() {
       transition={{ delay: 0.2, duration: 0.6 }}
       className="mb-8 flex items-center gap-3"
     >
-      <span className="h-px w-8 bg-[#F16B50]" />
+      <span className="h-px w-8 bg-[#a3dd1c]" />
       <span className="text-[10px] font-semibold uppercase tracking-[0.3em] text-white/70 sm:text-xs">
         Amayra Studios — Our Expertise
       </span>
-      <span className="h-px w-8 bg-[#F16B50]" />
+      <span className="h-px w-8 bg-[#a3dd1c]" />
     </motion.div>
 
     {/* Heading */}
@@ -202,9 +195,9 @@ export default function ServicesPage() {
     {/* Bottom Caption */}
     <div className="mt-14 flex items-center gap-3 text-[9px] font-medium uppercase tracking-[0.25em] text-white/40 sm:text-[10px]">
       <span>Creativity</span>
-      <span className="h-1 w-1 rounded-full bg-[#F16B50]" />
+      <span className="h-1 w-1 rounded-full bg-[#a3dd1c]" />
       <span>Technology</span>
-      <span className="h-1 w-1 rounded-full bg-[#F16B50]" />
+      <span className="h-1 w-1 rounded-full bg-[#a3dd1c]" />
       <span>Innovation</span>
     </div>
 
@@ -220,7 +213,7 @@ export default function ServicesPage() {
       {/* SERVICES SECTION */}
       <section
         id="services"
-        className="relative px-10 py-10 "
+        className="relative px-5 md:px-10 py-10 "
       >
         <div className="mx-auto w-full">
 
@@ -255,7 +248,7 @@ export default function ServicesPage() {
           {/* SERVICES LIST */}
           <div className="space-y-5">
 
-            {servicesData.map((service, index) => {
+            {servicesList.map((service, index) => {
               const Icon = service.icon;
               const reverse = index % 2 !== 0;
 
@@ -380,7 +373,7 @@ export default function ServicesPage() {
                   </div>
 
                   {/* Separator */}
-                  {index !== servicesData.length - 1 && (
+                  {index !== servicesList.length - 1 && (
                     <div className="mt-10 h-px bg-black/[0.07]" />
                   )}
                 </motion.article>

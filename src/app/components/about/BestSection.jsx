@@ -23,62 +23,11 @@ export default function WeAreTheBestSection() {
     margin: "-100px",
   });
 
-  const features = [
-    {
-      icon: Lightbulb,
-      title: "Creative Strategy",
-      description:
-        "We understand your goals, explore new possibilities, and shape ideas into meaningful digital strategies.",
-      color: "#F16B50",
-      bg: "#FCEBE6",
-    },
-    {
-      icon: Palette,
-      title: "Unique Design",
-      description:
-        "We create thoughtful visual experiences that communicate your identity and connect with your audience.",
-      color: "#8873C9",
-      bg: "#EEEAF8",
-    },
-    {
-      icon: Code2,
-      title: "Smart Development",
-      description:
-        "We build reliable, scalable, and performance-focused digital solutions using modern technologies.",
-      color: "#478B70",
-      bg: "#E8F1EB",
-    },
-  ];
 
-  const differences = [
-    {
-      icon: Target,
-      title: "Purpose-driven approach",
-      description:
-        "Every decision starts with understanding your business, audience, and long-term objectives.",
-    },
-    {
-      icon: Users,
-      title: "Collaboration first",
-      description:
-        "We work closely with our clients, keeping communication clear and the creative process transparent.",
-    },
-    {
-      icon: Rocket,
-      title: "Built for the future",
-      description:
-        "Our solutions focus on performance, flexibility, and the ability to grow with your business.",
-    },
-  ];
 
-  const expertise = [
-    "Brand Identity",
-    "UI/UX Design",
-    "Web Development",
-    "Mobile Applications",
-    "Digital Solutions",
-    "AI & Innovation",
-  ];
+ 
+
+
 
   const fadeUp = {
     hidden: { opacity: 0, y: 25 },
@@ -97,7 +46,7 @@ export default function WeAreTheBestSection() {
       ref={sectionRef}
       className="relative overflow-hidden px-5 py-10 "
     >
-      <div className="mx-auto max-w-8xl">
+      <div className="mx-auto max-w-9xl">
 
         {/* INTRODUCTION */}
         <div className=" flex justify-around flex-col gap-10 lg:flex-row">
@@ -115,7 +64,7 @@ export default function WeAreTheBestSection() {
           >
             <motion.div variants={fadeUp}>
               <div className="mb-7 inline-flex items-center gap-2 rounded-full border border-[#A78BFA]/30 px-3.5 py-2">
-                <span className="h-2 w-2 rounded-full bg-[#F16B50]" />
+                <span className="h-2 w-2 rounded-full " />
                 <span className="text-[10px] font-semibold uppercase tracking-[0.18em] text-[#202020]">
                   Who We Are
                 </span>
@@ -124,7 +73,7 @@ export default function WeAreTheBestSection() {
 
             <motion.h2
               variants={fadeUp}
-              className="max-w-2xl text-[2.65rem] font-semibold leading-[1.08] tracking-[-0.055em] text-[#202020] sm:text-5xl md:text-[3.5rem] lg:text-[3.8rem]"
+              className=" text-4xl font-semibold leading-[1.08] tracking-[-0.055em] text-[#202020] md:text-6xl"
             >
               More than a studio.
               <span className="mt-1 block text-[#8A8A8A]">
@@ -175,11 +124,11 @@ export default function WeAreTheBestSection() {
             <motion.div variants={fadeUp} className="mt-9">
               <Link
                 href="/about"
-                className="group inline-flex items-center gap-5 rounded-full bg-[#202020] py-2 pl-7 pr-2 text-sm font-semibold text-white transition-all duration-500 hover:bg-[#F16B50]"
+                className="group inline-flex items-center gap-5 rounded-full bg-[#202020] py-2  pl-7 pr-2 text-sm font-semibold text-white transition-all duration-500 hover:bg-[#F16B50]"
               >
                 <span className="tracking-wide">More About Us</span>
 
-                <span className="flex h-11 w-11 items-center justify-center rounded-full bg-[#F16B50] text-white transition-all duration-500 group-hover:bg-white group-hover:text-[#F16B50]">
+                <span className="flex h-9 w-9 items-center justify-center rounded-full bg-[#F16B50] text-white transition-all duration-500 group-hover:bg-white group-hover:text-[#F16B50]">
                   <ArrowUpRight
                     size={20}
                     className="transition-transform duration-300 group-hover:rotate-45"

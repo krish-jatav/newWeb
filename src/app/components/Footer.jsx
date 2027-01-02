@@ -37,7 +37,7 @@ const Footer = () => {
   const currentYear = new Date().getFullYear();
 
   return (
-    <footer className="relative isolate overflow-hidden bg-white px-5 pt-14 text-[#16171B] sm:px-8 sm:pt-16 md:px-12 md:pt-20 lg:px-16 xl:px-20">
+    <footer className="relative isolate overflow-hidden bg-white  pt-14 text-[#16171B] px-5 sm:pt-16 md:px-10 md:pt-20">
 
       {/* Subtle Background Details */}
       <div className="pointer-events-none absolute -right-32 top-0 -z-10 h-72 w-72 rounded-full bg-[#F16B50]/[0.045] blur-[100px]" />
@@ -83,7 +83,7 @@ const Footer = () => {
 
             {/* Social Links */}
             <div className="mt-8">
-              <p className="mb-4 text-[10px] font-bold uppercase tracking-[0.2em] text-[#9999A0]">
+              <p className="mb-4 text-[10px] font-bold uppercase tracking-[0.2em] text-[#000000]">
                 Follow our journey
               </p>
 
@@ -110,7 +110,7 @@ const Footer = () => {
 
           {/* Explore */}
           <div className="min-w-0">
-            <h3 className="mb-6 text-[10px] font-bold uppercase tracking-[0.2em] text-[#9999A0]">
+            <h3 className="mb-6 text-[10px] font-bold uppercase tracking-[0.2em] text-[#000000]">
               Explore
             </h3>
 
@@ -119,7 +119,7 @@ const Footer = () => {
                 <li key={link.name}>
                   <Link
                     href={link.href}
-                    className="group inline-flex items-center gap-1.5 text-sm text-[#63666F] transition-all duration-300 hover:translate-x-1 hover:text-[#16171B]"
+                    className="group inline-flex items-center gap-1.5 text-sm text-[#000000] transition-all duration-300 hover:translate-x-1 hover:text-[#16171B]"
                   >
                     <span className="hidden text-[9px] text-[#F16B50]/70 sm:inline">
                       0{index + 1}
@@ -137,7 +137,7 @@ const Footer = () => {
 
           {/* Services */}
           <div className="min-w-0">
-            <h3 className="mb-6 text-[10px] font-bold uppercase tracking-[0.2em] text-[#9999A0]">
+            <h3 className="mb-6 text-[10px] font-bold uppercase tracking-[0.2em] text-[#000000]">
               What We Do
             </h3>
 
@@ -146,7 +146,7 @@ const Footer = () => {
                 <li key={link.name}>
                   <Link
                     href={link.href}
-                    className="group inline-flex items-start gap-1.5 text-sm leading-6 text-[#63666F] transition-colors duration-300 hover:text-[#F16B50]"
+                    className="group inline-flex items-start gap-1.5 text-sm leading-6 text-[#000000] transition-colors duration-300 hover:text-[#F16B50]"
                   >
                     <span>{link.name}</span>
                     <MoveUpRight
@@ -161,7 +161,7 @@ const Footer = () => {
 
           {/* Contact */}
           <div className="min-w-0">
-            <h3 className="mb-6 text-[10px] font-bold uppercase tracking-[0.2em] text-[#9999A0]">
+            <h3 className="mb-6 text-[10px] font-bold uppercase tracking-[0.2em] text-[#000000]">
               Get in touch
             </h3>
 
@@ -202,7 +202,7 @@ const Footer = () => {
 
         {/* Large Wordmark */}
         <div className="relative mt-12 overflow-hidden border-b border-[#16171B]/10 ">
-          <h2 className="select-none whitespace-nowrap text-center text-[16.5vw] font-bold leading-[0.78] tracking-[0.095em] text-[#16171B]/[0.045] sm:text-[15vw] md:text-[13.5vw] lg:text-[13.5vw] xl:text-[11.5vw]">
+          <h2 className="select-none whitespace-nowrap text-center text-[16.5vw] font-bold leading-[0.78] tracking-[0.095em] text-[#16171b15] sm:text-[15vw] md:text-[13.5vw] lg:text-[13.5vw] xl:text-[11.5vw]">
            AMAYRA
           </h2>
         </div>

@@ -32,9 +32,9 @@ export default function HeroSection() {
 
       {/* Background atmosphere */}
       <div className="pointer-events-none absolute inset-0 overflow-hidden">
-        <div className="absolute -left-48 -top-28 h-[520px] w-[520px] rounded-full bg-[#9A6954]/25 blur-[150px]" />
+        <div className="absolute -left-48 -top-28 h-[520px] w-[520px] rounded-full bg-[#000] blur-[150px]" />
 
-        <div className="absolute -right-48 top-40 h-[620px] w-[620px] rounded-full bg-[#A995B9]/30 blur-[160px]" />
+        <div className="absolute -right-48 top-40 h-[620px] w-[620px] rounded-full bg-[#1c1b1c] blur-[160px]" />
 
         <div className="absolute bottom-0 left-1/2 h-[350px] w-[700px] -translate-x-1/2 rounded-full bg-[#F16B50]/[0.07] blur-[150px]" />
 
@@ -108,18 +108,18 @@ export default function HeroSection() {
           >
             <Link
               href="/contact"
-              className="group flex h-[58px] items-center gap-6 rounded-full bg-[#171717] py-1 pl-7 pr-2 text-sm font-semibold text-white transition-all duration-300 hover:-translate-y-1 hover:bg-[#242424]"
+              className="group flex h-[55px] items-center gap-6 rounded-full bg-[#171717] p-3 text-sm font-semibold text-white transition-all duration-300 hover:-translate-y-1 hover:bg-[#242424]"
             >
               Start a Project
 
-              <span className="flex h-[42px] w-[42px] items-center justify-center rounded-full bg-white text-[#111] transition-transform duration-300 group-hover:rotate-45">
+              <span className="flex h-[35px] w-[35px] items-center justify-center rounded-full bg-white text-[#111] transition-transform duration-300 group-hover:rotate-45">
                 <ArrowUpRight size={20} />
               </span>
             </Link>
 
             <Link
               href="/services"
-              className="group flex h-[58px] items-center gap-4 rounded-full border border-white/80 bg-white/90 px-7 text-sm font-semibold text-[#171717] transition-all duration-300 hover:-translate-y-1 hover:bg-white"
+              className="group flex h-[50px] items-center gap-4 rounded-full border border-white/80 bg-white/90 px-5 text-sm font-semibold text-[#171717] transition-all duration-300 hover:-translate-y-1 hover:bg-white"
             >
               <span className="flex h-9 w-9 items-center justify-center rounded-full bg-[#171717] text-white">
                 <Play size={14} fill="currentColor" />

@@ -126,7 +126,7 @@ export default function IndustyPage() {
 
 
 
-<section className="relative flex md:min-h-[100vh] items-center justify-center overflow-hidden bg-[#111]">
+<section className="relative flex md:h-screen items-center justify-center overflow-hidden bg-[#111]">
 
   {/* Background Image */}
   <img
@@ -155,7 +155,7 @@ export default function IndustyPage() {
       duration: 1,
       ease: [0.22, 1, 0.36, 1],
     }}
-    className="relative z-10 mx-auto flex w-full max-w-5xl flex-col items-center justify-center px-5 py-10 text-center"
+    className="relative z-10 mx-auto flex w-full max-w-5xl flex-col items-center justify-center px-5 py-24 text-center"
   >
 
     {/* Eyebrow */}
@@ -306,87 +306,121 @@ export default function IndustyPage() {
       </section>
 
       {/* INDUSTRY SOLUTIONS */}
-      <section className="relative overflow-hidden bg-[#202020] px-5 py-20 text-white sm:px-8 md:py-28">
-        <div className="pointer-events-none absolute -right-40 -top-40 h-[500px] w-[500px] rounded-full border border-white/[0.07]" />
-        <div className="pointer-events-none absolute -right-20 -top-20 h-[350px] w-[350px] rounded-full border border-white/[0.07]" />
+      
+<section className="relative overflow-hidden bg-[#000000] px-5 py-20 text-white sm:px-8 md:py-28">
 
-        <div className="relative mx-auto grid max-w-7xl gap-14 lg:grid-cols-2 lg:items-center">
-          <div>
-            <div className="mb-6 flex items-center gap-3">
-              <span className="h-2 w-2 rounded-full bg-[#F16B50]" />
-              <span className="text-xs font-semibold tracking-[0.2em] text-white/50">
-                BEYOND THE ORDINARY
-              </span>
+  {/* Background decoration */}
+  <div className="pointer-events-none absolute -right-40 -top-40 h-[500px] w-[500px] rounded-full border border-white/[0.07]" />
+  <div className="pointer-events-none absolute -right-20 -top-20 h-[350px] w-[350px] rounded-full border border-white/[0.07]" />
+
+  <div className="relative mx-auto grid max-w-8xl gap-14 lg:grid-cols-2 lg:items-center">
+
+    {/* Left content */}
+    <motion.div
+      initial={{ opacity: 0, y: 25 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true }}
+      transition={{ duration: 0.7 }}
+    >
+      <div className="mb-6 flex items-center gap-3">
+        <span className="h-2 w-2 rounded-full bg-white" />
+
+        <span className="text-xs font-semibold tracking-[0.2em] text-white/50">
+          BEYOND THE ORDINARY
+        </span>
+      </div>
+
+      <h2 className="max-w-xl text-3xl font-semibold leading-tight tracking-[-0.04em] sm:text-4xl md:text-5xl">
+        Different industries.
+        <span className="text-white/40"> One </span>
+        commitment to innovation.
+      </h2>
+
+      <p className="mt-7 max-w-lg text-sm leading-8 text-white/60 md:text-base">
+        We don't believe in one-size-fits-all technology.
+        Our approach begins with understanding your business,
+        your audience, and the challenges you want to solve.
+      </p>
+
+      <Link
+        href="/contact"
+        className="group mt-9 inline-flex items-center gap-3 rounded-full bg-white px-7 py-4 text-sm font-semibold text-black transition-all duration-300 hover:bg-white/80"
+      >
+        Discuss Your Project
+
+        <ArrowUpRight
+          size={18}
+          className="transition-transform duration-300 group-hover:-translate-y-1 group-hover:translate-x-1"
+        />
+      </Link>
+    </motion.div>
+
+    {/* Right cards */}
+    <div className="grid gap-4 sm:grid-cols-2">
+      {[
+        {
+          icon: Lightbulb,
+          title: "Understand",
+          text: "Discover your business goals and industry challenges.",
+        },
+        {
+          icon: Layers3,
+          title: "Strategize",
+          text: "Identify the right technology and creative direction.",
+        },
+        {
+          icon: Rocket,
+          title: "Create",
+          text: "Build solutions designed around real-world needs.",
+        },
+        {
+          icon: CheckCircle2,
+          title: "Evolve",
+          text: "Keep improving as your business grows and changes.",
+        },
+      ].map((item, index) => {
+        const Icon = item.icon;
+
+        return (
+          <motion.div
+            key={item.title}
+            initial={{ opacity: 0, y: 25 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{
+              duration: 0.5,
+              delay: index * 0.1,
+            }}
+            whileHover={{ y: -5 }}
+            className="group relative overflow-hidden rounded-2xl border border-white/[0.10] bg-white/[0.035] p-6 transition-all duration-500 hover:border-white/30 hover:bg-white/[0.08]"
+          >
+            {/* Card number */}
+            <span className="absolute right-5 top-5 text-xs font-semibold tracking-widest text-white/20">
+              0{index + 1}
+            </span>
+
+            {/* Icon */}
+            <div className="mb-5 inline-flex rounded-xl border border-white/10 bg-white/[0.07] p-3 text-white transition-all duration-300 group-hover:bg-white group-hover:text-black">
+              <Icon size={23} strokeWidth={1.6} />
             </div>
 
-            <h2 className="max-w-xl text-3xl font-semibold leading-tight tracking-[-0.04em] sm:text-4xl md:text-5xl">
-              Different industries.
-              <span className="text-[#F16B50]"> One </span>
-              commitment to innovation.
-            </h2>
+            <h3 className="text-lg font-semibold tracking-tight text-white">
+              {item.title}
+            </h3>
 
-            <p className="mt-7 max-w-lg text-sm leading-8 text-white/60 md:text-base">
-              We don't believe in one-size-fits-all technology.
-              Our approach begins with understanding your business,
-              your audience, and the challenges you want to solve.
+            <p className="mt-3 text-sm leading-7 text-white/50 transition-colors duration-300 group-hover:text-white/70">
+              {item.text}
             </p>
 
-            <Link
-              href="/contact"
-              className="mt-9 inline-flex items-center gap-3 rounded-full bg-[#F16B50] px-7 py-4 text-sm font-semibold text-white transition hover:bg-[#dc5b42]"
-            >
-              Discuss Your Project
-              <ArrowUpRight size={18} />
-            </Link>
-          </div>
+            {/* Bottom accent */}
+            <div className="absolute bottom-0 left-0 h-[2px] w-0 bg-white transition-all duration-500 group-hover:w-full" />
+          </motion.div>
+        );
+      })}
+    </div>
 
-          <div className="grid gap-4 sm:grid-cols-2">
-            {[
-              {
-                icon: Lightbulb,
-                title: "Understand",
-                text: "Discover your business goals and industry challenges.",
-              },
-              {
-                icon: Layers3,
-                title: "Strategize",
-                text: "Identify the right technology and creative direction.",
-              },
-              {
-                icon: Rocket,
-                title: "Create",
-                text: "Build solutions designed around real-world needs.",
-              },
-              {
-                icon: CheckCircle2,
-                title: "Evolve",
-                text: "Keep improving as your business grows and changes.",
-              },
-            ].map((item, index) => {
-              const Icon = item.icon;
-
-              return (
-                <motion.div
-                  key={item.title}
-                  initial={{ opacity: 0, y: 20 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ delay: index * 0.1 }}
-                  className="rounded-2xl border border-white/10 bg-white/[0.04] p-6 transition hover:bg-white/[0.08]"
-                >
-                  <div className="mb-5 inline-flex rounded-xl bg-[#F16B50]/15 p-3 text-[#F16B50]">
-                    <Icon size={23} />
-                  </div>
-                  <h3 className="text-lg font-semibold">{item.title}</h3>
-                  <p className="mt-3 text-sm leading-7 text-white/50">
-                    {item.text}
-                  </p>
-                </motion.div>
-              );
-            })}
-          </div>
-        </div>
-      </section>
+  </div>
+</section>
 
       {/* WHY Amayra */}
       <section className="bg-[#F8F7F2] px-5 py-20 sm:px-8 md:py-28">
@@ -441,7 +475,7 @@ export default function IndustyPage() {
           </div>
         </div>
       </section>
-\
+
     </main>
   );
 }

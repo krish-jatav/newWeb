@@ -27,8 +27,7 @@ const timelineData = [
     title: "Building beyond the ordinary.",
     description:
       "We believe technology should do more than solve problems. It should inspire, connect, and create new possibilities. Our focus is on combining creative thinking with modern technology to build experiences that make a difference.",
-    image:
-      "https://cdn.pixabay.com/photo/2016/11/29/09/32/architecture-1868667_1280.jpg",
+    image:"https://images.unsplash.com/photo-1615914143778-1a1a6e50c5dd?q=80&w=1168&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D",
   },
   {
     year: "Our Growth",

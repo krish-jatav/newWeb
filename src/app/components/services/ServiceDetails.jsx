@@ -28,49 +28,8 @@ const benefits = [
   "Support long-term business growth",
 ];
 
-const process = [
-  {
-    number: "01",
-    title: "Discover",
-    description:
-      "We understand your business, goals, challenges, and project requirements.",
-  },
-  {
-    number: "02",
-    title: "Strategize",
-    description:
-      "We plan the right solution, technology, architecture, and development roadmap.",
-  },
-  {
-    number: "03",
-    title: "Design & Develop",
-    description:
-      "We transform your ideas into functional, engaging digital experiences.",
-  },
-  {
-    number: "04",
-    title: "Launch",
-    description:
-      "We test, optimize, and deploy your solution with attention to quality.",
-  },
-  {
-    number: "05",
-    title: "Optimize",
-    description:
-      "We provide ongoing improvements to keep your solution reliable and effective.",
-  },
-];
 
-const technologies = [
-  "React.js",
-  "Next.js",
-  "Node.js",
-  "Python",
-  "JavaScript",
-  "MongoDB",
-  "PostgreSQL",
-  "Cloud Solutions",
-];
+
 
 const icons = [Bot, BrainCircuit, Workflow, Database, Cpu, Code2];
 
@@ -126,20 +85,14 @@ export default function ServiceDetails({ service }) {
 
   const features = service.features || [];
 
-  const serviceTechnologies =
-    service.technologies?.length > 0
-      ? service.technologies
-      : technologies;
+
 
   const serviceBenefits =
     service.benefits?.length > 0
       ? service.benefits
       : benefits;
 
-  const serviceProcess =
-    service.process?.length > 0
-      ? service.process
-      : process;
+
 
   const description = service.intro || service.description;
 
@@ -325,11 +278,11 @@ export default function ServiceDetails({ service }) {
 
       <section
         id="our-solutions"
-        className="relative overflow-hidden bg-[#171717] px-10 py-10"
+        className="relative overflow-hidden bg-[#000000] px-10 py-10"
       >
         <div className="pointer-events-none absolute -right-32 -top-32 h-96 w-96 rounded-full bg-white/[0.06] blur-[120px]" />
 
-        <div className="relative z-10 mx-auto max-w-8xl">
+        <div className="relative z-10 mx-auto max-w-7xl">
 
           <div className="mb-14 flex flex-col justify-between gap-7 md:flex-row md:items-end">
             <div className="max-w-2xl">
@@ -467,9 +420,9 @@ export default function ServiceDetails({ service }) {
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.8 }}
-            className="relative overflow-hidden rounded-[24px] bg-[#191919] p-8 sm:p-10 md:p-12"
+            className="relative overflow-hidden rounded-[24px] bg-[#000000] p-8 sm:p-10 md:p-12"
           >
-            <div className="pointer-events-none absolute -right-20 -top-20 h-64 w-64 rounded-full bg-white/[0.06] blur-[100px]" />
+            <div className="pointer-events-none absolute -right-20 -top-20 h-64 w-64 rounded-full bg-white/[0.06]" />
 
             <div className="relative z-10">
               <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-white/10 text-white">

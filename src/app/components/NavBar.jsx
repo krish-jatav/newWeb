@@ -25,14 +25,14 @@ const services = [
     name: "Web & Mobile App Development",
     href: "/services/app-development",
   },
-  {
-    name: "AR / VR / MR Solutions",
-    href: "/services/ar-vr-mr",
-  },
-  {
-    name: "Digital Learning Solutions",
-    href: "/services/digital-learning",
-  },
+{
+  name: "Immersive Technology & Digital Learning",
+  href: "/services/immersive-digital-learning",
+},
+{
+  name: "UI/UX Design",
+  href: "/services/ui-ux-design",
+},
 ];
 
 const navigation = [

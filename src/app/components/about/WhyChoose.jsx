@@ -85,8 +85,8 @@ const cardVariants = {
 
 export default function WhyChooseSection() {
   return (
-    <section className="relative overflow-hidden bg-[#F8F7F2] px-10 py-10">
-      <div className="relative z-10 mx-auto max-w-7xl">
+    <section className="relative overflow-hidden bg-[#F8F7F2] md:px-10 px-5 py-10">
+      <div className="relative z-10 mx-auto max-w-8xl">
 
         {/* Section Heading */}
         <motion.div
@@ -168,9 +168,9 @@ export default function WhyChooseSection() {
                 <div className="absolute bottom-0 left-0 h-[2px] w-0 bg-[#202020] transition-all duration-500 group-hover:w-full" />
 
                 {/* Arrow */}
-                <div className="absolute bottom-7 right-7 flex h-9 w-9 items-center justify-center rounded-full border border-black/[0.07] text-[#A09B94] transition-all duration-300 group-hover:-translate-y-1 group-hover:translate-x-1 group-hover:border-[#202020] group-hover:bg-[#202020] group-hover:text-white">
+                {/* <div className="absolute bottom-7 right-7 flex h-9 w-9 items-center justify-center rounded-full border border-black/[0.07] text-[#A09B94] transition-all duration-300 group-hover:-translate-y-1 group-hover:translate-x-1 group-hover:border-[#202020] group-hover:bg-[#202020] group-hover:text-white">
                   <ArrowUpRight size={17} />
-                </div>
+                </div> */}
               </motion.div>
             );
           })}

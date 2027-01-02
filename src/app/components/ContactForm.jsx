@@ -5,11 +5,14 @@ import React, { useState } from "react";
 import { motion } from "framer-motion";
 import emailjs from "@emailjs/browser";
 import {
-  ArrowRight,
   ArrowUpRight,
   ArrowDown,
   Sparkles,
 } from "lucide-react";
+
+import PhoneInput from "react-phone-number-input";
+import "react-phone-number-input/style.css";
+import BrandIntro from "./BrandIntro";
 
 const services = [
   "Web Development",
@@ -17,7 +20,7 @@ const services = [
   "UI/UX Design",
   "AI & Intelligent Solutions",
   "Software & SaaS",
-  "AR / VR / MR",
+  "Immersive Technology & Digital Learning",
   "Digital Marketing",
   "Other",
 ];
@@ -29,6 +32,49 @@ const budgets = [
   "₹1,00,000 – ₹3,00,000",
   "₹3,00,000 – ₹5,00,000",
   "₹5,00,000+",
+];
+
+// International calling codes
+const countryCodes = [
+  { name: "India", code: "+91", flag: "🇮🇳" },
+  { name: "United States", code: "+1", flag: "🇺🇸" },
+  { name: "United Kingdom", code: "+44", flag: "🇬🇧" },
+  { name: "Canada", code: "+1", flag: "🇨🇦" },
+  { name: "Australia", code: "+61", flag: "🇦🇺" },
+  { name: "United Arab Emirates", code: "+971", flag: "🇦🇪" },
+  { name: "Saudi Arabia", code: "+966", flag: "🇸🇦" },
+  { name: "Singapore", code: "+65", flag: "🇸🇬" },
+  { name: "Germany", code: "+49", flag: "🇩🇪" },
+  { name: "France", code: "+33", flag: "🇫🇷" },
+  { name: "Italy", code: "+39", flag: "🇮🇹" },
+  { name: "Spain", code: "+34", flag: "🇪🇸" },
+  { name: "Netherlands", code: "+31", flag: "🇳🇱" },
+  { name: "Switzerland", code: "+41", flag: "🇨🇭" },
+  { name: "New Zealand", code: "+64", flag: "🇳🇿" },
+  { name: "South Africa", code: "+27", flag: "🇿🇦" },
+  { name: "Japan", code: "+81", flag: "🇯🇵" },
+  { name: "China", code: "+86", flag: "🇨🇳" },
+  { name: "Pakistan", code: "+92", flag: "🇵🇰" },
+  { name: "Bangladesh", code: "+880", flag: "🇧🇩" },
+  { name: "Sri Lanka", code: "+94", flag: "🇱🇰" },
+  { name: "Nepal", code: "+977", flag: "🇳🇵" },
+  { name: "Malaysia", code: "+60", flag: "🇲🇾" },
+  { name: "Indonesia", code: "+62", flag: "🇮🇩" },
+  { name: "Thailand", code: "+66", flag: "🇹🇭" },
+  { name: "Philippines", code: "+63", flag: "🇵🇭" },
+  { name: "South Korea", code: "+82", flag: "🇰🇷" },
+  { name: "Brazil", code: "+55", flag: "🇧🇷" },
+  { name: "Mexico", code: "+52", flag: "🇲🇽" },
+  { name: "Turkey", code: "+90", flag: "🇹🇷" },
+  { name: "Ireland", code: "+353", flag: "🇮🇪" },
+  { name: "Sweden", code: "+46", flag: "🇸🇪" },
+  { name: "Norway", code: "+47", flag: "🇳🇴" },
+  { name: "Denmark", code: "+45", flag: "🇩🇰" },
+  { name: "Portugal", code: "+351", flag: "🇵🇹" },
+  { name: "Qatar", code: "+974", flag: "🇶🇦" },
+  { name: "Kuwait", code: "+965", flag: "🇰🇼" },
+  { name: "Oman", code: "+968", flag: "🇴🇲" },
+  { name: "Bahrain", code: "+973", flag: "🇧🇭" },
 ];
 
 const inputClass =
@@ -43,6 +89,7 @@ export default function ContactForm() {
     lastName: "",
     email: "",
     company: "",
+    countryCode: "+91",
     contact: "",
     service: "",
     budget: "",
@@ -57,9 +104,16 @@ export default function ContactForm() {
   const handleChange = (e) => {
     const { name, value, type, checked } = e.target;
 
+    let updatedValue = type === "checkbox" ? checked : value;
+
+    // Allow digits only in phone number
+    if (name === "contact") {
+      updatedValue = value.replace(/\D/g, "").slice(0, 15);
+    }
+
     setFormData((prev) => ({
       ...prev,
-      [name]: type === "checkbox" ? checked : value,
+      [name]: updatedValue,
     }));
 
     setSubmitMessage("");
@@ -70,7 +124,9 @@ export default function ContactForm() {
 
     if (!formData.consent) {
       setIsSuccess(false);
-      setSubmitMessage("Please accept the terms and privacy policy.");
+      setSubmitMessage(
+        "Please accept the terms and privacy policy."
+      );
       return;
     }
 
@@ -90,7 +146,11 @@ export default function ContactForm() {
           last_name: formData.lastName,
           user_email: formData.email,
           company_name: formData.company,
-          contact_number: formData.contact,
+
+          // Full international phone number
+         contact_number: formData.contact,
+
+          country_code: formData.countryCode,
           service: formData.service,
           budget: formData.budget,
           message: formData.message,
@@ -100,7 +160,7 @@ export default function ContactForm() {
 
       setIsSuccess(true);
       setSubmitMessage(
-        "Thank you! Your project enquiry has been sent successfully."
+        "Thank you for reaching out! Your enquiry has been received."
       );
 
       setFormData({
@@ -108,6 +168,7 @@ export default function ContactForm() {
         lastName: "",
         email: "",
         company: "",
+        countryCode: "+91",
         contact: "",
         service: "",
         budget: "",
@@ -117,7 +178,9 @@ export default function ContactForm() {
     } catch (error) {
       console.error("EmailJS Error:", error);
       setIsSuccess(false);
-      setSubmitMessage("Something went wrong. Please try again.");
+      setSubmitMessage(
+        "We couldn't send your enquiry. Please try again."
+      );
     } finally {
       setIsSubmitting(false);
     }
@@ -126,9 +189,9 @@ export default function ContactForm() {
   return (
     <section
       id="contact"
-      className="relative overflow-hidden bg-[#101010] px-5 py-16 text-white md:px-10 lg:px-16 "
+      className="relative overflow-hidden bg-[#000000] px-5 py-16 text-white  lg:px-10"
     >
-      <div className="mx-auto ">
+      <div className="mx-auto">
 
         {/* Top Border */}
         <div className="mb-10 h-px w-full bg-white/15" />
@@ -138,48 +201,37 @@ export default function ContactForm() {
           {/* LEFT CONTENT */}
           <div className="flex flex-col">
 
+            {/* Intro */}
             <motion.div
               initial={{ opacity: 0, y: 25 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              transition={{ duration: 0.7 }}
+              transition={{ duration: 0.7, ease: "easeOut" }}
             >
               <div className="mb-7 inline-flex items-center gap-2 rounded-full border border-[#A78BFA]/30 px-3 py-1.5">
-                <Sparkles size={11} className="text-[#F16B50]" />
+                <Sparkles
+                  size={11}
+                  className="text-[#F16B50]"
+                />
+
                 <span className="text-[9px] font-semibold tracking-[0.18em] text-white/80">
                   LET'S WORK TOGETHER
                 </span>
               </div>
 
               <h2 className="max-w-2xl text-4xl font-semibold leading-[1.08] tracking-[-0.045em] text-white sm:text-5xl md:text-6xl">
-                Have a project in mind?
+                Have an idea in mind?
                 <span className="block text-white/50">
-                  Let's talk.
+                  Let's make it happen.
                 </span>
               </h2>
 
               <p className="mt-6 max-w-xl text-sm leading-7 text-white/55 md:text-base">
-                Tell us what you need. Your first conversation
-                is with the people who understand your ideas
-                and know how to bring them to life.
+                Every great digital experience starts with
+                a conversation. Share your vision, explore
+                possibilities, and discover what we can
+                accomplish together.
               </p>
-
-              {/* Booking CTA */}
-              <a
-                href="mailto:info@Amayra.com?subject=Book%20a%2030-minute%20project%20call"
-                className="group mt-8 inline-flex items-center gap-3 text-sm font-medium text-white/70 transition-colors hover:text-white"
-              >
-                Rather talk it through?
-
-                <span className="font-semibold text-white">
-                  Book a 30 minute call
-                </span>
-
-                <ArrowRight
-                  size={18}
-                  className="transition-transform duration-300 group-hover:translate-x-1"
-                />
-              </a>
             </motion.div>
 
             {/* IMAGE */}
@@ -192,7 +244,7 @@ export default function ContactForm() {
             >
               <img
                 src="https://images.unsplash.com/photo-1497366811353-6870744d04b2?q=80&w=1169&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D"
-                alt="Amayra Studios creative team"
+                alt="Creative workspace at Amayra Studios"
                 className="absolute inset-0 h-full w-full object-cover object-center opacity-80 transition-transform duration-700 group-hover:scale-105"
               />
 
@@ -200,19 +252,19 @@ export default function ContactForm() {
 
               <div className="absolute inset-x-0 bottom-0 p-6 md:p-8">
                 <span className="mb-3 block text-[10px] font-semibold tracking-[0.2em] text-[#F16B50]">
-                  Amayra STUDIOS
+                  AMAYRA STUDIOS
                 </span>
 
                 <h3 className="max-w-md text-2xl font-semibold leading-tight tracking-tight text-white md:text-3xl">
-                  Creative thinking.
+                  Thoughtful ideas.
                   <span className="block text-white/60">
-                    Technology that moves you forward.
+                    Digital experiences that make a difference.
                   </span>
                 </h3>
 
                 <div className="mt-5 flex items-center gap-2 text-xs text-white/50">
                   <span className="h-1.5 w-1.5 rounded-full bg-[#F16B50]" />
-                  Let's build something meaningful.
+                  <span>Creativity meets technology.</span>
                 </div>
               </div>
             </motion.div>
@@ -232,22 +284,29 @@ export default function ContactForm() {
               </span>
 
               <h3 className="mt-3 text-2xl font-semibold tracking-tight text-white md:text-3xl">
-                Tell us about your project.
+                A little about what you're looking for.
               </h3>
 
               <p className="mt-3 text-sm leading-6 text-white/45">
-                Share a few details and our team will get back to you.
+                A few details will help us understand your
+                requirements and prepare for our conversation.
               </p>
             </div>
 
-            <form onSubmit={handleSubmit} className="space-y-8">
+            <form
+              onSubmit={handleSubmit}
+              className="space-y-8"
+            >
 
               {/* Name + Email */}
               <div className="grid gap-7 sm:grid-cols-2">
 
                 <div>
-                  <label htmlFor="firstName" className={labelClass}>
-                    Your name *
+                  <label
+                    htmlFor="firstName"
+                    className={labelClass}
+                  >
+                    Full name *
                   </label>
 
                   <input
@@ -256,14 +315,18 @@ export default function ContactForm() {
                     type="text"
                     value={formData.firstName}
                     onChange={handleChange}
-                    placeholder="Your full name"
+                    placeholder="Enter your full name"
+                    autoComplete="name"
                     className={inputClass}
                     required
                   />
                 </div>
 
                 <div>
-                  <label htmlFor="email" className={labelClass}>
+                  <label
+                    htmlFor="email"
+                    className={labelClass}
+                  >
                     Work email *
                   </label>
 
@@ -274,6 +337,7 @@ export default function ContactForm() {
                     value={formData.email}
                     onChange={handleChange}
                     placeholder="you@company.com"
+                    autoComplete="email"
                     className={inputClass}
                     required
                   />
@@ -285,8 +349,11 @@ export default function ContactForm() {
               <div className="grid gap-7 sm:grid-cols-2">
 
                 <div>
-                  <label htmlFor="company" className={labelClass}>
-                    Company name
+                  <label
+                    htmlFor="company"
+                    className={labelClass}
+                  >
+                    Organisation
                   </label>
 
                   <input
@@ -295,33 +362,33 @@ export default function ContactForm() {
                     type="text"
                     value={formData.company}
                     onChange={handleChange}
-                    placeholder="Your company"
+                    placeholder="Company or business name"
+                    autoComplete="organization"
                     className={inputClass}
                   />
                 </div>
 
-                <div>
-                  <label htmlFor="contact" className={labelClass}>
-                    Phone number *
-                  </label>
+                {/* International Phone Number */}
+             <div>
+  <label htmlFor="contact" className={labelClass}>
+    Phone number *
+  </label>
 
-                  <div className="flex items-center gap-3 border-b border-white/15 focus-within:border-[#F16B50]">
-                    <span className="shrink-0 text-sm text-white/70">
-                      IN&nbsp; +91
-                    </span>
-
-                    <input
-                      id="contact"
-                      name="contact"
-                      type="tel"
-                      value={formData.contact}
-                      onChange={handleChange}
-                      placeholder="Your phone number"
-                      className="w-full min-w-0 bg-transparent py-3 text-sm text-white outline-none placeholder:text-white/25"
-                      required
-                    />
-                  </div>
-                </div>
+  <PhoneInput
+    id="contact"
+    international
+    defaultCountry="IN"
+    countryCallingCodeEditable={false}
+    placeholder="Enter phone number"
+    value={formData.contact}
+    onChange={(value) =>
+      setFormData((prev) => ({
+        ...prev,
+        contact: value || "",
+      }))
+    }
+  />
+</div>
 
               </div>
 
@@ -329,8 +396,11 @@ export default function ContactForm() {
               <div className="grid gap-7 sm:grid-cols-2">
 
                 <div>
-                  <label htmlFor="service" className={labelClass}>
-                    Service *
+                  <label
+                    htmlFor="service"
+                    className={labelClass}
+                  >
+                    Interested in *
                   </label>
 
                   <div className="relative">
@@ -346,8 +416,12 @@ export default function ContactForm() {
                           : "text-white/30"
                       }`}
                     >
-                      <option value="" disabled className="bg-[#171717]">
-                        Select a service
+                      <option
+                        value=""
+                        disabled
+                        className="bg-[#171717]"
+                      >
+                        Choose a service
                       </option>
 
                       {services.map((service) => (
@@ -369,8 +443,11 @@ export default function ContactForm() {
                 </div>
 
                 <div>
-                  <label htmlFor="budget" className={labelClass}>
-                    Budget *
+                  <label
+                    htmlFor="budget"
+                    className={labelClass}
+                  >
+                    Estimated budget *
                   </label>
 
                   <div className="relative">
@@ -386,8 +463,12 @@ export default function ContactForm() {
                           : "text-white/30"
                       }`}
                     >
-                      <option value="" disabled className="bg-[#171717]">
-                        Select a range
+                      <option
+                        value=""
+                        disabled
+                        className="bg-[#171717]"
+                      >
+                        Choose your budget
                       </option>
 
                       {budgets.map((budget) => (
@@ -412,8 +493,11 @@ export default function ContactForm() {
 
               {/* Message */}
               <div>
-                <label htmlFor="message" className={labelClass}>
-                  Message *
+                <label
+                  htmlFor="message"
+                  className={labelClass}
+                >
+                  Project details *
                 </label>
 
                 <textarea
@@ -421,7 +505,7 @@ export default function ContactForm() {
                   name="message"
                   value={formData.message}
                   onChange={handleChange}
-                  placeholder="Tell us what you need..."
+                  placeholder="Describe your goals, requirements or any specific ideas..."
                   rows={4}
                   className={`${inputClass} min-h-[120px] resize-y`}
                   required
@@ -458,7 +542,7 @@ export default function ContactForm() {
                 </span>
               </label>
 
-              {/* Status */}
+              {/* Status Message */}
               {submitMessage && (
                 <p
                   role="status"
@@ -473,7 +557,7 @@ export default function ContactForm() {
                 </p>
               )}
 
-              {/* Submit */}
+              {/* Submit Button */}
               <div>
                 <button
                   type="submit"
@@ -482,7 +566,7 @@ export default function ContactForm() {
                 >
                   {isSubmitting
                     ? "Sending your enquiry..."
-                    : "Send project enquiry"}
+                    : "Send enquiry"}
 
                   {isSubmitting ? (
                     <span className="h-4 w-4 animate-spin rounded-full border-2 border-current/30 border-t-current" />
@@ -495,8 +579,8 @@ export default function ContactForm() {
                 </button>
 
                 <p className="mt-4 text-center text-[11px] leading-5 text-white/35">
-                  Your information is kept private and will only
-                  be used to respond to your enquiry.
+                  Your details are handled confidentially
+                  and used only to respond to your enquiry.
                 </p>
               </div>
 
@@ -508,6 +592,7 @@ export default function ContactForm() {
         <div className="mt-16 h-px w-full bg-white/15" />
 
       </div>
+      <BrandIntro></BrandIntro>
     </section>
   );
 }

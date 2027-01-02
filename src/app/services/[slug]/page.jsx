@@ -1,9 +1,6 @@
-
 import { notFound } from "next/navigation";
-import { servicesData } from "../../../../data/servicesData";
-import ServiceDetails from "@/app/components/services/ServiceDetails";
-
-export const dynamicParams = false;
+import { servicesData } from "../../data/servicesData";
+import ServiceDetails from "../../components/services/ServiceDetails";
 
 export function generateStaticParams() {
   return Object.keys(servicesData).map((slug) => ({

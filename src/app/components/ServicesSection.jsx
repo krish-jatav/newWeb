@@ -48,17 +48,17 @@ const services = [
     tag: "APPLICATION DEVELOPMENT",
     href: "/services/app-development",
   },
-  {
-    id: "004",
-    title: "AR / VR / MR Solutions",
-    description:
-      "Bring ideas to life through immersive experiences that transform how people interact, learn and connect with technology.",
-    icon: Glasses,
-    image:
-      "https://images.unsplash.com/photo-1617802690992-15d93263d3a9?auto=format&fit=crop&w=1000&q=85",
-    tag: "IMMERSIVE TECHNOLOGY",
-    href: "/services/ar-vr-mr",
-  },
+{
+  id: "004",
+  title: "Immersive Technology & Digital Learning",
+  description:
+    "Create immersive learning experiences through augmented reality, virtual reality, mixed reality and interactive digital education solutions.",
+  icon: Glasses,
+  image:
+    "https://images.unsplash.com/photo-1617802690992-15d93263d3a9?auto=format&fit=crop&w=1000&q=85",
+  tag: "IMMERSIVE EXPERIENCES",
+  href: "/services/immersive-digital-learning",
+},
   {
     id: "005",
     title: "UI/UX & Product Design",
