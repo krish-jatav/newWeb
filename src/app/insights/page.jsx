@@ -102,32 +102,7 @@ const categories = [
   "Innovation",
 ];
 
-const topics = [
-  {
-    icon: BrainCircuit,
-    title: "Artificial Intelligence",
-    description: "AI, automation and intelligent solutions.",
-    color: "bg-[#FCE8E2] text-[#E76B50]",
-  },
-  {
-    icon: Palette,
-    title: "Design & Experience",
-    description: "UI/UX, product thinking and creativity.",
-    color: "bg-[#F0E8F6] text-[#9366AE]",
-  },
-  {
-    icon: Code2,
-    title: "Digital Technology",
-    description: "Software, web and emerging technologies.",
-    color: "bg-[#E5EEF4] text-[#4F829F]",
-  },
-  {
-    icon: TrendingUp,
-    title: "Business Growth",
-    description: "Digital strategy and transformation.",
-    color: "bg-[#E5F0EA] text-[#43866A]",
-  },
-];
+
 
 const fadeUp = {
   hidden: { opacity: 0, y: 30 },
@@ -242,7 +217,6 @@ export default function InsightsPage() {
 
 
       {/* FEATURED INSIGHT */}
-{/* FEATURED INSIGHT */}
 <section className="relative overflow-hidden bg-white px-5 py-10">
 
   <div className="mx-auto max-w-8xl">
